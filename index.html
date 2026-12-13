@@ -270,8 +270,8 @@ textarea:focus{border-color:var(--ac)}
 .float{position:fixed;z-index:70;transform:translate(-50%,0);font-weight:700;font-size:26px;color:var(--ok);pointer-events:none;animation:flt .7s ease-out forwards}
 .float.bad{color:var(--ac)}
 @keyframes flt{to{transform:translate(-50%,-60px);opacity:0}}
-.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px;border-radius:18px;background:#2a2147;aspect-ratio:1;touch-action:none;margin-bottom:10px}
-.z{border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:#fff}
+.zboard{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:8px;padding:8px;border-radius:18px;background:#2a2147;aspect-ratio:1;touch-action:none;margin-bottom:10px}
+.z{min-height:0;min-width:0;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:#fff}
 .z.n{animation:pop .2s}.z.m{animation:pop .18s}
 .z2{background:#3b3166}.z4{background:#4d3a8a}.z8{background:#7b4dff}.z16{background:#a24dff}.z32{background:#d14dd6}.z64{background:#ff3d68}
 .z128{background:#ff7a45;font-size:24px}.z256{background:#ff9f1c;font-size:24px}.z512{background:#ffc933;color:#2b1d00;font-size:24px}
@@ -1324,7 +1324,7 @@ function talpaStart(){
 function g2048Start(){
   const Z={b:Array(16).fill(0),sc:0,won:false};G=Z;
   screen({top:soloTop('g2048'),body:`<div class="hud"><span>Punti <b id="zs">0</b></span>${hudBest('g2048')}</div>
-   <div class="board" id="zb"></div><p class="center muted">Scorri con il dito: i numeri uguali si uniscono.</p>`,
+   <div class="zboard" id="zb"></div><p class="center muted">Scorri con il dito: i numeri uguali si uniscono.</p>`,
    foot:`<button class="btn sec" onclick="g2048Start()">🔄 Ricomincia</button>`});
   const add=()=>{const f=Z.b.map((v,i)=>v?-1:i).filter(i=>i>=0);if(!f.length)return -1;const i=pick(f);Z.b[i]=Math.random()<.9?2:4;return i};
   const render=(nw,mg)=>{$('#zb').innerHTML=Z.b.map((v,i)=>`<div class="z${v?' z'+(v>2048?'big':v):''}${i===nw?' n':''}${mg&&mg.has(i)?' m':''}">${v||''}</div>`).join('');$('#zs').textContent=Z.sc};
