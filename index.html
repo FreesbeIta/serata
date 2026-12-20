@@ -334,6 +334,10 @@ body[data-nph="3"] .ncard{background:linear-gradient(160deg,#16306b,#0f1430)}
 .delta{position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;pointer-events:none;animation:dlt 1.1s ease-out forwards}
 .delta.up{color:var(--ok)}.delta.down{color:var(--ac)}
 @keyframes dlt{0%{opacity:0;top:6px}20%{opacity:1}100%{opacity:0;top:-18px}}
+/* ---------- Lupus in Tabula ---------- */
+.lchip{padding:6px 12px}
+.lchip.dead{opacity:.45;text-decoration:line-through}
+.ex p{margin:4px 0 0}
 
 </style>
 </head>
@@ -450,7 +454,7 @@ const JOLLY=[
 ];
 
 /* Duelli: escono a sorpresa nel Più probabile, con due giocatori scelti a caso */
-const DUEL=["Chi bacia meglio?","Chi è più bravo a letto?","Chi ha più scheletri nell'armadio?","Chi tradirebbe per primo?","Chi ha più ex?","Chi è più perverso?","Chi durerebbe meno in una relazione seria?","Chi manda più messaggi da ubriaco?","Chi aprirebbe prima un OnlyFans?","Chi mente meglio?","Chi farebbe più figuracce a un primo appuntamento?","Chi ha la cronologia più imbarazzante?"];
+const DUEL=["Chi bacia meglio?","Chi è più bravo a letto?","Chi ha più scheletri nell'armadio?","Chi tradirebbe per primo?","Chi ha più ex che lo odiano?","Chi è più perverso?","Chi durerebbe meno in una relazione seria?","Chi manda più messaggi da ubriaco?","Chi aprirebbe prima un OnlyFans?","Chi mente meglio?","Chi farebbe più figuracce a un primo appuntamento?","Chi ha la cronologia più imbarazzante?","Chi sopravvivrebbe meno a un'apocalisse zombie?","Chi si innamora più in fretta?","Chi ha il peggior gusto in fatto di partner?","Chi sarebbe un genitore più disastroso?","Chi finirebbe prima in galera?","Chi russa più forte, secondo chi lo sa?"];
 
 
 /* Patata bollente: categorie (chi ha il telefono dice una parola a tema prima di passarlo) */
@@ -474,26 +478,26 @@ const WHEEL=[
 
 /* Obbligo o Verità — per livello: 1 Soft, 2 Hot, 3 Estremo */
 const OBB={
-1:["Imita {A} per 20 secondi: gli altri devono indovinare chi sei","Fai 10 flessioni sexy","Bacia appassionatamente il tuo braccio per 10 secondi","Mostra l'ultima foto in galleria, senza saltarne nessuna","Lascia che {A} scelga la tua foto profilo per 24 ore","Fissa {A} con sguardo sexy per 15 secondi senza ridere","Descrivi a {A} il tuo bacio ideale in 3 parole","Fai un balletto sexy sulla canzone che sceglie {A}","Imita {A} mentre ci prova con qualcuno","Fai una dichiarazione d'amore drammatica a {A}, da telenovela","Parla con un accento francese seducente fino al tuo prossimo turno","Fai una sfilata da modella o modello dalla porta al divano","Racconta il tuo primo bacio con la voce di un documentario","Lascia che {A} ti scriva una parola sulla mano con una penna","Fai una serenata di 15 secondi a {A}","Scrivi a {A} il messaggio più sdolcinato possibile e leggilo ad alta voce","Per un giro intero parla solo usando doppi sensi","Fai finta di essere al primo appuntamento con {A} per 30 secondi","Mima una scena di un film romantico: gli altri indovinano quale","Chiama un amico e chiedigli il consiglio d'amore più assurdo che gli viene"],
-2:["Fai un massaggio alle spalle di 1 minuto a {A}","Balla in modo sensuale per 20 secondi davanti a {A}","Manda un messaggio piccante all'ultima persona in chat (poi puoi cancellarlo)","Dai un bacio sulla guancia, sul collo o sulla mano a {A}, se è d'accordo","Racconta la tua fantasia più strana, senza nomi","Imita un gemito finto come in un film","Lascia che {A} legga la tua ultima chat per 10 secondi","Fai a {A} la proposta indecente più creativa che ti viene","Siediti in braccio a {A} fino al tuo prossimo turno","Fai lo spogliarello della sola giacca o felpa per 20 secondi","Sussurra qualcosa di hot all'orecchio di {A}","Mima la tua posizione preferita (vestito): gli altri devono indovinarla","Fai un complimento molto spinto a {A}","Bendati: {A} o {B} ti tocca la mano, indovina chi è","Scegli tra {A} e {B} chi porteresti in un hotel a ore, e spiega perché","Bevi due sorsi: uno per i tuoi peccati, uno per quelli di {A}","Fai un massaggio ai piedi a {A} per 30 secondi, se è d'accordo","Fai una lap dance di 15 secondi a una sedia vuota, guardando {A}","Dai a {A} la tua migliore frase da rimorchio, con convinzione","Fatti bendare e lascia che {A} ti imbocchi qualcosa","Racconta all'orecchio di {A} cosa faresti in un ascensore bloccato con lui o lei"],
-3:["Togli un indumento a scelta","Fai il tuo miglior verso da pornostar per 10 secondi","Lascia che il gruppo legga l'ultimo messaggio mandato a un ex","Recita qualcuno che finge di godere, da Oscar","Racconta la peggiore scusa che hai usato per non farlo","Elenca in 10 secondi 5 cose di cui ti vergogni a letto","Scrivi a tua madre solo «ho fatto una cazzata»: il gruppo decide se inviarlo","Descrivi il tuo ultimo sogno erotico","Togli due indumenti oppure bevi tre sorsi","Lascia che il gruppo scorra le tue ultime 10 ricerche su Google","Fai la recensione a stelle del tuo ultimo partner, senza nomi","Scrivi un messaggio all'ultima persona con cui hai flirtato: lo detta {A}","Fai 20 secondi di dirty talk rivolto a un cuscino","Metti like alla foto più vecchia del profilo del tuo ex, oppure bevi tre sorsi","Mostra al gruppo l'ultima foto nella cartella «eliminati di recente»","Fai la descrizione erotica di un cibo scelto da {A}","Dai una sculacciata a {A}, se è d'accordo, oppure fattela dare","Registra un vocale di 10 secondi con la voce più sexy che hai e mandalo a chi sceglie il gruppo","Racconta nei dettagli la tua peggior performance a letto","Rivela il nome più imbarazzante con cui hai salvato qualcuno in rubrica"]
+1:["Imita {A} che ordina al ristorante: gli altri devono capire chi è","Fai una dichiarazione d'amore a {A} come in una telenovela sudamericana, lacrime comprese","Parla con un accento francese seducente fino al tuo prossimo turno, anche se ti chiedono l'ora","Sfila dalla porta al divano come a un'audizione per modelli, con musica fatta a bocca","Scrivi a {A} su WhatsApp il messaggio più sdolcinato possibile, adesso, mentre è qui davanti","Racconta il tuo primo bacio con la voce di un documentario sugli animali","Fai una serenata a {A} usando solo la parola «patata»","Fai 10 flessioni e a ogni flessione fatti un complimento ad alta voce","Lascia che {A} scelga la tua foto profilo per 24 ore","Mostra l'ultima foto in galleria, senza saltarne nessuna","Fingi di essere al primo appuntamento con {A} per 30 secondi: silenzi imbarazzanti obbligatori","Mima un film romantico: gli altri hanno 30 secondi per indovinarlo","Chiama un amico in vivavoce e chiedigli il consiglio d'amore più assurdo che gli viene","Leggi l'ultimo messaggio che hai mandato a tua madre con la voce più sensuale che hai","Per un giro intero rispondi a tutto solo con doppi sensi","Fai il verso di un animale in calore scelto da {A}","Bacia appassionatamente il tuo braccio per 10 secondi guardando {A} negli occhi","Fai un balletto sexy sulla canzone che sceglie {A}, anche se è dello Zecchino d'Oro","Descrivi {A} come se fosse un'auto usata da vendere","Pubblica una storia con scritto solo «mi manchi» e lasciala su 10 minuti"],
+2:["Fai un massaggio alle spalle di 1 minuto a {A}, commentando come un fisioterapista","Balla in modo sensuale per 20 secondi davanti a {A}: se ride, rifai","Manda un messaggio piccante all'ultima persona in chat (poi puoi cancellarlo)","Dai un bacio sulla guancia, sul collo o sulla mano a {A}, se è d'accordo","Lascia che {A} legga la tua ultima chat per 10 secondi","Fai a {A} la proposta indecente più creativa che ti viene, in rima","Siediti in braccio a {A} fino al tuo prossimo turno","Sussurra qualcosa di hot all'orecchio di {A}: se arrossisce bevi tu","Mima la tua posizione preferita (vestito): gli altri devono indovinarla","Bendati: {A} o {B} ti tocca la mano, indovina chi è","Scegli tra {A} e {B} chi porteresti in un hotel a ore, e spiegalo guardando l'altro","Fai una lap dance di 15 secondi a una sedia vuota, guardando {A}","Dai a {A} la tua migliore frase da rimorchio con la convinzione di un venditore di pentole","Fatti bendare e lascia che {A} ti imbocchi qualcosa preso dalla cucina","Racconta all'orecchio di {A} cosa faresti in un ascensore bloccato con lui o lei","Lascia che {A} ti scriva una parola sexy sul braccio con la penna","Togli un indumento a scelta (orecchini e anelli non valgono)","Fai il tuo miglior gemito finto sulla colonna sonora di un film drammatico","Leggi ad alta voce l'ultimo messaggio ricevuto da qualcuno che ti piace","Fai 20 secondi di dirty talk rivolto a un cuscino, con tutta la passione che hai"],
+3:["Togli due indumenti oppure bevi tre sorsi","Fai il tuo miglior verso da pornostar per 10 secondi","Lascia che il gruppo legga l'ultimo messaggio mandato a un ex","Recita qualcuno che finge di godere, da Oscar","Racconta la peggiore scusa che hai usato per non farlo","Elenca in 10 secondi 5 cose di cui ti vergogni a letto","Scrivi a tua madre solo «ho fatto una cazzata»: il gruppo decide se inviarlo","Descrivi il tuo ultimo sogno erotico, senza saltare i dettagli","Lascia che il gruppo scorra le tue ultime 10 ricerche su Google","Fai la recensione a stelle del tuo ultimo partner, senza nomi","Scrivi un messaggio all'ultima persona con cui hai flirtato: te lo detta {A}","Metti like alla foto più vecchia del profilo del tuo ex, oppure bevi tre sorsi","Mostra al gruppo l'ultima foto nella cartella «eliminati di recente»","Fai la descrizione erotica di un cibo scelto da {A}","Dai una sculacciata a {A}, se è d'accordo, oppure fattela dare","Registra un vocale sexy di 10 secondi e mandalo a chi sceglie il gruppo","Racconta nei dettagli la tua peggior performance a letto","Rivela il nome più imbarazzante con cui hai salvato qualcuno in rubrica","Mima con {A} una scena hot da film (vestiti): il gruppo dà il voto","{A} ti fa una domanda qualsiasi: rispondi sinceramente o togli un indumento"]
 };
 const VER={
-1:["Quante persone hai baciato nell'ultimo anno?","Qual è stata la tua notte più folle?","Chi è stato il tuo miglior bacio?","Cosa trovi di attraente in {A}?","Baceresti {A} o {B}? Devi scegliere.","Hai mai avuto una cotta per l'amico o l'amica di un amico?","Hai mai spiato il telefono del partner?","Qual è il peggior appuntamento che hai avuto?","Qual è la frase da rimorchio più brutta che ti hanno detto?","Hai mai avuto una cotta per qualcuno in questa stanza?","Qual è la cosa più romantica che hai fatto per qualcuno?","Con quale persona famosa scapperesti stanotte?","Hai mai lasciato qualcuno per messaggio?","Qual è la bugia più grande che hai detto ai tuoi genitori?","Hai mai fatto ghosting? A chi e perché?","Da 1 a 10, quanto sei geloso o gelosa? Poi {A} dice il suo voto su di te","Qual è il messaggio più imbarazzante mandato alla persona sbagliata?","Qual è la cosa che ti fa perdere la testa in una persona?","Fino a che anno di foto sei arrivato spiando un ex sui social?","Chi è il tuo ex più imbarazzante?"],
-2:["Qual è la cosa più audace che hai fatto in un luogo pubblico?","Hai mai tradito o sei stato tradito? Racconta.","Qual è il tuo punto più sensibile?","Hai mai mandato foto di cui ti sei pentito?","Hai mai avuto un'avventura di una notte?","Qual è il messaggio più hot che hai ricevuto?","Qual è la cosa più piccante che hai cercato su internet?","Hai mai fatto una cosa a tre, o ci hai pensato?","Racconta un pettegolezzo piccante (vero) su {A}","Chiuso in ascensore una notte intera con {A}: cosa succede?","Qual è il difetto più grande di {A}? Dillo guardandolo negli occhi","Chi ha il peggior alito qui dentro, sinceramente?","Chi dei presenti ti ha deluso di più?","Quale vizio nascondi alla tua famiglia?","Qual è la cosa più strana che ti eccita?","Con chi di questa stanza passeresti una notte, se nessuno lo sapesse mai?","Qual è il posto più scomodo in cui l'hai fatto?","Quanto tempo è passato dall'ultima volta? Rispondi in giorni.","Luci accese o spente? Perché?","Hai mai flirtato con qualcuno solo per ottenere qualcosa?","Cosa pensi davvero del partner di {A}?"],
-3:["Qual è la fantasia che non hai mai detto a nessuno?","Hai mai fatto sesso in un posto strano? Dove?","Qual è la cosa più imbarazzante successa a letto?","Hai mai finto un orgasmo?","Cosa non faresti mai a letto?","Qual è la cosa più perversa che hai fatto o vorresti fare?","Qual è la bugia più grossa che hai detto per portarti qualcuno a letto?","Qual è il tuo peggior difetto a letto?","Cosa hai fatto per soldi di cui ti vergogni?","Qual è il tuo feticcio segreto?","Qual è la cosa più sporca che hai scritto in chat?","Qual è il tuo record personale in una notte?","Qual è la cosa più umiliante che hai fatto per riconquistare un ex?","Hai mai pensato a qualcun altro mentre eri con il partner? A chi?","Quanti partner hai avuto? Il numero vero, non quello che dici di solito.","Qual è la cosa più disgustosa che hai fatto da ubriaco?","Hai mai fatto sesso con qualcuno di cui non ricordavi il nome?","Racconta la tua peggiore esperienza a letto, con i dettagli.","Qual è la cosa più strana che hai guardato su un sito per adulti?","Se dovessi rifare una notte con un ex, quale sceglieresti?"]
+1:["Leggi parola per parola l'ultima cosa imbarazzante che hai cercato su Google","Dai un voto da 1 a 10 all'outfit di {A} stasera, motivandolo come un giudice di X Factor","Qual è la bugia più assurda che hai inventato per non uscire con qualcuno?","Se {A} fosse un piatto, cosa sarebbe? E lo ordineresti?","Qual è il soprannome più umiliante che ti hanno mai dato, e chi l'ha inventato?","Chi di questa stanza salveresti per ultimo da un incendio? Guardalo mentre lo dici","Racconta il tuo peggior primo appuntamento in 30 secondi, come il trailer di un film","Hai mai finto di non vedere qualcuno per strada? Chi era, e quanto hai fissato il telefono?","Qual è la canzone che ascolti di nascosto e non ammetteresti mai?","Quale persona famosa ti farebbe lasciare il partner con un solo messaggio?","La tua cotta più imbarazzante da adolescente: nome e cognome","Se dovessi sposare qualcuno di questa stanza domani, chi scegli? E chi come testimone?","Leggi ad alta voce l'ultima nota che hai scritto sul telefono","Qual è il regalo più brutto ricevuto da un partner, e che fine ha fatto?","Se potessi leggere i messaggi di una persona qui dentro per 5 minuti, chi sceglieresti?","Qual è l'abitudine di {A} che ti fa impazzire?","Che voto dai al tuo ultimo bacio? E chi era?","Baceresti {A} o {B}? Devi scegliere, e spiegare all'altro perché no","Qual è stata la scusa più creativa che hai usato per arrivare in ritardo?","Hai mai spiato il telefono del partner? Cos'hai trovato?"],
+2:["Qual è il posto più strano dove hai baciato qualcuno? Descrivi la scena","Racconta l'ultimo messaggio piccante che hai mandato, senza dire a chi: il gruppo prova a indovinare","Da 1 a 10, quanto sei bravo a letto secondo te? E secondo l'ultima persona con cui ci sei stato?","Qual è la frase che ti fa sciogliere all'istante?","Chi di questa stanza ha più probabilità di averti visto nudo, e perché?","Qual è la scusa più ridicola che hai usato per andartene da casa di qualcuno la mattina dopo?","Una notte in tenda con {A} o con {B}: chi scegli, e chi dorme fuori?","Qual è la cosa più audace che hai fatto per conquistare qualcuno?","Leggi parola per parola l'ultimo messaggio che hai scritto a un ex dopo mezzanotte","Qual è la prima parte del corpo di {A} che noti? Guardalo negli occhi mentre rispondi","Hai mai finto di essere single per rimorchiare? Com'è finita?","Descrivi il tuo tipo ideale usando come pezzi solo le persone di questa stanza","Racconta il tuo bacio peggiore come una recensione su TripAdvisor","Hai mai flirtato solo per avere un drink gratis? Quanti ne hai bevuti?","Cosa pensi davvero del partner (o dell'ex) di {A}? Hai 10 secondi","Qual è la cosa più strana che ti ha mai eccitato?","Hai mai mandato una foto alla persona sbagliata? Cosa c'era nella foto?","Con chi di qui faresti un viaggio on the road, e con chi non arriveresti vivo al primo casello?","Quanto tempo è passato dall'ultima volta? Rispondi in giorni, senza arrotondare","Hai mai avuto una cotta per il partner di un amico? Annuisci o bevi"],
+3:["Dì all'orecchio di {A} la fantasia che non hai mai confessato: {A} decide se è da condividere","Qual è la cosa più imbarazzante successa a letto? Dettagli obbligatori","Hai mai finto un orgasmo? Fai sentire com'era","Qual è il tuo record in una notte? Poi il gruppo vota se è credibile","Qual è la cosa più sporca che hai scritto in chat? Leggila tu o falla leggere a {A}","Il nome della persona con cui sei stato e di cui ti vergogni di più","Quante persone hai avuto? Numero vero, poi il gruppo dice se ci crede","Hai mai pensato a qualcun altro durante? A chi? Vale anche se è qui","Qual è il tuo feticcio segreto? Se rispondi «nessuno» bevi due sorsi","Qual è la bugia più grossa detta per portarti qualcuno a letto? Ha funzionato?","Racconta la tua peggior performance come una telecronaca sportiva","Cosa non faresti mai a letto… a meno che non te lo chieda {A}?","Qual è la cosa più strana che hai guardato su un sito per adulti? Titolo esatto","Hai mai fatto sesso in un posto dove potevano arrestarti? Dove?","Un ex con cui rifaresti una notte e una notte che cancelleresti dalla memoria","Hai mai avuto un'avventura con qualcuno di cui non sapevi il nome? Come lo chiamavi?","Quale persona di questa stanza ti è capitato di immaginare in modo poco innocente?","Qual è la cosa più disgustosa che hai fatto da ubriaco?","Hai mai fatto qualcosa a letto solo per non deludere l'altro? Cosa?","Descrivi la tua prima volta in esattamente cinque parole"]
 };
 /* Il più probabile */
 const PROB={
-1:["Chi bacia meglio, secondo voi?","Chi è il più probabile a sposarsi dopo una settimana?","Chi è il più probabile a flirtare con il cameriere?","Chi si innamora al primo appuntamento?","Chi è il più probabile a farsi cacciare da un locale?","Chi è il più probabile a mandare un messaggio all'ex alle 3 di notte?","Chi si farebbe tatuare il nome di un amante?","Chi ha il telefono più pieno di chat nascoste?","Chi è il più probabile a piangere al matrimonio di uno sconosciuto?","Chi si dimenticherebbe del primo anniversario?","Chi è il più probabile a farsi lasciare per messaggio?","Chi chiederebbe il numero al tavolo accanto?","Chi ha la playlist più imbarazzante?","Chi è il più probabile a finire in un reality sull'amore?","Chi si innamora sempre della persona sbagliata?","Chi fa più figuracce da ubriaco?","Chi ha più ex che lo odiano?","Chi è il più probabile a sposare il primo amore?","Chi guarda ancora le storie dell'ex?","Chi è il più probabile a perdersi tornando a casa stasera?"],
-2:["Chi è il più probabile a finire a letto con uno sconosciuto stasera?","Chi è il più probabile a tradire?","Chi è il più probabile a presentarsi nudo a una festa?","Chi è il più bugiardo quando parla di sesso?","Chi perderebbe per primo a strip poker?","Chi ha più probabilità di avere un amante segreto?","Chi ha avuto più storie di una notte?","Chi è il più timido a letto?","Chi è il più probabile a rubare il partner a un amico?","Chi si venderebbe per un viaggio gratis?","Chi è il più probabile a fare lo stronzo con l'ex?","Chi tradirebbe per primo, se fosse sicuro di non essere scoperto?","Chi sposerebbe un vecchio ricco per l'eredità?","Chi è il più probabile a morire per un'overdose di cazzate?","Chi finirebbe in galera per un delitto passionale?","Chi è il più probabile a ubriacarsi al funerale della nonna?","Chi è il più probabile a usare tre app di incontri insieme?","Chi ha mandato più foto hot nella vita?","Chi è il più probabile a baciare qualcuno stasera?","Chi tornerebbe con l'ex dopo aver giurato «mai più»?"],
-3:["Chi è il più probabile a finire in una cosa a tre?","Chi sarebbe il migliore in un film per adulti?","Chi ha il lato più perverso?","Chi manderebbe una foto hot al capo per sbaglio?","Chi è il peggiore a letto, secondo voi?","Chi finirebbe a fare la camgirl o il camboy?","Chi ha la cronologia del browser più disturbante?","Chi ha il feticcio più strano?","Chi è il più probabile a farlo in un bagno pubblico?","Chi ha il record di partner nel gruppo?","Chi è il più probabile ad aprire un OnlyFans dopo stasera?","Chi è il più probabile a finire in un club per scambisti?","Chi fingerebbe di più a letto?","Chi ha un numero di partner che non ammetterà mai?","Chi è il più probabile a farlo al primo appuntamento?","Chi è il più rumoroso a letto, secondo voi?","Chi è il più probabile a farlo in ufficio?","Chi ha il segreto più sporco di tutti?"]
+1:["Chi è il più probabile a mandare un vocale di 6 minuti all'ex alle 3 di notte, piangendo?","Chi è il più probabile a innamorarsi del cameriere entro il secondo spritz?","Chi è il più probabile a farsi lasciare con un meme?","Chi è il più probabile a fingersi straniero per evitare una conversazione?","Chi è il più probabile a mettere like a una foto di 4 anni fa mentre spia qualcuno?","Chi è il più probabile a portare la mamma al primo appuntamento?","Chi è il più probabile a chiamare il partner con il nome dell'ex?","Chi è il più probabile a piangere al matrimonio di uno sconosciuto?","Chi è il più probabile a cantare al karaoke in un locale vuoto, con tutto il cuore?","Chi è il più probabile a scrivere «sei sveglia?» a tre persone nella stessa sera?","Chi è il più probabile a sposarsi dopo una settimana di Tinder?","Chi è il più probabile a finire in un reality per coppie in crisi?","Chi ha la galleria del telefono più imbarazzante di tutti?","Chi è il più probabile a dimenticare l'anniversario e dare la colpa al calendario?","Chi è il più probabile a finire in un video virale per un motivo stupidissimo?","Chi è il più probabile a farsi offrire da bere e poi sparire nel nulla?","Chi è il più probabile a spiare l'ex dell'ex del proprio partner?","Chi morirebbe per primo in un film horror, per una scelta stupida?","Chi è il più probabile a perdersi tornando a casa stasera?","Chi è il più probabile a mentire sul proprio segno zodiacale per far colpo?"],
+2:["Chi è il più probabile a finire a letto con uno sconosciuto stasera?","Chi ha più probabilità di avere in rubrica un amante salvato come «Idraulico»?","Chi è il più probabile a baciare qualcuno di questa stanza entro fine serata?","Chi tornerebbe con l'ex dopo aver giurato «mai più» tre volte?","Chi è il più probabile a perdere a strip poker già al primo giro?","Chi ha mandato più foto hot nella vita, a occhio?","Chi è il più probabile a flirtare con il partner di un amico senza nemmeno accorgersene?","Chi userebbe tre app di incontri insieme, con tre biografie diverse?","Chi è il più probabile a tornare a casa all'alba con le scarpe in mano?","Chi si porterebbe a casa qualcuno solo per non dormire da solo?","Chi ha il lato più geloso, e lo nasconde peggio?","Chi è il più probabile a mentire sul numero di partner, in più o in meno?","Chi è il più bravo a fare il finto timido?","Chi è il più probabile a tatuarsi il nome di un partner dopo un mese?","Chi tradirebbe, ma «solo emotivamente»?","Chi finirebbe in galera per un delitto passionale, e lo racconterebbe su TikTok?","Chi sposerebbe un vecchio ricchissimo per l'eredità?","Chi è il più probabile a rimorchiare a un funerale?","Chi è il più probabile a farsi cacciare da un locale perché «troppo affettuoso»?","Chi avrebbe un amante segreto con un'agenda per gestirlo?"],
+3:["Chi è il più probabile a finire in una cosa a tre e chiedere il bis?","Chi sarebbe il protagonista migliore di un film per adulti? E chi la comparsa?","Chi ha il lato più perverso, nascosto meglio?","Chi manderebbe per sbaglio una foto hot nel gruppo di famiglia?","Chi è il peggiore a letto secondo voi? Chi ha prove può parlare","Chi aprirebbe un OnlyFans dopo stasera? E chi sarebbe il primo abbonato?","Chi ha la cronologia del browser più disturbante?","Chi è il più probabile a farlo in un bagno pubblico e poi lasciare una recensione?","Chi ha il record di partner del gruppo?","Chi finirebbe in un club per scambisti per sbaglio, e resterebbe?","Chi fingerebbe di più a letto?","Chi è il più rumoroso a letto, secondo i suoi vicini?","Chi è il più probabile a farlo sulla scrivania del capo?","Chi ha il segreto più sporco che non uscirà mai?","Chi è il più probabile a farlo al primo appuntamento e chiamare un taxi subito dopo?","Chi ha il feticcio più strano?","Chi si porterebbe a letto qualcuno di questa stanza se nessuno lo sapesse mai?","Chi potrebbe scrivere un libro sulle sue avventure? Come si intitolerebbe?"]
 };
 /* Non ho mai */
 const MAI={
-1:["Non ho mai baciato qualcuno la sera stessa in cui l'ho conosciuto","Non ho mai avuto una cotta per un professore o un capo","Non ho mai scritto a un ex da ubriaco","Non ho mai usato un'app di incontri","Non ho mai spiato il telefono del partner","Non ho mai baciato qualcuno di questa stanza","Non ho mai fatto ghosting a qualcuno","Non ho mai lasciato qualcuno per messaggio","Non ho mai mentito sulla mia età per rimorchiare","Non ho mai spiato un ex sui social","Non ho mai pianto per amore in pubblico","Non ho mai avuto una cotta per il partner di un amico","Non ho mai baciato due persone nella stessa sera","Non ho mai mandato un messaggio alla persona sbagliata","Non ho mai finto di essere single","Non ho mai dimenticato il nome di qualcuno che ho baciato","Non ho mai avuto un appuntamento al buio","Non ho mai fatto il bagno nudo","Non ho mai detto «ti amo» senza pensarlo","Non ho mai flirtato per avere uno sconto o un favore"],
-2:["Non ho mai mandato foto o video hot","Non ho mai tradito un partner","Non ho mai avuto un'avventura di una notte","Non ho mai avuto un amico o un'amica di letto","Non ho mai fatto strip poker","Non ho mai dormito a casa di uno sconosciuto","Non ho mai mentito sul numero dei miei partner","Non ho mai fatto sesso in macchina","Non ho mai baciato una persona dello stesso sesso","Non ho mai fatto un sogno erotico su qualcuno di questa stanza","Non ho mai fatto sesso con l'ex di un amico","Non ho mai fatto sesso al primo appuntamento","Non ho mai fatto sexting con qualcuno mai visto dal vivo","Non ho mai fatto l'amore all'aperto","Non ho mai avuto una storia con un collega","Non ho mai baciato qualcuno solo per far ingelosire un altro","Non ho mai tradito guardando l'altro negli occhi","Non ho mai fatto sesso mentre qualcuno poteva sentire","Non ho mai indossato lingerie per fare una sorpresa","Non ho mai fatto sesso a casa dei miei genitori"],
-3:["Non ho mai fatto sesso in un posto pubblico","Non ho mai finto un orgasmo","Non ho mai fatto una cosa a tre","Non ho mai chiamato qualcuno con il nome sbagliato a letto","Non ho mai comprato un giocattolo per adulti","Non ho mai fatto sesso per ottenere qualcosa","Non ho mai fatto qualcosa di sporco in ufficio o a scuola","Non ho mai fatto sesso senza ricordare il nome dell'altro","Non ho mai insultato il partner durante il sesso","Non ho mai mandato nudi a qualcuno che non conoscevo","Non ho mai fatto sesso in un bagno pubblico","Non ho mai usato manette o una benda","Non ho mai girato un video a letto","Non ho mai fatto sesso con due persone diverse nello stesso giorno","Non ho mai pagato per qualcosa di sessuale","Non ho mai fatto sesso con qualcuno molto più grande di me","Non ho mai fatto sesso in un camerino","Non ho mai frequentato due persone insieme senza dirlo","Non ho mai fatto sesso al telefono","Non ho mai provato un gioco di ruolo a letto"]
+1:["Non ho mai finto una telefonata per evitare qualcuno","Non ho mai scritto «ahahah» senza nemmeno sorridere","Non ho mai spiato il profilo di un ex con un account falso","Non ho mai mentito sulla mia età in un locale","Non ho mai messo like per sbaglio mentre spiavo qualcuno","Non ho mai baciato qualcuno solo per vincere una scommessa","Non ho mai mandato un vocale e poi l'ho cancellato in preda al panico","Non ho mai fatto ghosting dopo il primo appuntamento","Non ho mai pianto in macchina ascoltando una canzone","Non ho mai detto «ti amo» solo per riempire un silenzio","Non ho mai baciato qualcuno di questa stanza","Non ho mai avuto una cotta per un professore o un capo","Non ho mai flirtato per avere uno sconto","Non ho mai lasciato qualcuno per messaggio","Non ho mai dimenticato il nome di qualcuno che stavo baciando","Non ho mai spiato il nuovo partner del mio ex","Non ho mai finto di essere single","Non ho mai fatto il bagno nudo","Non ho mai controllato il telefono del partner mentre dormiva","Non ho mai dormito vestito, scarpe comprese, dopo una serata"],
+2:["Non ho mai mandato foto o video hot","Non ho mai tradito un partner","Non ho mai avuto un'avventura di una notte","Non ho mai avuto un amico o un'amica di letto","Non ho mai fatto strip poker","Non ho mai dormito a casa di uno sconosciuto","Non ho mai fatto sesso in macchina","Non ho mai fatto un sogno erotico su qualcuno di questa stanza","Non ho mai fatto sesso al primo appuntamento","Non ho mai fatto sexting con qualcuno mai visto dal vivo","Non ho mai avuto una storia con un collega","Non ho mai baciato qualcuno per far ingelosire un altro","Non sono mai tornato a casa all'alba con i vestiti della sera prima","Non ho mai fatto sesso a casa dei miei, con loro in casa","Non ho mai mentito sul numero dei miei partner","Non ho mai baciato una persona dello stesso sesso","Non ho mai rimorchiato in un posto dove non si dovrebbe (chiesa, ospedale, funerale)","Non ho mai indossato lingerie per fare una sorpresa","Non ho mai flirtato con il partner di un amico","Non ho mai cancellato una chat intera per paura che la leggessero"],
+3:["Non ho mai fatto sesso in un posto pubblico","Non ho mai finto un orgasmo","Non ho mai fatto una cosa a tre","Non ho mai chiamato qualcuno con il nome sbagliato a letto","Non ho mai comprato un giocattolo per adulti","Non ho mai fatto qualcosa di sporco in ufficio o a scuola","Non ho mai fatto sesso senza sapere il nome dell'altro","Non ho mai mandato nudi a qualcuno che non conoscevo","Non ho mai fatto sesso in un bagno pubblico","Non ho mai usato manette o una benda","Non ho mai girato un video a letto","Non ho mai fatto sesso con due persone diverse nello stesso giorno","Non ho mai fatto sesso in un camerino","Non ho mai frequentato due persone insieme senza dirlo","Non ho mai provato un gioco di ruolo a letto","Non ho mai fatto sesso mentre qualcuno poteva sentire","Non ho mai fatto sesso con l'ex di un amico","Non ho mai fatto sesso per ottenere qualcosa","Non ho mai pagato per qualcosa di sessuale","Non ho mai fatto sesso al telefono"]
 };
 /* Patata bollente: penitenze */
 const PEN={
@@ -528,6 +532,7 @@ const SER_GAMES=[
 const GAMES=[
 {k:"imp",e:"🕵️",t:"L'Impostore",d:"Tutti sanno la parola segreta tranne uno. Con le modalità Infiltrato e Paranoia nessuno si fida più di nessuno.",p:"3-12 giocatori · 10 minuti",min:3,go:"Inizia: distribuisci le parole"},
 {k:"odv",e:"😈",t:"Obbligo o Verità",d:"Sfide e confessioni con i vostri nomi dentro. Occhio ai Jolly: rimbalzi, coppie e leggi.",p:"2-12 giocatori · quanto volete",min:2,go:"Inizia il primo turno"},
+{k:"lupus",e:"🐺",t:"Lupus in Tabula",d:"Lupi travestiti da cittadini e un villaggio che deve smascherarli. Senza moderatore, con 16 imprevisti tra cui il Morso.",p:"5-12 giocatori · 20-40 minuti",min:5,go:"Distribuisci i ruoli segreti"},
 {k:"ruota",e:"🎡",t:"Ruota del peccato",d:"La prima ruota sceglie la vittima, la seconda decide il suo destino.",p:"2-12 giocatori · a giri",min:2,go:"Gira la prima ruota"},
 {k:"prob",e:"👆",t:"Il più probabile",d:"Puntate il dito tutti insieme. A sorpresa arrivano i Duelli uno contro uno.",p:"3+ giocatori · veloce",min:3,go:"Prima carta"},
 {k:"mai",e:"🙊",t:"Non ho mai",d:"Chi l'ha fatto beve. Ogni 6 carte scatta l'Interrogatorio.",p:"3+ giocatori · veloce",min:3,go:"Prima carta"},
@@ -545,6 +550,10 @@ odv:{short:[["👤","L'app vi dice <b>a chi tocca</b>."],["🎯","Quel giocatore
  ex:"Tocca a Giulia, sceglie Verità: «Cosa trovi di attraente in Marco?». Esce il Jolly Specchio: dopo aver risposto, gira la domanda a chi vuole.",
  full:["Le carte usano i vostri nomi: l'app sceglie a caso chi coinvolgere.","A ogni turno puoi cambiare carta una volta (se non è uscito un Jolly).","Le sfide che coinvolgono un'altra persona valgono solo se anche lei è d'accordo.","L'app conta i sorsi di chi passa: la classifica è nel menu."],
  tip:"Si può bere anche acqua: il gioco funziona lo stesso."},
+lupus:{short:[["🎭","Ognuno guarda in segreto il suo <b>ruolo</b>: lupo, veggente, guardia, matto o cittadino. I lupi conoscono il loro branco."],["🌙","Di <b>notte</b> il telefono passa a tutti i vivi, uno alla volta: i lupi scelgono la vittima, veggente e guardia usano il potere, gli altri indicano un sospettato. Così nessuno capisce chi agisce."],["☀️","All'<b>alba</b> l'app annuncia chi è morto e pesca un <b>imprevisto</b> che cambia le regole."],["🔥","Di <b>giorno</b> si discute e si vota chi mandare al rogo. Vince il villaggio se elimina tutti i lupi, vincono i lupi se diventano tanti quanti gli altri."]],
+ ex:"Esce <b>Il Morso</b>: quella notte i lupi trasformano Sara invece di ucciderla. Il giorno dopo Marco giura che Sara è innocente, perché la Veggente l'aveva controllata. Ma ora Sara è un lupo, e non lo sa ancora nemmeno lei.",
+ full:["🐺 Lupi: si conoscono e di notte vedono i voti del branco. Muore la vittima più votata.","🔮 Veggente: ogni notte scopre se una persona è un lupo.","🛡️ Guardia: ogni notte protegge una persona dai lupi, mai sé stessa e mai la stessa due notti di fila.","🤪 Matto: vince da solo se il villaggio lo manda al rogo.","Ruoli: 1 lupo fino a 6 giocatori, 2 fino a 9, 3 da 10 in su.","Imprevisti (16): Il Morso, Luna di sangue, Collana d'aglio, Nebbia, Silenzio forzato, Processo lampo, Voto segreto, Elezione del sindaco, Il Cacciatore, Autopsia, Soffiata anonima, Ultime parole, Brindisi, Colpo di fulmine, Confessione pubblica, Resurrezione.","Chi viene morso diventa lupo e lo scopre solo la notte dopo, quando riceve il telefono.","I morti non parlano e non votano. Di giorno c'è il tasto per riguardare il proprio ruolo."],
+ tip:"Anche se non hai poteri, di notte prenditi qualche secondo per scegliere come se stessi agendo davvero: chi fa troppo in fretta si tradisce."},
 ruota:{short:[["🎡","Toccate <b>Gira</b>: la prima ruota sceglie una <b>vittima</b> tra i giocatori."],["🎲","La vittima gira la seconda ruota: decide il suo <b>destino</b> (bere, verità, obbligo, bacio, leggi…)."],["✅","La vittima esegue. Chi si rifiuta beve due sorsi. Poi si gira per una nuova vittima."]],
  ex:"La prima ruota sceglie Sara. La seconda dice 👑 Re della serata: tutti bevono tranne lei.",
  full:["Le leggi inventate con 📜 valgono fino alla fine della serata.","🤐 Muto: chi parla prima del prossimo giro beve un sorso per ogni parola.","I sorsi di Bevi, Bevi doppio e Re vengono segnati da soli nella classifica."],
@@ -589,6 +598,7 @@ let S=Object.assign({
   mode:'classic',    // 'classic' | 'inf' (Infiltrato)
   paranoia:false,    // a volte nessun impostore
   patCat:true,       // Patata bollente con categorie
+  luImp:true,luMatto:true,luReveal:true,luTime:3, // Lupus in Tabula
   spice:2,           // livello di piccantezza: 1 Soft, 2 Hot, 3 Estremo
   custom:[],         // carte scritte dai giocatori: [{t:'obb'|'ver'|'prob'|'mai'|'pen', x:'testo'}]
   sound:true,ok:false,
@@ -731,12 +741,13 @@ function openG(k,keep){
   screen({keep,top:{title:''},body:`<div class="hero sm"><div class="logo">${g.e}</div><h1>${g.t}</h1><p class="sub">${g.p}</p></div>
   ${howTo(k)}
   ${k=='imp'?impSettings():''}
+  ${k=='lupus'?lupSettings():''}
   ${k=='pat'?`<section class="card"><h3 class="cap">Impostazioni</h3>${sw('patCat','🗣️ Con categorie: prima di passare devi dire una parola a tema')}</section>`:''}
   <section class="card"><div class="ch"><h2>👥 Giocatori (${n})</h2><button class="link sm" onclick="home()">Modifica</button></div><p class="muted" style="margin:0">${n?S.players.map(esc).join(' · '):'Nessuno: aggiungili dal menu.'}</p></section>
   ${k=='imp'&&Object.keys(S.pts).length?`<section class="card"><div class="ch"><h2>🏆 Classifica</h2><button class="link sm" onclick="S.pts={};save();openG('imp',1)">Azzera</button></div>${board(S.pts,'pt')}</section>`:''}`,
   foot:ok?`<button class="btn big" onclick="startG('${k}')">${g.go}</button>`:`<p class="warn">Servono almeno ${g.min} giocatori (ora ${n}).</p><button class="btn" onclick="home()">Aggiungi i giocatori</button>`});
 }
-function startG(k){INGAME=true;wake();ac();({imp:impStart,odv:odvStart,ruota:ruotaStart,prob:()=>deckStart('prob'),mai:()=>deckStart('mai'),pat:patStart})[k]()}
+function startG(k){INGAME=true;wake();ac();({lupus:lupStart,imp:impStart,odv:odvStart,ruota:ruotaStart,prob:()=>deckStart('prob'),mai:()=>deckStart('mai'),pat:patStart})[k]()}
 
 </script>
 <script>
@@ -930,6 +941,255 @@ function odvCard(t,swp){
 function odvDone(){if(G.hasCard)stat(G.t=='o'?'brave':'honest',G.names[G.i]);odvNext()}
 function odvPass(){const n=G.names[G.i];drink(n);stat('ref',n);toast('🍺 '+n+' beve un sorso');odvNext()}
 function odvNext(){G.i=(G.i+1)%G.names.length;if(serStep())return;odvTurn()}
+
+</script>
+<script>
+/* =====================================================================
+   Party 18+ — LUPUS IN TABULA (un solo telefono, nessun moderatore)
+   Flusso: lupStart → ruoli segreti (lupHand → lupReveal) × giocatori
+           → lupNightIntro → notte (lupHand → lupAct → lupDone) × vivi
+           → lupDawn (morti + imprevisto) → lupDay (discussione)
+           → lupVote (a dita o segreto) → lupLynch → notte successiva…
+   Di notte il telefono passa a TUTTI i vivi: chi non ha poteri indica
+   comunque un sospetto, così nessuno capisce chi agisce.
+   ===================================================================== */
+
+const LROLES={
+ lupo:{e:'🐺',t:'Lupo',art:'un',team:'lupi',d:'Di notte, con gli altri lupi, scegli chi sbranare. Di giorno fingi di essere un innocente cittadino.'},
+ veggente:{e:'🔮',t:'Veggente',art:'la',team:'villaggio',d:'Ogni notte scopri se una persona è un lupo. Usa l\'informazione con astuzia: se ti scoprono, sei il primo bersaglio.'},
+ guardia:{e:'🛡️',t:'Guardia',art:'la',team:'villaggio',d:'Ogni notte proteggi una persona dai lupi. Mai te stesso, mai la stessa persona due notti di fila.'},
+ matto:{e:'🤪',t:'Matto',art:'il',team:'matto',d:'Vinci da solo se il villaggio ti manda al rogo. Fatti sospettare, ma non troppo presto.'},
+ cittadino:{e:'🧑‍🌾',t:'Cittadino',art:'un',team:'villaggio',d:'Nessun potere: osserva, ascolta, accusa. Il villaggio vince solo se scovate tutti i lupi.'}
+};
+let L=null;
+const lupTop=()=>({title:'Lupus in Tabula',help:'lupus'});
+const lAlive=()=>L.alive.map((a,i)=>a?i:-1).filter(i=>i>=0);
+const lNm=i=>`<b class="nm">${esc(L.names[i])}</b>`;
+function lSusp(){const a=lAlive();let best=-1,v=-1;a.forEach(i=>{const s=L.susp[i]||0;if(s>v){v=s;best=i}});return v>0?best:pick(a)}
+function lupComp(n){const w=n<=6?1:n<=9?2:3,r=Array(w).fill('lupo');if(n>=5)r.push('veggente');if(n>=6)r.push('guardia');if(S.luMatto&&n>=7)r.push('matto');while(r.length<n)r.push('cittadino');return r}
+function lupCompTxt(n){if(n<5)return 'Servono almeno 5 giocatori.';const c={};lupComp(n).forEach(r=>c[r]=(c[r]||0)+1);
+  const pl={lupo:'Lupi',veggente:'Veggenti',guardia:'Guardie',matto:'Matti',cittadino:'Cittadini'};
+  return `Con ${n} giocatori: `+Object.entries(c).map(([r,k])=>`${k} ${LROLES[r].e} ${k>1?pl[r]:LROLES[r].t}`).join(' · ')}
+
+/* Imprevisti: c = condizione per uscire, fx = effetto, restituisce il testo da mostrare */
+const LIMP=[
+ {id:'sangue',e:'🌕',t:'Luna di sangue',c:()=>lAlive().length>=5,fx:()=>{L.mods.sangue=true;return 'Stanotte i lupi hanno doppia fame: moriranno le due persone più votate dai lupi.'}},
+ {id:'aglio',e:'🧄',t:'Collana d\'aglio',c:()=>true,fx:()=>{L.mods.aglio=true;return 'Il villaggio si è riempito d\'aglio: stanotte i lupi non potranno uccidere nessuno. Ma devono comunque fingere di scegliere.'}},
+ {id:'muto',e:'🤐',t:'Silenzio forzato',c:()=>lAlive().length>=4,fx:()=>{const s=lSusp();L.day.muto=s;return `${lNm(s)} ha russato tutta la notte e ha perso la voce: oggi non può parlare, può solo votare.`}},
+ {id:'lampo',e:'⚡',t:'Processo lampo',c:()=>true,fx:()=>{L.day.lampo=true;return 'Il sindaco ha fretta: oggi la discussione dura la metà del tempo.'}},
+ {id:'segreto',e:'🗳️',t:'Voto segreto',c:()=>true,fx:()=>{L.day.segreto=true;return 'Oggi si vota in segreto: il telefono passa a tutti i vivi e nessuno vede il voto degli altri.'}},
+ {id:'autopsia',e:'🔍',t:'Autopsia',c:()=>L.lastDead.some(d=>!L.rev[d]),fx:()=>{const d=L.lastDead.find(x=>!L.rev[x]);L.rev[d]=1;const r=LROLES[L.roles[d]];return `Il medico legale ha parlato: ${lNm(d)} era ${r.art} ${r.e} ${r.t}.`}},
+ {id:'soffiata',e:'🕵️',t:'Soffiata anonima',c:()=>lAlive().some(i=>L.roles[i]=='lupo')&&lAlive().some(i=>L.roles[i]!='lupo'),
+  fx:()=>{const w=pick(lAlive().filter(i=>L.roles[i]=='lupo')),o=pick(lAlive().filter(i=>L.roles[i]!='lupo')),p=shuf([w,o]);return `Una lettera anonima sotto la porta del sindaco: «Tra ${lNm(p[0])} e ${lNm(p[1])} c'è almeno un lupo.»`}},
+ {id:'parole',e:'👻',t:'Ultime parole',c:()=>L.lastDead.length>0,fx:()=>`Lo spirito di ${lNm(L.lastDead[0])} torna per un momento: ha 20 secondi per un'ultima accusa ad alta voce. Poi silenzio eterno.`},
+ {id:'brindisi',e:'🍺',t:'Brindisi del villaggio',c:()=>true,fx:()=>{const s=lSusp();lAlive().forEach(i=>drink(L.names[i],i===s?2:1));return `Tutti i vivi bevono un sorso. ${lNm(s)}, il più sospettato di stanotte, ne beve due.`}},
+ {id:'fulmine',e:'💘',t:'Colpo di fulmine',c:()=>lAlive().length>=4,fx:()=>{const [a,b]=shuf(lAlive());L.day.amanti=[a,b];return `Cupido ha colpito: ${lNm(a)} e ${lNm(b)} sono innamorati per tutta la giornata. Non possono votarsi a vicenda e devono difendersi a vicenda.`}},
+ {id:'confessione',e:'🎭',t:'Confessione pubblica',c:()=>true,fx:()=>`${lNm(pick(lAlive()))} deve dichiarare ad alta voce il proprio ruolo. Può mentire, ma se a fine partita si scopre la bugia beve due sorsi.`},
+ {id:'morso',e:'🦷',t:'Il Morso',c:()=>lAlive().filter(i=>L.roles[i]!='lupo').length>=3,fx:()=>{L.mods.morso=true;return 'Stanotte i lupi non uccidono: mordono. La loro vittima diventerà un lupo in segreto… e lo scoprirà solo la notte dopo. Da domani non fidatevi di nessuno, nemmeno di chi avete già verificato.'}},
+ {id:'nebbia',e:'🌫️',t:'Nebbia',c:()=>lAlive().some(i=>L.roles[i]=='veggente'),fx:()=>{L.mods.nebbia=true;return 'Una nebbia fittissima scende sul villaggio: stanotte la Veggente non vedrà niente.'}},
+ {id:'sindaco',e:'🎖️',t:'Elezione del sindaco',c:()=>lAlive().length>=4,fx:()=>{L.day.sindaco=true;return 'Prima di discutere eleggete un sindaco per alzata di mano. Oggi il suo voto vale doppio e decide i pareggi.'}},
+ {id:'cacciatore',e:'🏹',t:'Il Cacciatore',c:()=>lAlive().length>=4,fx:()=>{L.day.cacciatore=true;return 'Chi oggi finisce al rogo imbraccia il fucile: prima di morire sceglie una persona da portarsi dietro.'}},
+ {id:'resurrezione',e:'🪦',t:'Resurrezione',c:()=>L.lastDead.length>0&&!L.resUsed,fx:()=>{const d=L.lastDead[0];L.alive[d]=true;L.resUsed=true;L.lastDead=L.lastDead.filter(x=>x!==d);return `Lo stregone del villaggio ha fatto un rito proibito: ${lNm(d)} torna in vita, con il suo ruolo!`}}
+];
+
+/* ---------- Impostazioni nella pagina del gioco ---------- */
+function lupSettings(){
+  return `<section class="card"><h3 class="cap">Impostazioni</h3>
+  ${sw('luImp','🎲 Imprevisti all\'alba')}${sw('luMatto','🤪 Aggiungi il Matto (da 7 giocatori)','openG(\'lupus\',1)')}${sw('luReveal','🔥 Svela il ruolo di chi va al rogo')}
+  <div class="srow"><div><span>⏱️ Discussione di giorno</span></div><div class="stepper"><button onclick="luStp(-1)" aria-label="Meno">−</button><b>${S.luTime} min</b><button onclick="luStp(1)" aria-label="Più">+</button></div></div>
+  <p class="muted" style="margin:10px 0 0">${lupCompTxt(S.players.length)}</p></section>`;
+}
+function luStp(d){S.luTime=Math.max(1,Math.min(10,S.luTime+d));save();openG('lupus',1)}
+
+/* ---------- Passaggio del telefono e carta nascosta ---------- */
+function lupHand(i,kicker,next){
+  L.cb=next;const nm=L.names[i];
+  screen({top:lupTop(),body:`<div class="center"><p class="kicker">${kicker}</p><p class="muted" style="margin-top:18px">Passa il telefono a</p>${av(nm,'xl')}<div class="name">${esc(nm)}</div><p class="muted">Gli altri guardano altrove.</p></div>`,
+   foot:`<button class="btn big" onclick="L.cb()">Sono ${esc(nm)}</button>`});
+}
+function lupRoleFace(i){
+  const r=LROLES[L.roles[i]],mates=L.roles[i]=='lupo'?L.names.filter((_,k)=>k!==i&&L.roles[k]=='lupo'):[];
+  if(L.bitten[i])L.told[i]=1;
+  return `<div class="face secret"><div class="emoji">${r.e}</div><div class="imp">${L.bitten[i]?'Sei stato morso: ':''}${r.t}</div><p class="note">${r.d}</p>
+   ${L.roles[i]=='lupo'?`<div class="clue"><small>Il tuo branco</small>${mates.length?mates.map(esc).join(', '):'Sei l\'unico lupo'}</div>`:''}</div>`;
+}
+function holdBind(onSeen){
+  const hb=$('#hb');let seen=false;
+  const on=e=>{e.preventDefault();hb.classList.add('show');seen=true};
+  const off=()=>{hb.classList.remove('show');if(seen)onSeen()};
+  hb.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(t=>hb.addEventListener(t,off));
+  hb.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});hb.addEventListener('contextmenu',e=>e.preventDefault());
+}
+function lupHoldScreen(i,kicker,btn,next){
+  L.cb=next;
+  screen({top:lupTop(),body:`<p class="center kicker">${kicker}</p><div class="hold" id="hb">${lupRoleFace(i)}<div class="face cover"><div class="fing">👆</div><b>Tieni premuto qui</b><span>Il tuo ruolo si vede solo finché tieni il dito sullo schermo</span></div></div>
+   <p class="center muted" id="hm">Quando hai letto, togli il dito.</p>`,foot:`<button class="btn" id="nx" disabled onclick="L.cb()">${btn}</button>`});
+  holdBind(()=>{$('#nx').disabled=false;$('#hm').textContent='Fatto. Ora tocca il pulsante qui sotto.'});
+}
+
+/* ---------- Inizio e ruoli ---------- */
+function lupStart(){
+  const names=S.players.slice(),n=names.length;
+  L={names,roles:shuf(lupComp(n)),alive:Array(n).fill(true),night:1,lastProt:null,mods:{},day:{},rev:{},lastDead:[],resUsed:false,usedImp:new Set(),susp:{},orig:{},bitten:{},told:{}};G=L;
+  lupRoleNext(0);
+}
+function lupRoleNext(i){
+  if(i>=L.names.length)return lupNightIntro();
+  lupHand(i,`🎭 Ruoli segreti · ${i+1} di ${L.names.length}`,()=>lupHoldScreen(i,esc(L.names[i]),i==L.names.length-1?'Ho visto ✓ Inizia la prima notte':'Ho visto ✓ Passa al prossimo',()=>lupRoleNext(i+1)));
+}
+
+/* ---------- Notte ---------- */
+function lupNightIntro(){
+  stopAll();L.wv={};L.susp={};L.prot=null;L.order=lAlive();L.k=0;
+  const notes=[];if(L.mods.sangue)notes.push('🌕 <b>Luna di sangue</b>: stanotte i lupi colpiscono due volte.');if(L.mods.aglio)notes.push('🧄 <b>Collana d\'aglio</b>: stanotte i lupi non possono uccidere.');if(L.mods.morso)notes.push('🦷 <b>Il Morso</b>: stanotte la vittima dei lupi diventerà un lupo.');if(L.mods.nebbia)notes.push('🌫️ <b>Nebbia</b>: stanotte la Veggente non vede niente.');
+  screen({top:lupTop(),body:`<div class="center"><div class="logo xl">🌙</div><h1>Notte <span>${L.night}</span></h1><p class="sub">Il villaggio si addormenta.</p></div>
+   <section class="card"><ol class="how">
+    <li><span class="n">📱</span><p>Il telefono passa a <b>tutti i vivi</b>, uno alla volta. Gli altri chiudono gli occhi o guardano altrove.</p></li>
+    <li><span class="n">🤫</span><p>Chi ha un potere lo usa. Chi non ce l'ha indica comunque <b>il suo sospettato</b>, con calma: così nessuno capisce chi agisce.</p></li></ol>
+    ${notes.length?`<div class="ex"><b>Questa notte</b>${notes.map(x=>`<p>${x}</p>`).join('')}</div>`:''}</section>`,
+   foot:`<button class="btn big" onclick="lupNightNext()">🌙 Inizia la notte</button>`});
+}
+function lupNightNext(){
+  if(L.k>=L.order.length)return lupDawn();
+  const i=L.order[L.k];lupHand(i,`🌙 Notte ${L.night} · ${L.k+1} di ${L.order.length}`,()=>lupAct(i));
+}
+function lupAct(i){
+  const role=L.roles[i],r=LROLES[role];let title,instr,targets=lAlive().filter(j=>j!==i),extra='';
+  if(role=='lupo'){
+    targets=targets.filter(j=>L.roles[j]!='lupo');title='🐺 Sei un Lupo';instr=L.mods.morso?'🦷 Stanotte si morde: chi scegliete diventerà uno di voi.':'Scegli chi sbranare stanotte. Vince la vittima più votata dal branco.';
+    if(L.bitten[i]&&!L.told[i]){L.told[i]=1;title='🦷 Sei stato morso!';instr=`Ieri notte i lupi ti hanno morso: ora sei un lupo${L.orig[i]?' (prima eri '+LROLES[L.orig[i]].art+' '+LROLES[L.orig[i]].t+')':''}. Vinci con il branco. Scegli chi sbranare.`}
+    const mates=L.names.map((_,k)=>k).filter(k=>k!==i&&L.roles[k]=='lupo');
+    const votes=Object.entries(L.wv).flatMap(([t,vs])=>vs.map(v=>`${esc(L.names[v])} → <b>${esc(L.names[t])}</b>`));
+    extra=`<div class="ex"><b>Il branco</b><p>${mates.length?mates.map(k=>esc(L.names[k])+(L.alive[k]?'':' 💀')).join(', '):'Sei l\'unico lupo'}</p>${votes.length?`<p>Voti di stanotte: ${votes.join(' · ')}</p>`:''}${L.mods.aglio?'<p>🧄 Stanotte c\'è l\'aglio: il tuo voto non ucciderà nessuno.</p>':''}</div>`;
+  }else if(role=='veggente'){title='🔮 Sei la Veggente';instr='Scegli una persona: scoprirai se è un lupo.'}
+  else if(role=='guardia'){targets=targets.filter(j=>j!==L.lastProt);if(!targets.length)targets=lAlive().filter(j=>j!==i);title='🛡️ Sei la Guardia';instr='Scegli chi proteggere stanotte.'+(L.lastProt!=null&&L.alive[L.lastProt]?` Non puoi proteggere di nuovo ${esc(L.names[L.lastProt])}.`:'')}
+  else{title=`${r.e} Sei ${r.art} ${r.t}`;instr='Non hai poteri notturni. Indica la persona di cui ti fidi di meno: all\'alba si saprà chi è il più sospettato.'}
+  L.sel=null;L.actor=i;
+  screen({top:lupTop(),body:`<div class="center"><p class="kicker">${esc(L.names[i])}</p><h1 style="font-size:28px">${title}</h1><p class="sub">${instr}</p></div>${extra}
+   <div class="vote">${targets.map(j=>`<button id="lp${j}" onclick="lupSel(${j})">${av(L.names[j],'sm')}<span>${esc(L.names[j])}</span></button>`).join('')}</div>`,
+   foot:`<button class="btn big" id="lok" disabled onclick="lupConfirm()">Scegli una persona</button>`});
+}
+function lupSel(j){document.querySelectorAll('.vote button').forEach(b=>b.classList.remove('on'));$('#lp'+j).classList.add('on');L.sel=j;const b=$('#lok');b.disabled=false;b.textContent='Confermo: '+L.names[j]}
+function lupConfirm(){
+  const i=L.actor,j=L.sel,role=L.roles[i];if(j==null)return;let res='';
+  if(role=='lupo')(L.wv[j]=L.wv[j]||[]).push(i);
+  else if(role=='veggente'&&L.mods.nebbia){res=`<div class="tcard"><p>🌫️ La nebbia copre tutto. Stanotte non vedi niente.</p></div>`}
+  else if(role=='veggente'){const w=L.roles[j]=='lupo';res=`<div class="tcard ${w?'bad':''}"><p>${esc(L.names[j])} ${w?'<br>🐺 È un lupo!':'<br>😇 Non è un lupo'}</p></div>`}
+  else if(role=='guardia')L.prot=j;
+  else L.susp[j]=(L.susp[j]||0)+1;
+  screen({top:lupTop(),body:`<div class="center"><div class="logo">${res?'🔮':'✓'}</div><h1 style="font-size:28px">${res?'La visione':'Scelta registrata'}</h1></div>${res}
+   <p class="center muted">Ora nascondi lo schermo e passa il telefono.</p>`,foot:`<button class="btn big" onclick="L.k++;lupNightNext()">Nascondi e passa →</button>`});
+}
+
+/* ---------- Alba ---------- */
+function lupDawn(){
+  let victims=[];
+  if(!L.mods.aglio){const ent=Object.entries(L.wv).map(([t,v])=>[+t,v.length+Math.random()*.5]).sort((a,b)=>b[1]-a[1]);victims=ent.slice(0,L.mods.sangue?2:1).map(e=>e[0])}
+  const saved=victims.filter(v=>v===L.prot);let killed=victims.filter(v=>v!==L.prot);
+  if(L.mods.morso){killed.forEach(v=>{L.orig[v]=L.orig[v]||L.roles[v];L.roles[v]='lupo';L.bitten[v]=1});killed=[]}
+  killed.forEach(v=>L.alive[v]=false);L.lastDead=killed;L.lastProt=L.prot;const wasAglio=L.mods.aglio,wasMorso=L.mods.morso;L.mods={};L.day={};
+  const lines=[];
+  if(killed.length)lines.push(...killed.map(v=>`<div class="tcard bad"><p>💀 Stanotte è morto ${esc(L.names[v])}</p></div>`));
+  else lines.push(`<div class="tcard"><p>${wasMorso?'🦷 Stanotte non è morto nessuno… ma qualcuno potrebbe essersi svegliato diverso.':wasAglio?'🧄 L\'aglio ha funzionato: nessuno è morto.':saved.length?'🛡️ I lupi hanno attaccato, ma la vittima è stata salvata!':'😮 Stanotte non è morto nessuno.'}</p></div>`);
+  if(saved.length&&killed.length)lines.push('<p class="center muted">🛡️ Una delle vittime è stata salvata dalla guardia.</p>');
+  const s=Object.keys(L.susp).length?lSusp():null;
+  if(s!=null&&L.alive[s])lines.push(`<p class="center muted">👀 Il più sospettato della notte: <b>${esc(L.names[s])}</b></p>`);
+  const win=lupWin();if(win)return lupEnd(win);
+  let imp='';
+  if(S.luImp&&Math.random()<.7){let pool=LIMP.filter(x=>!L.usedImp.has(x.id)&&x.c());if(!pool.length){L.usedImp=new Set(['resurrezione']);pool=LIMP.filter(x=>!L.usedImp.has(x.id)&&x.c())}
+    if(pool.length){const x=pick(pool);L.usedImp.add(x.id);imp=`<div class="jolly"><div class="je">${x.e}</div><b>Imprevisto: ${x.t}</b><p>${x.fx()}</p></div>`;vib([40,40,40]);tune([660,880,1320])}}
+  screen({top:lupTop(),body:`<div class="center"><div class="logo xl">☀️</div><h1>Giorno <span>${L.night}</span></h1><p class="sub">Il villaggio si sveglia.</p></div>${lines.join('')}${imp}`,
+   foot:`<button class="btn big" onclick="lupDay()">🗣️ Inizia la discussione</button>`});
+}
+
+/* ---------- Giorno ---------- */
+function lupDay(){
+  L.t=Math.round(S.luTime*60*(L.day.lampo?.5:1));L.run=true;lupDayView();
+  TI=setInterval(()=>{if(!L.run)return;L.t--;const e=$('#tm');if(e){e.textContent=fmt(L.t);e.classList.toggle('low',L.t<=30)}if(L.t<=10&&L.t>0)beep(1200,.05,.08);
+    if(L.t<=0){clearInterval(TI);beep(440,.5,.18,'sawtooth');vib([200,100,200]);lupVote()}},1000);
+}
+function lupDayView(){
+  const notes=[];if(L.day.muto!=null&&L.alive[L.day.muto])notes.push(`🤐 ${lNm(L.day.muto)} non può parlare.`);
+  if(L.day.amanti)notes.push(`💘 ${lNm(L.day.amanti[0])} e ${lNm(L.day.amanti[1])} non possono votarsi a vicenda.`);if(L.day.segreto)notes.push('🗳️ Oggi il voto è segreto.');if(L.day.sindaco)notes.push('🎖️ Eleggete un sindaco: il suo voto vale doppio e decide i pareggi.');if(L.day.cacciatore)notes.push('🏹 Chi va al rogo si porta dietro qualcuno.');
+  screen({top:lupTop(),body:`<div class="tbar"><span class="pill">☀️ Giorno ${L.night}</span><button class="timer-chip" onclick="L.run=!L.run;$('#te').textContent=L.run?'⏸':'▶'" aria-label="Pausa"><span id="tm">${fmt(L.t)}</span><em id="te">${L.run?'⏸':'▶'}</em></button></div>
+   <div class="say">Discutete: chi sono i lupi? Accusate, difendetevi, mentite. Allo scadere del tempo si vota chi mandare <b>al rogo</b>.</div>
+   ${notes.length?`<div class="ex"><b>Regole di oggi</b>${notes.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
+   <h4 class="lab">Villaggio</h4><div class="chips">${L.names.map((n,i)=>`<span class="pchip lchip${L.alive[i]?'':' dead'}">${L.alive[i]?'':'💀 '}${esc(n)}${!L.alive[i]&&L.rev[i]?' '+LROLES[L.roles[i]].e:''}</span>`).join('')}</div>
+   <button class="link" onclick="lupPeek()">🤫 Ho dimenticato il mio ruolo</button>`,
+   foot:`<button class="btn big gold" onclick="lupVote()">🔥 Si vota</button>`});
+}
+function lupPeek(){
+  screen({top:lupTop(),body:`<div class="center"><div class="logo">🤫</div><h1 style="font-size:28px">Chi sei?</h1><p class="sub">Tocca il tuo nome. Gli altri guardano altrove.</p></div>
+   <div class="vote">${lAlive().map(j=>`<button onclick="lupHoldScreen(${j},'${esc(L.names[j]).replace(/'/g,'&#39;')}','Fatto ✓ Torna alla discussione',lupDayView)">${av(L.names[j],'sm')}<span>${esc(L.names[j])}</span></button>`).join('')}</div>`,
+   foot:`<button class="btn sec" onclick="lupDayView()">Annulla</button>`});
+}
+
+/* ---------- Voto ---------- */
+function lupVote(){
+  clearInterval(TI);
+  if(L.day.segreto){L.votes={};L.vk=0;L.voters=lAlive();return lupSecretNext()}
+  L.sel=null;
+  screen({top:lupTop(),body:`<div class="center"><div class="logo">🔥</div><h1>Al <span>rogo</span>!</h1><p class="sub">Contate <b>3, 2, 1</b> e indicate tutti insieme. Poi toccate chi ha preso più dita. I morti non votano.</p></div>
+   <div class="vote">${lAlive().map(j=>`<button id="lp${j}" onclick="lupSel(${j})">${av(L.names[j],'sm')}<span>${esc(L.names[j])}</span></button>`).join('')}</div>
+   <button class="nobody" onclick="lupLynch(null)">🤝 Pareggio: oggi nessuno va al rogo</button>`,
+   foot:`<button class="btn big" id="lok" disabled onclick="lupLynch(L.sel)">Scegli una persona</button>`});
+}
+function lupSecretNext(){
+  if(L.vk>=L.voters.length){
+    const ent=Object.entries(L.votes).map(([t,v])=>[+t,v]).sort((a,b)=>b[1]-a[1]);
+    const tie=!ent.length||(ent.length>1&&ent[0][1]===ent[1][1]);
+    const recap=ent.map(([t,v])=>`${esc(L.names[t])}: ${v}`).join(' · ')||'nessun voto';
+    return screen({top:lupTop(),body:`<div class="center"><div class="logo">🗳️</div><h1>Lo spoglio</h1><p class="sub">${recap}</p></div>`,
+      foot:`<button class="btn big" onclick="lupLynch(${tie?'null':ent[0][0]})">${tie?'Pareggio: nessuno al rogo':'🔥 Al rogo: '+esc(L.names[ent[0][0]])}</button>`});
+  }
+  const i=L.voters[L.vk];
+  lupHand(i,`🗳️ Voto segreto · ${L.vk+1} di ${L.voters.length}`,()=>{
+    let t=lAlive().filter(j=>j!==i);if(L.day.amanti&&L.day.amanti.includes(i))t=t.filter(j=>!L.day.amanti.includes(j));
+    L.sel=null;L.actor=i;
+    screen({top:lupTop(),body:`<div class="center"><p class="kicker">${esc(L.names[i])}</p><h1 style="font-size:28px">Chi mandi al rogo?</h1><p class="sub">Nessuno vedrà il tuo voto.</p></div>
+     <div class="vote">${t.map(j=>`<button id="lp${j}" onclick="lupSel(${j})">${av(L.names[j],'sm')}<span>${esc(L.names[j])}</span></button>`).join('')}</div>`,
+     foot:`<button class="btn big" id="lok" disabled onclick="L.votes[L.sel]=(L.votes[L.sel]||0)+1;L.vk++;lupSecretNext()">Scegli una persona</button>`});
+  });
+}
+function lupLynch(j){
+  let body;
+  if(j==null)body=`<div class="center"><div class="logo xl">🤝</div><h1>Nessuno al rogo</h1><p class="sub">Il villaggio non si è deciso. I lupi ringraziano.</p></div>`;
+  else{
+    L.alive[j]=false;L.lastDead=[];
+    if(L.roles[j]=='matto')return lupEnd('matto',j);
+    if(S.luReveal)L.rev[j]=1;const r=LROLES[L.roles[j]];
+    body=`<div class="center"><div class="logo xl">🔥</div><h1>${esc(L.names[j])}</h1><p class="sub">va al rogo.</p></div>
+     ${S.luReveal?`<div class="tcard ${L.roles[j]=='lupo'?'bad':''}"><p>Era ${r.art} ${r.e} ${r.t}${L.roles[j]=='lupo'?'! 🎉':'. 😬'}</p></div>`:'<p class="center muted">Il suo ruolo resta un mistero…</p>'}`;
+  }
+  const win=lupWin();if(win)return lupEnd(win);
+  if(j!=null&&L.day.cacciatore){L.day.cacciatore=false;L.hunter=j;L.sel=null;
+    return screen({top:lupTop(),body:body+`<div class="jolly"><div class="je">🏹</div><b>Il Cacciatore</b><p>${esc(L.names[j])}, prima di morire scegli chi portarti dietro.</p></div>
+     <div class="vote">${lAlive().map(k=>`<button id="lp${k}" onclick="lupSel(${k})">${av(L.names[k],'sm')}<span>${esc(L.names[k])}</span></button>`).join('')}</div>`,
+     foot:`<button class="btn big" id="lok" disabled onclick="lupHunt(L.sel)">Scegli una persona</button>`})}
+  screen({top:lupTop(),body,foot:`<button class="btn big" onclick="L.night++;lupNightIntro()">🌙 Cala la notte</button>`});
+}
+
+function lupHunt(k){
+  L.alive[k]=false;if(S.luReveal)L.rev[k]=1;const r=LROLES[L.roles[k]];vib([80,40,80]);boom();
+  if(L.roles[k]=='matto')return lupEnd('matto',k);
+  const win=lupWin();if(win)return lupEnd(win);
+  screen({top:lupTop(),body:`<div class="center"><div class="logo xl">🏹</div><h1>${esc(L.names[k])}</h1><p class="sub">viene trascinato via dal Cacciatore.</p></div>
+   ${S.luReveal?`<div class="tcard ${L.roles[k]=='lupo'?'bad':''}"><p>Era ${r.art} ${r.e} ${r.t}${L.roles[k]=='lupo'?'! 🎉':'. 😬'}</p></div>`:''}`,
+   foot:`<button class="btn big" onclick="L.night++;lupNightIntro()">🌙 Cala la notte</button>`});
+}
+/* ---------- Fine ---------- */
+function lupWin(){const a=lAlive(),w=a.filter(i=>L.roles[i]=='lupo').length;return w==0?'villaggio':w>=a.length-w?'lupi':null}
+function lupEnd(win,matto){
+  stopAll();INGAME=false;
+  const T={villaggio:['🏡','Vince il villaggio!','Tutti i lupi sono stati scovati.'],lupi:['🐺','Vincono i lupi!','Il branco ha preso il controllo del villaggio.'],matto:['🤪','Vince il Matto!',`${esc(L.names[matto])} voleva finire al rogo, e ci siete cascati.`]}[win];
+  const winners=L.names.map((_,i)=>i).filter(i=>win=='matto'?i===matto:LROLES[L.roles[i]].team===win);
+  L.names.forEach((n,i)=>{if(!winners.includes(i))drink(n,1)});
+  confetti();tune([523,659,784,1047]);
+  screen({top:{title:'Lupus in Tabula'},body:`<div class="center"><div class="logo xl">${T[0]}</div><h1 class="win">${T[1]}</h1><p class="sub">${T[2]}</p></div>
+   <section class="card"><h3 class="cap">Tutti i ruoli</h3><ol class="board">${L.names.map((n,i)=>`<li><i>${LROLES[L.roles[i]].e}</i><span>${esc(n)}${L.orig[i]?' <small class="muted">🦷 morso, era '+LROLES[L.orig[i]].t+'</small>':''}${winners.includes(i)?' 🏆':''}</span><b>${L.alive[i]?'vivo':'💀'}</b></li>`).join('')}</ol>
+   <p class="muted" style="margin:10px 0 0">🍺 Chi ha perso beve un sorso (già segnato nella classifica).</p></section>`,
+   foot:`<button class="btn big" onclick="INGAME=true;lupStart()">🔁 Nuova partita</button><button class="btn sec" onclick="openG('lupus')">Impostazioni</button>`});
+}
 
 </script>
 <script>

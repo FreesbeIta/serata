@@ -1,0 +1,24 @@
+# Party 18+
+
+Giochi da festa per adulti con un solo telefono che passa di mano. App web statica (HTML/CSS/JS, nessun framework), installabile sulla schermata Home e utilizzabile offline.
+
+Live: https://freesbeita.github.io/serata/
+
+## Struttura
+- `index.html` – pagina sorgente con gli script in ordine
+- `css/style.css` – stile, mobile-first
+- `js/data.js` – contenuti: carte (OBB, VER, PROB, MAI, DUEL per livelli 1-3), categorie Impostore, regole, elenco giochi
+- `js/core.js` – stato (`S` salvato in localStorage `p18_S`), schermate, menu, impostazioni, mazzi senza ripetizioni
+- `js/impostore.js`, `obbligo.js`, `lupus.js`, `ruota.js`, `mazzi.js`, `patata.js`, `carte.js` – giochi di gruppo
+- `js/serata.js` – modalità Serata con premi finali
+- `js/solo.js`, `js/notte.js` – giochi da solo e "Notte brava"
+- `sw.js` – service worker per l'uso offline (cambiare `CACHE` a ogni rilascio)
+
+## Lupus in Tabula
+Senza moderatore: di notte il telefono passa a tutti (lupi, veggente, guardia e chi vota un sospettato), così nessuno capisce chi ha un ruolo. Ruoli: Lupo, Veggente (da 5), Guardia (da 6), Matto (da 7, opzionale), Cittadini. All'alba può uscire uno dei 16 imprevisti, tra cui Il Morso: la vittima diventa lupo in segreto.
+
+## Build e test
+```
+python3 tools/build.py          # crea dist/party18.html (file unico, va copiato come index.html del repo)
+npm i jsdom && node tools/test_flussi.js
+```

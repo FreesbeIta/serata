@@ -1,0 +1,48 @@
+/* Test automatici dei flussi di gioco (browser simulato jsdom).
+   Uso: npm i jsdom && python3 tools/build.py && node tools/test_flussi.js */
+const {JSDOM}=require('jsdom');const fs=require('fs');const path=require('path');
+const file=process.argv[2]||path.join(__dirname,'../dist/party18.html');
+const dom=new JSDOM(fs.readFileSync(file,'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'https://test.local/',beforeParse(w){w.scrollTo=()=>{}}});
+const w=dom.window,E=s=>w.eval(s),$=s=>w.document.querySelector(s);
+const errs=[];w.addEventListener('error',e=>errs.push(e.message));
+let ok=0,ko=0;const check=(n,c)=>{c?ok++:ko++;console.log((c?'✓ ':'✗ ')+n)};
+const txt=()=>w.document.getElementById('app').textContent.replace(/\s+/g,' ');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable:true}));
+(async()=>{
+ check('Ingresso 18+',txt().includes('Ho 18 anni'));$('.foot .btn').click();
+ check('Menu: 7 giochi di gruppo, Serata, 7 da solo',w.document.querySelectorAll('.menu .game').length==7&&!!$('.game.serata')&&w.document.querySelectorAll('.sgame').length==7);
+ for(const n of ['Fabio','Marco','Giulia','Sara','Luca','Anna','Pietro']){$('#pn').value=n;$('form.add').dispatchEvent(new w.Event('submit',{cancelable:true}))}
+ check('7 giocatori',E('S.players.length')==7);
+ // Carte nuove e livelli
+ E("G={names:S.players.slice()};setSpice(1)");const soft=E('VER[1]');let s1=true;for(let i=0;i<30;i++)if(!soft.includes(E("drawC('ver')")))s1=false;check('Soft: solo verità soft',s1);
+ E("setSpice(2)");check('Carte: almeno 18 per livello',['OBB','VER','PROB','MAI'].every(k=>[1,2,3].every(l=>E(k+'['+l+'].length')>=18)));
+ // Impostore
+ E("openG('imp');startG('imp')");const n=E('G.names.length');
+ for(let i=0;i<n;i++){$('.foot .btn').click();const hb=$('#hb');hb.dispatchEvent(new w.Event('pointerdown'));hb.dispatchEvent(new w.Event('pointerup'));$('#nx').click()}
+ check('Impostore: parole viste',txt().includes('Tutti pronti'));$('.foot .btn').click();E('impVote()');E('[...G.imps]').forEach(i=>E('vsel('+i+')'));$('#vok').click();$('.foot .btn').click();check('Impostore: vince il gruppo',txt().includes('Vince il gruppo'));
+ // Obbligo o Verità
+ E("openG('odv');startG('odv')");let jolly=false,named=false;for(let i=0;i<60;i++){E(`odvCard('${i%2?'o':'v'}')`);if($('.jolly'))jolly=true;if($('.tcard .nm'))named=true;E('odvNext()')}
+ check('ODV: jolly e nomi nelle carte',jolly&&named);
+ // Mazzi
+ E("openG('prob');startG('prob')");let duel=false;for(let i=0;i<40;i++){if($('.duel'))duel=true;E('deckNext()')}check('Più probabile: duelli',duel);
+ E("openG('mai');startG('mai')");E('dsel(0)');E('deckNext()');check('Non ho mai: sorso segnato',E('S.drinks.Fabio')>=1);
+ // Patata e Ruota
+ E("openG('pat');startG('pat')");E('patRun()');E('G.last=0;patPass()');E('patBoom()');check('Patata: esplosione',txt().includes('BOOM'));
+ E("openG('ruota');startG('ruota')");$('#sp').click();await wait(4500);check('Ruota: vittima',txt().includes('La vittima è'));
+ // Lupus
+ E("openG('lupus')");check('Lupus: impostazioni e composizione',txt().includes('Con 7 giocatori')&&txt().includes('Imprevisti'));
+ E("startG('lupus')");check('Lupus: 2 lupi e un Matto con 7',E("L.roles.filter(r=>r=='lupo').length")==2&&E("L.roles.includes('matto')"));
+ E('lupNightIntro()');check('Lupus: notte',txt().includes('Notte 1'));
+ // Il Morso: la vittima diventa lupo e lo scopre la notte dopo
+ const v=E("L.roles.findIndex(r=>r!='lupo'&&r!='guardia')");E(`L.mods.morso=true;L.prot=null;L.wv={${v}:[0]};lupDawn()`);
+ check('Lupus: Il Morso trasforma senza uccidere',E(`L.roles[${v}]`)=='lupo'&&E(`L.alive[${v}]`)&&txt().includes('non è morto nessuno'));
+ E(`lupAct(${v})`);check('Lupus: il morso lo scopre la notte dopo',txt().includes('Sei stato morso'));
+ E(`L.alive=L.alive.map((a,i)=>L.roles[i]=='lupo'?false:a);lupDawn()`);check('Lupus: fine partita',txt().includes('Tutti i ruoli'));
+ // Giochi da solo e Notte brava
+ E("soloStart('occhio')");pd($('#og button[data-o="1"]'));check('Occhio di falco: livello',E('G.L')==2);
+ E("soloStart('notte')");$('.nchoices button:last-child').click();await wait(400);check('Notte brava: avanza l\'orario',E('N.t')==20);
+ E("serIntro();serStart(true)");await wait(2600);check('Serata: gioco estratto',!$('#sgo').disabled);
+ E("home()");check('Nessun errore JavaScript',errs.length==0);if(errs.length)console.log(errs);
+ console.log(`\n${ok} superati, ${ko} falliti`);process.exit(ko?1:0);
+})();
