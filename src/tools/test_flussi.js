@@ -39,6 +39,12 @@ const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable
  check('Lupus: Il Morso trasforma senza uccidere',E(`L.roles[${v}]`)=='lupo'&&E(`L.alive[${v}]`)&&txt().includes('non è morto nessuno'));
  E(`lupAct(${v})`);check('Lupus: il morso lo scopre la notte dopo',txt().includes('Sei stato morso'));
  E(`L.alive=L.alive.map((a,i)=>L.roles[i]=='lupo'?false:a);lupDawn()`);check('Lupus: fine partita',txt().includes('Tutti i ruoli'));
+ // Strega, Medium e diario
+ E("S.players=['A','B','C','D','E','F','G','H','I','J'];S.luExtra=true;S.luImp=false;startG('lupus')");check('Lupus: Strega e Medium con 10',E("L.roles.includes('strega')&&L.roles.includes('medium')"));
+ E("lupNightIntro()");const st=E("L.roles.indexOf('strega')"),tg=E(`L.roles.findIndex((r,k)=>r=='cittadino')`);E(`lupAct(${st});lupMode('veleno');lupSel(${tg});lupConfirm();L.wv={};lupDawn()`);
+ check('Strega: il veleno uccide e si consuma',!E(`L.alive[${tg}]`)&&!E('L.potions.veleno')&&E('L.potions.vita'));
+ E(`L.night++;lupNightIntro();lupAct(L.roles.indexOf('medium'))`);check('Medium: vede il ruolo dei morti',txt().includes('Gli spiriti')&&txt().includes('Cittadino'));
+ E(`L.alive=L.alive.map((a,i)=>L.roles[i]=='lupo'?false:a);lupEnd('villaggio')`);check('Diario finale',txt().includes('Cosa è successo davvero')&&txt().includes('avvelena'));
  // Giochi da solo e Notte brava
  E("soloStart('occhio')");pd($('#og button[data-o="1"]'));check('Occhio di falco: livello',E('G.L')==2);
  E("soloStart('notte')");$('.nchoices button:last-child').click();await wait(400);check('Notte brava: avanza l\'orario',E('N.t')==20);

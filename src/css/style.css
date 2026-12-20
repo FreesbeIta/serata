@@ -325,3 +325,6 @@ body[data-nph="3"] .ncard{background:linear-gradient(160deg,#16306b,#0f1430)}
 .lchip{padding:6px 12px}
 .lchip.dead{opacity:.45;text-decoration:line-through}
 .ex p{margin:4px 0 0}
+
+.lmode{display:flex;gap:8px;margin:12px 0 4px}.lmode button{flex:1;min-height:50px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:15.5px;font-weight:600}.lmode button.on{border-color:var(--ac2);background:rgba(255,201,51,.15);color:var(--ac2)}
+.ldiary{padding:10px 0;border-top:1px solid var(--line)}.ldiary:first-of-type{border-top:0;padding-top:2px}.ldiary b{display:block;font-size:14px;color:var(--ac2);margin-bottom:4px}.ldiary p{margin:3px 0;font-size:14.5px;color:var(--tx)}

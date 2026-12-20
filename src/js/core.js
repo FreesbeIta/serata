@@ -22,7 +22,7 @@ let S=Object.assign({
   mode:'classic',    // 'classic' | 'inf' (Infiltrato)
   paranoia:false,    // a volte nessun impostore
   patCat:true,       // Patata bollente con categorie
-  luImp:true,luMatto:true,luReveal:true,luTime:3, // Lupus in Tabula
+  luImp:true,luMatto:true,luReveal:true,luTime:3,luExtra:true,luVoce:true, // Lupus in Tabula
   spice:2,           // livello di piccantezza: 1 Soft, 2 Hot, 3 Estremo
   custom:[],         // carte scritte dai giocatori: [{t:'obb'|'ver'|'prob'|'mai'|'pen', x:'testo'}]
   sound:true,ok:false,

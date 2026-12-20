@@ -15,7 +15,7 @@ Live: https://freesbeita.github.io/serata/
 - `sw.js` – service worker per l'uso offline (cambiare `CACHE` a ogni rilascio)
 
 ## Lupus in Tabula
-Senza moderatore: di notte il telefono passa a tutti (lupi, veggente, guardia e chi vota un sospettato), così nessuno capisce chi ha un ruolo. Ruoli: Lupo, Veggente (da 5), Guardia (da 6), Matto (da 7, opzionale), Cittadini. All'alba può uscire uno dei 16 imprevisti, tra cui Il Morso: la vittima diventa lupo in segreto.
+Senza moderatore: di notte il telefono passa a tutti (lupi, veggente, guardia e chi vota un sospettato), così nessuno capisce chi ha un ruolo. Ruoli: Lupo, Veggente (da 5), Guardia (da 6), Matto (da 7), Strega (da 8), Medium (da 10), Cittadini. Narratore vocale (speechSynthesis, offline) e diario finale di tutte le azioni notturne. All'alba può uscire uno dei 16 imprevisti, tra cui Il Morso: la vittima diventa lupo in segreto.
 
 ## Build e test
 ```
