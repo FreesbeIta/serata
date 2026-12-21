@@ -555,7 +555,7 @@ odv:{short:[["👤","L'app vi dice <b>a chi tocca</b>."],["🎯","Quel giocatore
  tip:"Si può bere anche acqua: il gioco funziona lo stesso."},
 lupus:{short:[["🎭","Ognuno guarda in segreto il suo <b>ruolo</b>: lupo, veggente, guardia, strega, medium, matto o cittadino. I lupi conoscono il loro branco. Un narratore vocale guida la partita."],["🌙","Di <b>notte</b> il telefono passa a tutti i vivi, uno alla volta: i lupi scelgono la vittima, veggente e guardia usano il potere, gli altri indicano un sospettato. Così nessuno capisce chi agisce."],["☀️","All'<b>alba</b> l'app annuncia chi è morto e pesca un <b>imprevisto</b> che cambia le regole."],["🔥","Di <b>giorno</b> si discute e si vota chi mandare al rogo. Vince il villaggio se elimina tutti i lupi, vincono i lupi se diventano tanti quanti gli altri. Alla fine il diario svela cosa è successo davvero ogni notte."]],
  ex:"Esce <b>Il Morso</b>: quella notte i lupi trasformano Sara invece di ucciderla. Il giorno dopo Marco giura che Sara è innocente, perché la Veggente l'aveva controllata. Ma ora Sara è un lupo, e non lo sa ancora nemmeno lei.",
- full:["🐺 Lupi: si conoscono e di notte vedono i voti del branco. Muore la vittima più votata.","🔮 Veggente: ogni notte scopre se una persona è un lupo.","🛡️ Guardia: ogni notte protegge una persona dai lupi, mai sé stessa e mai la stessa due notti di fila.","🧙 Strega (da 8 giocatori): una pozione della vita e un veleno, una volta ciascuno.","🕯️ Medium (da 10 giocatori): ogni notte scopre il vero ruolo dei morti.","🤪 Matto: vince da solo se il villaggio lo manda al rogo.","Ruoli: 1 lupo fino a 6 giocatori, 2 fino a 9, 3 da 10 in su.","Imprevisti (16): Il Morso, Luna di sangue, Collana d'aglio, Nebbia, Silenzio forzato, Processo lampo, Voto segreto, Elezione del sindaco, Il Cacciatore, Autopsia, Soffiata anonima, Ultime parole, Brindisi, Colpo di fulmine, Confessione pubblica, Resurrezione.","Chi viene morso diventa lupo e lo scopre solo la notte dopo, quando riceve il telefono.","I morti non parlano e non votano. Di giorno c'è il tasto per riguardare il proprio ruolo."],
+ full:["🐺 Lupi: si conoscono e di notte vedono i voti del branco. Muore la vittima più votata.","🔮 Veggente: ogni notte scopre se una persona è un lupo.","🛡️ Guardia: ogni notte protegge una persona dai lupi, mai sé stessa e mai la stessa due notti di fila.","🧙 Strega (da 8 giocatori): una pozione della vita e un veleno, una volta ciascuno.","🕯️ Medium (da 10 giocatori): ogni notte scopre il vero ruolo dei morti.","🤪 Matto: vince da solo se il villaggio lo manda al rogo.","Ruoli: 1 lupo fino a 6 giocatori, 2 fino a 9, 3 da 10 in su.","Imprevisti (16): Il Morso, Luna di sangue, Collana d'aglio, Nebbia, Silenzio forzato, Processo lampo, Voto segreto, Elezione del sindaco, Il Cacciatore, Autopsia, Soffiata anonima, Ultime parole, Brindisi, Colpo di fulmine, Confessione pubblica, Resurrezione.","Chi viene morso diventa lupo e lo scopre solo la notte dopo, quando riceve il telefono.","I morti non parlano e non votano. Di giorno c'è il tasto per riguardare il proprio ruolo.","🎤 Chi riceve più voti ha 30 secondi di ultima difesa, poi alzata di mano: rogo o grazia.","⏳ Di notte nessuno può confermare prima di qualche secondo: chi ha un potere e chi no ci mette lo stesso tempo."],
  tip:"Anche se non hai poteri, di notte prenditi qualche secondo per scegliere come se stessi agendo davvero: chi fa troppo in fretta si tradisce."},
 ruota:{short:[["🎡","Toccate <b>Gira</b>: la prima ruota sceglie una <b>vittima</b> tra i giocatori."],["🎲","La vittima gira la seconda ruota: decide il suo <b>destino</b> (bere, verità, obbligo, bacio, leggi…)."],["✅","La vittima esegue. Chi si rifiuta beve due sorsi. Poi si gira per una nuova vittima."]],
  ex:"La prima ruota sceglie Sara. La seconda dice 👑 Re della serata: tutti bevono tranne lei.",
@@ -970,6 +970,11 @@ let L=null;
 /* Narratore vocale (offline, voce del telefono) e diario della partita */
 function lSay(t){if(!S.luVoce||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,'').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').replace(/\s+/g,' ').trim());u.lang='it-IT';u.rate=.95;u.pitch=.85;
   const v=speechSynthesis.getVoices().find(x=>/^it/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function howl(){const a=ac();if(!a)return;try{const t=a.currentTime,o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain(),f=a.createBiquadFilter();
+  o.type='sawtooth';f.type='bandpass';f.frequency.value=900;f.Q.value=4;l.frequency.value=5.5;lg.gain.value=14;l.connect(lg);lg.connect(o.frequency);
+  o.frequency.setValueAtTime(330,t);o.frequency.linearRampToValueAtTime(620,t+.7);o.frequency.setValueAtTime(620,t+1.6);o.frequency.linearRampToValueAtTime(430,t+2.6);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.35);g.gain.setValueAtTime(.16,t+2);g.gain.exponentialRampToValueAtTime(.0001,t+2.8);
+  o.connect(f);f.connect(g);g.connect(a.destination);o.start(t);l.start(t);o.stop(t+2.9);l.stop(t+2.9)}catch(e){}}
 function lHush(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 function lLog(ph,t){L.log.push({n:L.night,ph,t})}
 const NIGHT_SAY=['Cala la notte sul villaggio. Tutti chiudono gli occhi. Il telefono passa di mano in mano, in silenzio.','Il sole tramonta. Le porte si chiudono. Da qualche parte, qualcuno ha fame.','Notte fonda. Il vento ulula tra le case. Chiudete gli occhi, e sperate di riaprirli.','Il villaggio si addormenta. Non tutti, però.'];
@@ -1010,7 +1015,8 @@ function lupSettings(){
   return `<section class="card"><h3 class="cap">Impostazioni</h3>
   ${sw('luImp','🎲 Imprevisti all\'alba')}${sw('luMatto','🤪 Aggiungi il Matto (da 7 giocatori)','openG(\'lupus\',1)')}${sw('luReveal','🔥 Svela il ruolo di chi va al rogo')}${sw('luExtra','🧙 Strega (da 8) e Medium (da 10)','openG(\'lupus\',1)')}${sw('luVoce','🎙️ Narratore vocale')}
   <div class="srow"><div><span>⏱️ Discussione di giorno</span></div><div class="stepper"><button onclick="luStp(-1)" aria-label="Meno">−</button><b>${S.luTime} min</b><button onclick="luStp(1)" aria-label="Più">+</button></div></div>
-  <p class="muted" style="margin:10px 0 0">${lupCompTxt(S.players.length)}</p></section>`;
+  <p class="muted" style="margin:10px 0 0">${lupCompTxt(S.players.length)}</p></section>
+  ${S.luWin&&Object.keys(S.luWin).length?`<section class="card"><div class="ch"><h2>🏆 Albo d'oro</h2><button class="link sm" onclick="S.luWin={};save();openG('lupus',1)">Azzera</button></div>${board(S.luWin,'vittorie')}</section>`:''}`;
 }
 function luStp(d){S.luTime=Math.max(1,Math.min(10,S.luTime+d));save();openG('lupus',1)}
 
@@ -1061,7 +1067,7 @@ function lupNightIntro(){
     <li><span class="n">🤫</span><p>Chi ha un potere lo usa. Chi non ce l'ha indica comunque <b>il suo sospettato</b>, con calma: così nessuno capisce chi agisce.</p></li></ol>
     ${notes.length?`<div class="ex"><b>Questa notte</b>${notes.map(x=>`<p>${x}</p>`).join('')}</div>`:''}</section>`,
    foot:`<button class="btn big" onclick="lHush();lupNightNext()">🌙 Inizia la notte</button>`});
-  lSay(pick(NIGHT_SAY)+(notes.length?' '+notes.join(' '):''));
+  howl();const say=pick(NIGHT_SAY)+(notes.length?' '+notes.join(' '):''),nt=L.night;setTimeout(()=>{if(L&&L.phase=='night'&&L.night===nt&&L.k===0&&!L.inAct)lSay(say)},1800);
 }
 function lupNightNext(){
   if(L.k>=L.order.length)return lupDawn();
@@ -1074,11 +1080,13 @@ function lupAct(i){
     if(L.bitten[i]&&!L.told[i]){L.told[i]=1;title='🦷 Sei stato morso!';instr=`Ieri notte i lupi ti hanno morso: ora sei un lupo${L.orig[i]?' (prima eri '+LROLES[L.orig[i]].art+' '+LROLES[L.orig[i]].t+')':''}. Vinci con il branco. Scegli chi sbranare.`}
     const mates=L.names.map((_,k)=>k).filter(k=>k!==i&&L.roles[k]=='lupo');
     const votes=Object.entries(L.wv).flatMap(([t,vs])=>vs.map(v=>`${esc(L.names[v])} → <b>${esc(L.names[t])}</b>`));
-    extra=`<div class="ex"><b>Il branco</b><p>${mates.length?mates.map(k=>esc(L.names[k])+(L.alive[k]?'':' 💀')).join(', '):'Sei l\'unico lupo'}</p>${votes.length?`<p>Voti di stanotte: ${votes.join(' · ')}</p>`:''}${L.mods.aglio?'<p>🧄 Stanotte c\'è l\'aglio: il tuo voto non ucciderà nessuno.</p>':''}</div>`;
-  }else if(role=='veggente'){title='🔮 Sei la Veggente';instr='Scegli una persona: scoprirai se è un lupo.'}
+    const prev=L.log.filter(e=>e.ph=='notte'&&e.n<L.night&&/^(🐺 Il branco|🦷|✨)/u.test(e.t)).map(e=>`N${e.n}: ${esc(e.t.replace(/^\S+ /u,''))}`);
+    extra=`<div class="ex"><b>Il branco</b>${prev.length?`<p class="muted">${prev.join(' · ')}</p>`:''}<p>${mates.length?mates.map(k=>esc(L.names[k])+(L.alive[k]?'':' 💀')).join(', '):'Sei l\'unico lupo'}</p>${votes.length?`<p>Voti di stanotte: ${votes.join(' · ')}</p>`:''}${L.mods.aglio?'<p>🧄 Stanotte c\'è l\'aglio: il tuo voto non ucciderà nessuno.</p>':''}</div>`;
+  }else if(role=='veggente'){title='🔮 Sei la Veggente';instr='Scegli una persona: scoprirai se è un lupo.';
+    const vis=(L.seen||[]).filter(v=>v.by===i);if(vis.length)extra=`<div class="ex"><b>Le tue visioni</b>${vis.map(v=>`<p>N${v.n}: ${esc(L.names[v.t])} ${v.w?'🐺 lupo':'😇 innocente'}${L.alive[v.t]?'':' 💀'}</p>`).join('')}</div>`}
   else if(role=='strega'){title='🧙 Sei la Strega';L.wmode='niente';
     const pv=L.potions;instr=(pv.vita||pv.veleno)?'Scegli cosa fare, poi tocca una persona. Con «Niente» la persona conta come tuo sospettato.':'Hai finito le pozioni. Indica il tuo sospettato.';
-    extra=(pv.vita||pv.veleno)?`<div class="lmode"><button class="on" id="wm-niente" onclick="lupMode('niente')">😴 Niente</button>${pv.vita?`<button id="wm-vita" onclick="lupMode('vita')">🧪 Vita</button>`:''}${pv.veleno?`<button id="wm-veleno" onclick="lupMode('veleno')">☠️ Veleno</button>`:''}</div>`:''}
+    extra=`<p class="center muted" style="margin:6px 0 0">Pozioni rimaste: ${pv.vita?'🧪 vita ':''}${pv.veleno?'☠️ veleno':''}${!pv.vita&&!pv.veleno?'nessuna':''}</p>`+((pv.vita||pv.veleno)?`<div class="lmode"><button class="on" id="wm-niente" onclick="lupMode('niente')">😴 Niente</button>${pv.vita?`<button id="wm-vita" onclick="lupMode('vita')">🧪 Vita</button>`:''}${pv.veleno?`<button id="wm-veleno" onclick="lupMode('veleno')">☠️ Veleno</button>`:''}</div>`:'')}
   else if(role=='medium'){title='🕯️ Sei il Medium';instr='I morti ti sussurrano chi erano davvero. Poi indica il tuo sospettato.';
     const dead=L.names.map((_,k)=>k).filter(k=>!L.alive[k]);
     extra=`<div class="ex"><b>Gli spiriti</b>${dead.length?dead.map(k=>`<p>💀 ${esc(L.names[k])}: ${LROLES[L.roles[k]].e} ${LROLES[L.roles[k]].t}${L.orig[k]?' (morso, prima era '+LROLES[L.orig[k]].t+')':''}</p>`).join(''):'<p>Ancora nessun morto. Stanotte gli spiriti tacciono.</p>'}</div>`}
@@ -1088,17 +1096,20 @@ function lupAct(i){
   screen({top:lupTop(),body:`<div class="center"><p class="kicker">${esc(L.names[i])}</p><h1 style="font-size:28px">${title}</h1><p class="sub">${instr}</p></div>${extra}
    <div class="vote">${targets.map(j=>`<button id="lp${j}" onclick="lupSel(${j})">${av(L.names[j],'sm')}<span>${esc(L.names[j])}</span></button>`).join('')}</div>`,
    foot:`<button class="btn big" id="lok" disabled onclick="lupConfirm()">Scegli una persona</button>`});
+  /* Anti-sgamo: tutti restano sullo schermo almeno qualche secondo, con o senza poteri */
+  L.inAct=true;L.wait=5+Math.floor(Math.random()*3);clearInterval(TK);
+  TK=setInterval(()=>{L.wait--;if(L.wait<=0){clearInterval(TK);if(L.sel!=null&&$('#lok'))lupSel(L.sel);return}if(L.sel!=null)lupSel(L.sel)},1000);
 }
 function lupMode(m){L.wmode=m;document.querySelectorAll('.lmode button').forEach(b=>b.classList.toggle('on',b.id=='wm-'+m));if(L.sel!=null)lupSel(L.sel)}
-function lupSel(j){document.querySelectorAll('.vote button').forEach(b=>b.classList.remove('on'));$('#lp'+j).classList.add('on');L.sel=j;const b=$('#lok');b.disabled=false;b.textContent=(L.actor!=null&&L.roles[L.actor]=='strega'&&L.wmode&&L.wmode!='niente'&&INGAME_LUP()?(L.wmode=='vita'?'🧪 Proteggo: ':'☠️ Avveleno: '):'Confermo: ')+L.names[j]}
+function lupSel(j){document.querySelectorAll('.vote button').forEach(b=>b.classList.remove('on'));$('#lp'+j).classList.add('on');L.sel=j;const b=$('#lok');if(!b)return;if(L.inAct&&L.wait>0){b.disabled=true;b.textContent=`⏳ ${L.wait}… prenditi il tuo tempo`;return}b.disabled=false;b.textContent=(L.actor!=null&&L.roles[L.actor]=='strega'&&L.wmode&&L.wmode!='niente'&&INGAME_LUP()?(L.wmode=='vita'?'🧪 Proteggo: ':'☠️ Avveleno: '):'Confermo: ')+L.names[j]}
 const INGAME_LUP=()=>L&&L.phase=='night';
 function lupConfirm(){
-  const i=L.actor,j=L.sel,role=L.roles[i];if(j==null)return;let res='';
+  const i=L.actor,j=L.sel,role=L.roles[i];if(j==null||(L.inAct&&L.wait>0))return;L.inAct=false;clearInterval(TK);let res='';
   if(role=='lupo'){(L.wv[j]=L.wv[j]||[]).push(i);lLog('notte',`🐺 ${lN(i)} vota di sbranare ${lN(j)}`)}
   else if(role=='strega'&&L.wmode=='vita'){L.wprot=j;L.potions.vita=false;res=`<div class="tcard"><p>🧪 ${esc(L.names[j])} stanotte è protetto dalla tua pozione.</p></div>`;lLog('notte',`🧙 La Strega ${lN(i)} usa la pozione della vita su ${lN(j)}`)}
   else if(role=='strega'&&L.wmode=='veleno'){L.poison=j;L.potions.veleno=false;res=`<div class="tcard bad"><p>☠️ Hai avvelenato ${esc(L.names[j])}. All'alba non si sveglierà.</p></div>`;lLog('notte',`🧙 La Strega ${lN(i)} avvelena ${lN(j)}`)}
   else if(role=='veggente'&&L.mods.nebbia){res=`<div class="tcard"><p>🌫️ La nebbia copre tutto. Stanotte non vedi niente.</p></div>`}
-  else if(role=='veggente'){const w=L.roles[j]=='lupo';lLog('notte',`🔮 La Veggente ${lN(i)} indaga su ${lN(j)}: ${w?'è un lupo':'innocente'}`);res=`<div class="tcard ${w?'bad':''}"><p>${esc(L.names[j])} ${w?'<br>🐺 È un lupo!':'<br>😇 Non è un lupo'}</p></div>`}
+  else if(role=='veggente'){const w=L.roles[j]=='lupo';lLog('notte',`🔮 La Veggente ${lN(i)} indaga su ${lN(j)}: ${w?'è un lupo':'innocente'}`);(L.seen=L.seen||[]).push({by:i,t:j,w,n:L.night});res=`<div class="tcard ${w?'bad':''}"><p>${esc(L.names[j])} ${w?'<br>🐺 È un lupo!':'<br>😇 Non è un lupo'}</p></div>`}
   else if(role=='guardia'){L.prot=j;lLog('notte',`🛡️ La Guardia ${lN(i)} protegge ${lN(j)}`)}
   else L.susp[j]=(L.susp[j]||0)+1;
   screen({top:lupTop(),body:`<div class="center"><div class="logo">${res?LROLES[role].e:'✓'}</div><h1 style="font-size:28px">${res?(role=='veggente'?'La visione':'Fatto'):'Scelta registrata'}</h1></div>${res}
@@ -1161,15 +1172,26 @@ function lupVote(){
   screen({top:lupTop(),body:`<div class="center"><div class="logo">🔥</div><h1>Al <span>rogo</span>!</h1><p class="sub">Contate <b>3, 2, 1</b> e indicate tutti insieme. Poi toccate chi ha preso più dita. I morti non votano.</p></div>
    <div class="vote">${lAlive().map(j=>`<button id="lp${j}" onclick="lupSel(${j})">${av(L.names[j],'sm')}<span>${esc(L.names[j])}</span></button>`).join('')}</div>
    <button class="nobody" onclick="lupLynch(null)">🤝 Pareggio: oggi nessuno va al rogo</button>`,
-   foot:`<button class="btn big" id="lok" disabled onclick="lupLynch(L.sel)">Scegli una persona</button>`});
+   foot:`<button class="btn big" id="lok" disabled onclick="lupDefense(L.sel)">Scegli una persona</button>`});
 }
+/* Ultima difesa: 30 secondi per salvarsi, poi il villaggio conferma o concede la grazia */
+function lupDefense(j){
+  if(j==null)return lupLynch(null);clearInterval(TI);L.dt=30;L.dj=j;
+  screen({top:lupTop(),body:`<div class="center"><div class="logo">🎤</div><p class="kicker">Ultima difesa</p>${av(L.names[j],'xl')}<div class="name">${esc(L.names[j])}</div>
+   <p class="sub">Hai <b id="dtm">30</b> secondi per convincere il villaggio. Poi alzata di mano: rogo o grazia.</p></div>`,
+   foot:`<button class="btn big" onclick="lupLynch(L.dj)">🔥 Al rogo</button><button class="btn sec" onclick="lupGrace()">🕊️ Grazia: oggi nessuno al rogo</button>`});
+  lSay(L.names[j]+', hai trenta secondi per salvarti.');
+  TI=setInterval(()=>{L.dt--;const e=$('#dtm');if(e)e.textContent=Math.max(0,L.dt);if(L.dt<=5&&L.dt>0)beep(1200,.05,.08);if(L.dt<=0){clearInterval(TI);beep(440,.5,.18,'sawtooth');vib([200,100,200]);lSay('Tempo scaduto. Alzate la mano: rogo o grazia?')}},1000);
+}
+function lupGrace(){clearInterval(TI);lHush();lLog('giorno',`🕊️ ${lN(L.dj)} ottiene la grazia`);lSay('Il villaggio concede la grazia. Per oggi.');
+  screen({top:lupTop(),body:`<div class="center"><div class="logo xl">🕊️</div><h1>Grazia!</h1><p class="sub">${esc(L.names[L.dj])} si salva. Per oggi.</p></div>`,foot:`<button class="btn big" onclick="L.night++;lupNightIntro()">🌙 Cala la notte</button>`})}
 function lupSecretNext(){
   if(L.vk>=L.voters.length){
     const ent=Object.entries(L.votes).map(([t,v])=>[+t,v]).sort((a,b)=>b[1]-a[1]);
     const tie=!ent.length||(ent.length>1&&ent[0][1]===ent[1][1]);
     const recap=ent.map(([t,v])=>`${esc(L.names[t])}: ${v}`).join(' · ')||'nessun voto';
     return screen({top:lupTop(),body:`<div class="center"><div class="logo">🗳️</div><h1>Lo spoglio</h1><p class="sub">${recap}</p></div>`,
-      foot:`<button class="btn big" onclick="lupLynch(${tie?'null':ent[0][0]})">${tie?'Pareggio: nessuno al rogo':'🔥 Al rogo: '+esc(L.names[ent[0][0]])}</button>`});
+      foot:`<button class="btn big" onclick="lupDefense(${tie?'null':ent[0][0]})">${tie?'Pareggio: nessuno al rogo':'🔥 Al rogo: '+esc(L.names[ent[0][0]])}</button>`});
   }
   const i=L.voters[L.vk];
   lupHand(i,`🗳️ Voto segreto · ${L.vk+1} di ${L.voters.length}`,()=>{
@@ -1181,7 +1203,7 @@ function lupSecretNext(){
   });
 }
 function lupLynch(j){
-  let body;
+  clearInterval(TI);let body;
   lHush();L.phase='day';
   if(j==null){lLog('giorno','🤝 Pareggio: nessuno al rogo');lSay('Il villaggio non si è deciso. Nessuno va al rogo. I lupi ringraziano.')}
   else{lLog('giorno',`🔥 ${lN(j)} va al rogo (era ${LROLES[L.roles[j]].t})`);lSay(L.names[j]+' va al rogo.'+(S.luReveal&&L.roles[j]!='matto'?' Era '+LROLES[L.roles[j]].art+' '+LROLES[L.roles[j]].t+'.':''))}
@@ -1215,7 +1237,7 @@ function lupEnd(win,matto){
   stopAll();INGAME=false;
   const T={villaggio:['🏡','Vince il villaggio!','Tutti i lupi sono stati scovati.'],lupi:['🐺','Vincono i lupi!','Il branco ha preso il controllo del villaggio.'],matto:['🤪','Vince il Matto!',`${esc(L.names[matto])} voleva finire al rogo, e ci siete cascati.`]}[win];
   const winners=L.names.map((_,i)=>i).filter(i=>win=='matto'?i===matto:LROLES[L.roles[i]].team===win);
-  L.names.forEach((n,i)=>{if(!winners.includes(i))drink(n,1)});
+  L.names.forEach((n,i)=>{if(!winners.includes(i))drink(n,1)});S.luWin=S.luWin||{};winners.forEach(i=>S.luWin[L.names[i]]=(S.luWin[L.names[i]]||0)+1);save();
   confetti();tune([523,659,784,1047]);setTimeout(()=>lSay(T[1].replace(/<[^>]+>/g,'')+' '+T[2].replace(/<[^>]+>/g,'')),300);
   const days={};L.log.forEach(e=>{const k=(e.ph=='notte'?'🌙 Notte ':'☀️ Giorno ')+e.n;(days[k]=days[k]||[]).push(e.t)});
   const diary=Object.entries(days).map(([k,v])=>`<div class="ldiary"><b>${k}</b>${v.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`).join('');
