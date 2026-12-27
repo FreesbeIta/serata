@@ -82,6 +82,12 @@ const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable
  check('GDR: combo, guardia spezzata e bomba',E("(()=>{const R=S.rpg;R.bag.bomba=1;rgDive(1);R.run.pick=null;R.run.en=rEnemy(1,'boss');rgFight();BF.en.hp=BF.en.max=1e9;BF.act=true;rgStrike(1);const c=BF.cmb;BF.ps=rPsMax(BF.en,0)-1;BF.act=true;rgStrike(1.2);const v=BF.vuln;BF.act=false;rgUse('bomba');return c==1&&v&&BF.cmb==2&&R.bag.bomba==0&&R.cnt.brk>=1})()"));
  E("stopAll();BF=null;S.rpg.run=null");check('GDR: vocazione dal livello 10',E("(()=>{const R=rHero0('x','ascia');R.lv=10;R.cls='berserker';const a=rStats(R).bers;R.lv=40;return a==.35&&rStats(R).bers==.7})()"));
  check('GDR: forziere ogni 5 piani',E("(()=>{const R=rHero0('x','ascia');return !rMile(R,4)&&rMile(R,5).r==2&&!!rMile(R,10).u&&R.ess==20})()"));
+ check('GDR: regalo del giorno una volta al giorno, la serie cresce',E("(()=>{const R=rHero0('x','spada'),t=Date.UTC(2026,5,10,12),a=rDaily(R,t),b=rDaily(R,t+3600e3),c=rDaily(R,t+864e5),e=rDaily(R,t+4*864e5);return a.s==1&&b===null&&c.s==2&&c.g>a.g&&e.s==1})()"));
+ check('GDR: migliorie della taverna',E("(()=>{const R=rHero0('x','spada'),a=rStats(R).atk;R.gold=1e9;const p=rTavP(R,'armi');rTav(R,'armi');for(let i=0;i<9;i++){rTav(R,'scrigno');rTav(R,'cantina')}return rStats(R).atk>a&&rTavP(R,'armi')>p&&rInvMax(R)==INVMAX+12&&rPotMax(R)==POTMAX+3&&R.up.scrigno==3})()"));
+ check('GDR: indossa il meglio non cambia tipo di arma',E("(()=>{const R=rHero0('x','spada'),a=rNew(R,'ascia',9,3),s=rNew(R,'spada',3,1),e=rNew(R,'elmo',2,0);R.inv.push(a,s,e);const n=rBest(R);return n==2&&R.eq.w==s.id&&R.eq.h==e.id})()"));
+ E("S.rpg.seen={z0:1};rgDive(2);S.rpg.run.pick=null;S.rpg.run.r=3;rgRoom()");const gino=txt().includes('Gino');E("rgEnter('rivale');rgFight();BF.en.hp=0;rgWin()");
+ check('GDR: il rivale aspetta alla stanza 3 e lascia un epico',gino&&E("S.rpg.seen.rv2")==1&&E("S.rpg.cnt.riv")==1&&txt().includes('Epico')&&E("S.rpg.run.r")==4);
+ E("stopAll();BF=null;S.rpg.run=null");
  check('GDR: salvato sul telefono',JSON.parse(w.localStorage.getItem('p18_S')).rpg.max==2);
  E("home()");check('Nessun errore JavaScript',errs.length==0);if(errs.length)console.log(errs);
  console.log(`\n${ok} superati, ${ko} falliti`);process.exit(ko?1:0);

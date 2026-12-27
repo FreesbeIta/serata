@@ -415,6 +415,7 @@ body[data-nph="3"] .ncard{background:linear-gradient(160deg,#16306b,#0f1430)}
 .rcb{position:absolute;left:16px;top:78px;font-size:15px;font-weight:600;color:var(--ac2);z-index:2}.rcb.max{color:#ff7a45;text-shadow:0 0 10px #ff7a45}
 .rst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rst div{background:rgba(0,0,0,.22);border-radius:12px;padding:8px 6px;text-align:center}.rst small{display:block;font-size:12px;color:var(--mut)}.rst b{font-size:18px}.rsk small.up{color:var(--ok)}
 .rq{height:104px;display:flex;align-items:center;justify-content:center;font-size:68px;color:var(--ac2)}.rq.pp{animation:rpp .18s}@keyframes rpp{from{transform:scale(.5);opacity:.3}}.rqb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rqb button{height:76px;border-radius:16px;border:2px solid var(--line);background:rgba(0,0,0,.3);font-size:28px;touch-action:none}.rqb button:active{background:rgba(255,201,51,.3)}
+.rup{font-style:normal;color:var(--ok)}.rgd{max-height:56vh;overflow:auto;text-align:left;margin:10px 0}.rgd p{margin:0 0 10px;font-size:15.5px}
 
 </style>
 </head>
@@ -2224,7 +2225,7 @@ const RT={ // tipi di arma: m = moltiplicatore danno
  spada:{e:'⚔️',t:'Spada',m:1.07,how:'Due fendenti: tocca quando il cursore è nella zona verde. Una parata perfetta contrattacca.',sp:'Turbine',sd:'2 volte il danno'},
  martello:{e:'🔨',t:'Martello',m:1.14,how:'Tieni premuto per caricare e lascia nella zona verde. Se esageri ti sbilanci. Un colpo perfetto può stordire.',sp:'Terremoto',sd:'1,5 volte il danno e stordisce'},
  pugnali:{e:'🗡️',t:'Pugnali',m:1.05,how:'Sei punti deboli compaiono in fretta: toccali prima che spariscano. Critici più frequenti.',sp:'Lama avvelenata',sd:'danno pieno e veleno per 3 turni'},
- arco:{e:'🏹',t:'Arco',m:.98,how:'Tre frecce: il mirino si muove, tocca quando è al centro. Il primo turno il nemico non risponde.',sp:'Pioggia di frecce',sd:'1,3 volte il danno, critico sicuro'},
+ arco:{e:'🏹',t:'Arco',m:.96,how:'Tre frecce: il mirino si muove, tocca quando è al centro. Il primo turno il nemico non risponde.',sp:'Pioggia di frecce',sd:'1,3 volte il danno, critico sicuro'},
  bastone:{e:'🪄',t:'Bastone',m:1.0,how:'Memorizza le rune e ripetile nell\'ordine giusto. Chi le azzecca tutte colpisce più forte.',sp:'Drenaggio',sd:'1,5 volte il danno e recuperi vita'},
  ascia:{e:'🪓',t:'Ascia',m:1.1,how:'Due lanci: la ruota gira, fermala quando lo spicchio dorato è sotto la freccia.',sp:'Decapitazione',sd:'1,6 volte il danno, 2,4 se il nemico è sotto metà vita'},
  guanti:{e:'🥊',t:'Guanti',m:1.07,how:'Hai due secondi: tocca il pulsante più volte che puoi.',sp:'Raffica di pugni',sd:'1,7 volte il danno e combo al massimo'},
@@ -2340,10 +2341,11 @@ function rStats(R,useW2){
     hp:Math.round((60+gear.reduce((s,i)=>s+rHp(i),0))*(1+.04*R.v)*(1+.03*T('colosso'))*Math.max(.4,1+.18*B('vino')-.15*B('grappa'))*pw),
     crit:Math.min(.7,.05+.006*R.d+.12*(af.critico||0)+(w.k=='pugnali'?.08:0)+.12*B('gin')+.08*C('ladro')),cd:1.6+.008*R.d+.25*C('duellante'),win:Math.min(1.7,(1+.015*R.d)*(1+.18*B('caffe'))),
     vamp:.06*(af.vampiro||0)+.05*B('amaro'),reg:.03*(af.rigenera||0)+.03*B('sidro'),en:(1+.3*(af.energia||0)+.06*T('maestro')+.02*R.g)*(1+.2*C('sciamano')),gold:1+.2*(af.fortuna||0)+.35*B('spritz')+.1*R.asc+.2*C('ladro'),
-    red:Math.pow(.86,B('mirto'))/(1+.03*R.s)*(1-.1*C('guardiano')),pot:.45+.04*T('alchimista')+.2*B('acqua')+.12*C('oste'),spec:(1+.4*B('tequila')+.01*R.g+.12*C('sciamano'))*(ma>=10?1.2:1),e0:Math.min(100,45*B('rum')),hunt:1+.05*T('cacciatore'),def:Math.max(.15,.4-.04*T('scudiero')),pet:1+.1*T('domatore')+.02*R.g,ps:1+.15*C('guardiano'),bers:.35*C('berserker'),cmb:.05+.02*C('duellante'),tech:ma>=2,tcost:ma>=5?40:50,poi:1+.35*C('oste')};
+    red:Math.pow(.86,B('mirto'))/(1+.03*R.s)*(1-.08*C('guardiano')),pot:.45+.04*T('alchimista')+.2*B('acqua')+.12*C('oste'),spec:(1+.4*B('tequila')+.01*R.g+.12*C('sciamano'))*(ma>=10?1.2:1),e0:Math.min(100,45*B('rum')),hunt:1+.05*T('cacciatore'),def:Math.max(.15,.4-.04*T('scudiero')),pet:1+.1*T('domatore')+.02*R.g,ps:1+.15*C('guardiano'),bers:.35*C('berserker'),cmb:.05+.02*C('duellante'),tech:ma>=2,tcost:ma>=5?40:50,poi:1+.35*C('oste')};
+  st.atk*=1+.03*(R.up.armi||0);st.hp*=1+.03*(R.up.cucina||0);
   [w].concat(gear).forEach(i=>i.u&&RUQ[i.u].f(st));if(R.run&&rFmod(R.run.f)=='nebbia')st.win*=.88;st.hp=Math.round(st.hp);return st;
 }
-const REL=[{t:'feroce',at:1.25},{t:'corazzato',hp:1.35},{t:'fulmineo',sp:.82},{t:'velenoso',mv:'veleno'},{t:'furioso',mv:'forte'}];
+const REL=[{t:'feroce',at:1.25},{t:'corazzato',hp:1.35},{t:'fulmineo',sp:.82},{t:'velenoso',mv:'veleno'},{t:'furioso',mv:'forte'},{t:'gigante',hp:1.6,sp:1.12},{t:'manolesta',mv:'furto'}];
 const rEnemy=(f,k)=>{const e=rEnemy0(f,k),m=RFM[rFmod(f)];if(m&&m[3])m[3](e);return e};
 function rEnemy0(f,kind){
   const boss=kind=='boss',T=boss?rBoss(f):pick(RE.slice(0,Math.min(RE.length,3+f))),B=boss?{hp:2.5,at:T.h>1?1.35/T.h+.12:1.25}:T,el=kind=='elite',M=el?pick(REL):{};
@@ -2373,7 +2375,7 @@ const rRefP=R=>Math.round(14*rG(R.max));
 const rShift=(R,k,d)=>R.mkt.idx[k]=Math.max(.7,Math.min(1.3,rIdx(R,k)+d));
 function rDrift(R){for(const k in R.mkt.idx)R.mkt.idx[k]+=(1-R.mkt.idx[k])*.1}
 function rStock(R){R.mkt.stock=shuf(RK).slice(0,3).concat(shuf(RGK).slice(0,4)).map(k=>rNew(R,k,R.max+pick([-1,0,0,1]),rRar(-.02)))}
-function rBuy(R,id){const i=R.mkt.stock.find(x=>x.id===id),p=i&&rBuyP(R,i);if(!i)return 'Non c\'è più';if(R.gold<p)return 'Oro insufficiente';if(R.inv.length>=INVMAX)return 'Zaino pieno: vendi qualcosa';
+function rBuy(R,id){const i=R.mkt.stock.find(x=>x.id===id),p=i&&rBuyP(R,i);if(!i)return 'Non c\'è più';if(R.gold<p)return 'Oro insufficiente';if(R.inv.length>=rInvMax(R))return 'Zaino pieno: vendi qualcosa';
   R.gold-=p;R.inv.push(i);R.mkt.stock=R.mkt.stock.filter(x=>x!==i);rShift(R,i.k,.08);return null}
 function rSell(R,id){const i=rById(R,id);if(!i||Object.values(R.eq).includes(id))return 0;const p=rSellP(R,i);R.gold+=p;R.inv=R.inv.filter(x=>x!==i);rShift(R,i.k,-.07);return p}
 function rForge(R,id){const i=rById(R,id),c=rForgeP(i);if(i.p>=PMAX||R.gold<c)return false;R.gold-=c;i.p++;return true}
@@ -2388,7 +2390,7 @@ function rDoors(){const W=[['lotta',46],['elite',16],['tesoro',10],['evento',16]
 
 /* ---------- Salvataggi vecchi: aggiunge i campi nuovi senza perdere niente ---------- */
 function rMig(R){
-  if(R.tp==null)R.tp=Math.floor(R.lv/3);const D={tal:{},ess:0,pets:{},pet:null,qs:[],tro:{},bes:{},asc:0,cnt:{},seen:{},bag:{}};
+  if(R.tp==null)R.tp=Math.floor(R.lv/3);const D={tal:{},ess:0,pets:{},pet:null,qs:[],tro:{},bes:{},asc:0,cnt:{},seen:{},bag:{},up:{},day:{d:'',s:0}};
   for(const k in D)if(R[k]==null)R[k]=D[k];if(R.cls===undefined)R.cls=null;
   if(R.ver!==3){R.s=0;R.g=0;rRespec(R);R.ver=3;R.news=1} // statistiche nuove: i punti già spesi tornano da distribuire
 while(R.qs.length<3)R.qs.push(rQuest(R));rPetCheck(R);return R}
@@ -2421,7 +2423,7 @@ function rEnch(R,id,w){const i=rById(R,id),c=w=='l'?rLvP(i):w=='a'?rReP(i):rUpP(
   if(w=='l')i.l=R.max;else if(w=='a')i.a=rNew(R,i.k,i.l,i.r).a;else{const o=i.a;i.r++;const n=rNew(R,i.k,i.l,i.r).a;i.a=o.concat(n.filter(x=>!o.includes(x))).slice(0,Math.max(o.length,n.length))}return true}
 
 /* ---------- Trofei: ognuno dà +1% danni e vita, per sempre ---------- */
-const RTR=[['Primo sangue','🩸','Batti un nemico',R=>R.kills>=1],['Buttafuori','🚪','Batti 50 nemici',R=>R.kills>=50],['Sterminatore','☠️','Batti 300 nemici',R=>R.kills>=300],['In discesa','🕯️','Raggiungi il piano 5',R=>R.max>=5],['Speleologo','⛏️','Raggiungi il piano 10',R=>R.max>=10],['Senza fondo','🕳️','Raggiungi il piano 20',R=>R.max>=20],['Leggenda','🌌','Raggiungi il piano 35',R=>R.max>=35],['Mani d\'oro','🪙','Possiedi 1.000 monete',R=>R.gold>=1000],['Riccone','💰','Possiedi 20.000 monete',R=>R.gold>=20000],['Intoccabile','✨','Fai 50 parate perfette',R=>R.cnt.parry>=50],['Fulmine','⚡','Usa 40 colpi speciali',R=>R.cnt.spec>=40],['Guastafeste','✋','Interrompi 20 mosse nemiche',R=>R.cnt.stop>=20],['Spaccamuri','💫','Spezza la guardia 25 volte',R=>R.cnt.brk>=25],['Specialista','🎯','Porta un\'arma al grado 5',R=>RK.some(k=>rMLv(R.mast[k])>=5)],['Tuttofare','🧰','Vinci almeno una volta con ogni arma',R=>RK.every(k=>R.mast[k]>0)],['Pezzo unico','✦','Possiedi un oggetto unico',R=>R.inv.some(i=>i.u)],['Bardato','🧥','Indossa tutti e 5 i pezzi',R=>RGK.every(k=>R.eq[RSL[k]])],['Collezionista','🟠','Possiedi un oggetto leggendario',R=>R.inv.some(i=>i.r==3)],['Zoo','🐾','Sblocca 3 compagni',R=>Object.keys(R.pets).length>=3],['Fattorino','📜','Completa 10 missioni',R=>R.cnt.miss>=10],['Sbronza epica','🥴','Tieni 5 bevande in una discesa',R=>R.cnt.bev5>=1],['Zoologo','📖','Incontra 20 nemici diversi',R=>Object.keys(R.bes).length>=20],['Di nuovo qui','🔄','Rinasci una volta',R=>R.asc>=1]];
+const RTR=[['Primo sangue','🩸','Batti un nemico',R=>R.kills>=1],['Buttafuori','🚪','Batti 50 nemici',R=>R.kills>=50],['Sterminatore','☠️','Batti 300 nemici',R=>R.kills>=300],['In discesa','🕯️','Raggiungi il piano 5',R=>R.max>=5],['Speleologo','⛏️','Raggiungi il piano 10',R=>R.max>=10],['Senza fondo','🕳️','Raggiungi il piano 20',R=>R.max>=20],['Leggenda','🌌','Raggiungi il piano 35',R=>R.max>=35],['Mani d\'oro','🪙','Possiedi 1.000 monete',R=>R.gold>=1000],['Riccone','💰','Possiedi 20.000 monete',R=>R.gold>=20000],['Intoccabile','✨','Fai 50 parate perfette',R=>R.cnt.parry>=50],['Fulmine','⚡','Usa 40 colpi speciali',R=>R.cnt.spec>=40],['Guastafeste','✋','Interrompi 20 mosse nemiche',R=>R.cnt.stop>=20],['Spaccamuri','💫','Spezza la guardia 25 volte',R=>R.cnt.brk>=25],['Nemesi','🧐','Batti Gino il rivale 5 volte',R=>R.cnt.riv>=5],['Di casa','🏠','Compra 8 migliorie della taverna',R=>Object.values(R.up).reduce((a,b)=>a+b,0)>=8],['Specialista','🎯','Porta un\'arma al grado 5',R=>RK.some(k=>rMLv(R.mast[k])>=5)],['Tuttofare','🧰','Vinci almeno una volta con ogni arma',R=>RK.every(k=>R.mast[k]>0)],['Pezzo unico','✦','Possiedi un oggetto unico',R=>R.inv.some(i=>i.u)],['Bardato','🧥','Indossa tutti e 5 i pezzi',R=>RGK.every(k=>R.eq[RSL[k]])],['Collezionista','🟠','Possiedi un oggetto leggendario',R=>R.inv.some(i=>i.r==3)],['Zoo','🐾','Sblocca 3 compagni',R=>Object.keys(R.pets).length>=3],['Fattorino','📜','Completa 10 missioni',R=>R.cnt.miss>=10],['Sbronza epica','🥴','Tieni 5 bevande in una discesa',R=>R.cnt.bev5>=1],['Zoologo','📖','Incontra 20 nemici diversi',R=>Object.keys(R.bes).length>=20],['Di nuovo qui','🔄','Rinasci una volta',R=>R.asc>=1]];
 function rTroCheck(R){const n=[];RTR.forEach(t=>{if(!R.tro[t[0]]&&t[3](R)){R.tro[t[0]]=1;R.ess+=3;n.push(t)}});return n}
 
 /* ---------- Rinascita: si ricomincia più forti ---------- */
@@ -2434,7 +2436,7 @@ const RSC={spada:'f',martello:'f',ascia:'f',guanti:'f',pugnali:'d',arco:'d',cate
 const rScale=(R,k)=>['f','d','g'].reduce((a,x)=>a+R[x]*(x==RSC[k]?.04:.015),0);
 function rRespec(R){for(const k in RST){R.pts+=R[k]||0;R[k]=0}}
 /* ---------- Vocazioni: dal livello 10, crescono al 25 e al 40 ---------- */
-const RCL={berserker:['🪓','Berserker','Più sei ferito, più fai male: fino a +35% danni'],duellante:['🤺','Duellante','Critici +25% di danno, le combo valgono di più'],guardiano:['🏰','Guardiano','−10% danni subiti, spezzi la guardia più in fretta'],oste:['🍺','Oste','Pozioni +12%, veleni e sanguinamento +35%'],ladro:['🎭','Ladro','+8% critico, +20% oro, primo colpo sempre critico'],sciamano:['🌙','Sciamano','+20% energia, speciali +12%']};
+const RCL={berserker:['🪓','Berserker','Più sei ferito, più fai male: fino a +35% danni'],duellante:['🤺','Duellante','Critici +25% di danno, le combo valgono di più'],guardiano:['🏰','Guardiano','−8% danni subiti, spezzi la guardia più in fretta'],oste:['🍺','Oste','Pozioni +12%, veleni e sanguinamento +35%'],ladro:['🎭','Ladro','+8% critico, +20% oro, primo colpo sempre critico'],sciamano:['🌙','Sciamano','+20% energia, speciali +12%']};
 const RCLV=[10,25,40];
 const rCr=R=>R.lv>=40?2:R.lv>=25?1.5:1;
 /* ---------- Tecniche: si sbloccano con la maestria al grado 2 ---------- */
@@ -2448,6 +2450,24 @@ function rRisk(R,f){const st=rStats(R),B=rBoss(f),g=Math.pow(GROW,f-1),hp=HP0*g*
   return st.hp/(hp/(st.atk*m*(1+st.crit*(st.cd-1)))*at*st.red)}
 const RRK=[[.45,'Facile','🟢'],[.3,'Alla pari','🟡'],[.18,'Dura','🟠'],[0,'Quasi impossibile','🔴']];
 const rRiskT=(R,f)=>RRK.find(x=>rRisk(R,f)>=x[0]);
+
+/* ---------- Migliorie della taverna: dove finisce l'oro in più ---------- */
+const RUP={armi:['⚔️','Sala d\'armi','+3% danni',5],cucina:['🍲','Cucina','+3% vita',5],cantina:['🧪','Cantina privata','+1 pozione trasportabile',3],scrigno:['🧳','Scrigno','+4 posti nello zaino',3],altare:['💠','Altarino','+2 essenze a ogni boss',3]};
+const rInvMax=R=>INVMAX+4*(R.up.scrigno||0),rPotMax=R=>POTMAX+(R.up.cantina||0);
+const rTavP=(R,k)=>Math.round(55*rG(R.max)*Math.pow(1.7,R.up[k]||0)*(k=='armi'||k=='cucina'?1:1.3));
+function rTav(R,k){const l=R.up[k]||0,c=rTavP(R,k);if(l>=RUP[k][3]||R.gold<c)return false;R.gold-=c;R.up[k]=l+1;return true}
+/* ---------- Regalo del giorno: cresce se torni ogni giorno, fino a 7 ---------- */
+const rDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function rDaily(R,now){const today=rDay(now);if(R.day.d===today)return null;R.day.s=R.day.d===rDay(now-864e5)?R.day.s+1:1;R.day.d=today;
+  const s=Math.min(7,R.day.s),g=Math.round(25*rG(R.max)*(1+.15*(s-1)));R.gold+=g;R.ess+=2;let c=null;if(R.day.s%3==0){c=pick(Object.keys(RCI));R.bag[c]=Math.min(3,(R.bag[c]||0)+1)}return {g,s:R.day.s,c}}
+/* ---------- Gino, il rivale: ti aspetta alla stanza 3 di certi piani ---------- */
+const RIV=['«Ancora tu? La bottiglia perfetta è MIA.»','«Ho studiato le tue mosse. Più o meno.»','«Stavolta ho messo le scarpe buone.»','«Mia madre dice che sono più bravo di te.»','«Chi perde paga da bere. Cioè tu.»','«Ho un piano. È lo stesso di prima, ma più convinto.»'];
+const rRivF=f=>f>=2&&f%3==2;
+function rRival(R,f){const g=Math.pow(GROW,f-1),hp=Math.round(HP0*g*1.6),k=pick(RK);return {e:'🧐',t:'Gino, il rivale',n:'Gino il rivale',w:k,r:pick(RK.filter(x=>x!=k)),sp:1050,h:1,f,kind:'elite',hp,max:hp,at:AT0*g*1.2,mv:['forte','scudo','furto'],rv:1,xp:Math.round(25*rG(f)),gold:Math.round(22*rG(f))}}
+/* ---------- Indossa il meglio: i 5 pezzi, e le armi solo dello stesso tipo che già usi ---------- */
+const rSc=x=>rAtk(x)*4+rHp(x);
+function rBest(R){let n=0;for(const k of RGK){const b=R.inv.filter(i=>i.k==k).sort((a,b)=>rSc(b)-rSc(a))[0];if(b&&R.eq[RSL[k]]!==b.id){R.eq[RSL[k]]=b.id;n++}}
+  for(const s of ['w','w2']){const c=rById(R,R.eq[s]);if(!c)continue;const o=R.eq[s=='w'?'w2':'w'],b=R.inv.filter(i=>i.k==c.k&&i.id!==o).sort((a,b)=>rAtk(b)-rAtk(a))[0];if(b&&b.id!==c.id&&rAtk(b)>rAtk(c)){R.eq[s]=b.id;n++}}return n}
 
 </script>
 <script>
@@ -2493,23 +2513,23 @@ function rgHead(R){const st=rStats(R);return `<section class="card rcard">${rHer
 function rgTown(){
   stopAll();const R=rgR(),run=R.run;R.chain=null;const tr=rTroCheck(R);if(tr.length){save();toast('🏆 Trofeo: '+tr.map(t=>t[0]).join(', '))}const fm=RFM[rFmod(R.max)],mi=Math.ceil(R.max/5)*5,qd=R.qs.filter(q=>q.p>=q.n).length,sp=R.pts+R.tp+(R.lv>=10&&!R.cls?1:0),rk=rRiskT(R,R.max);
   screen({top:{title:'🍷 Cantina Maledetta'},body:`${rgHead(R)}
-   <div class="rmenu"><button onclick="rgBag()"><b>🎒</b>Zaino<small>${R.inv.length}/${INVMAX}</small></button><button onclick="rgMarket()"><b>🏪</b>Mercato<small>Compra e vendi</small></button>
+   ${R.day.d!==rDay(Date.now())?`<button class="rit rbv" style="--rc:#ffc933" onclick="rgDaily()"><b class="re">🎁</b><span><strong>Regalo del giorno</strong><small>Oro, essenze e ogni 3 giorni un oggetto. Torna ogni giorno: cresce.</small></span></button>`:''}<div class="rmenu"><button onclick="rgBag()"><b>🎒</b>Zaino<small>${R.inv.length}/${rInvMax(R)}</small></button><button onclick="rgMarket()"><b>🏪</b>Mercato<small>Compra e vendi</small></button>
    <button onclick="rgForge()"><b>⚒️</b>Fabbro<small>Potenzia</small></button><button onclick="rgSkills()" class="${sp?'hot':''}"><b>📈</b>Abilità<small>${sp?sp+' punti':'A posto'}</small></button>
    <button onclick="rgQuests()" class="${qd?'hot':''}"><b>📜</b>Missioni<small>${qd?qd+' da ritirare':'3 attive'}</small></button><button onclick="rgPets()"><b>🐾</b>Compagni<small>${Object.keys(R.pets).length}/${Object.keys(RPT).length}</small></button>
-   <button onclick="rgTrophies()"><b>🏆</b>Trofei<small>${Object.keys(R.tro).length}/${RTR.length}</small></button><button onclick="rgAsc()" class="${R.max>=ASCF?'hot':''}"><b>🔄</b>Rinascita<small>${R.max>=ASCF?'Pronta':'Piano '+ASCF}</small></button><button onclick="rgCode()"><b>💾</b>Backup<small>Copia o carica</small></button></div>
+   <button onclick="rgTrophies()"><b>🏆</b>Trofei<small>${Object.keys(R.tro).length}/${RTR.length}</small></button><button onclick="rgAsc()" class="${R.max>=ASCF?'hot':''}"><b>🔄</b>Rinascita<small>${R.max>=ASCF?'Pronta':'Piano '+ASCF}</small></button><button onclick="rgTav()"><b>🏠</b>Taverna<small>Migliorie</small></button></div>
    <section class="card"><h3 class="cap">Prossimo obiettivo</h3><p style="margin:0">Batti il boss del piano ${R.max}: <b>${rBoss(R.max).e} ${rBoss(R.max).t}</b>. Teme ${RT[rBoss(R.max).w].e} ${RT[rBoss(R.max).w].t.toLowerCase()}, resiste a ${RT[rBoss(R.max).r].e} ${RT[rBoss(R.max).r].t.toLowerCase()}.</p><p style="margin:8px 0 0">Per te adesso è: <b>${rk[2]} ${rk[1]}</b></p>${fm?`<p style="margin:8px 0 0">Regola del piano: <b>${fm[0]} ${fm[1]}</b>. ${fm[2]}.</p>`:''}</section>
    <section class="card"><h3 class="cap">La scalata · ${rBio(R.max).t}</h3>${rBar(R.max-1-(mi-5),5,'#ffc933','Piano '+R.max+' · forziere al '+mi)}<p style="margin:8px 0 0">Batti il boss del piano ${mi}: forziere con un oggetto <b>${mi%10?'epico':'unico ✦'}</b> e 10 💠.</p></section>
-   ${run?'':`<button class="link" onclick="rgPick()">Scegli un piano più facile per allenarti</button>`}<p class="center muted">Si salva da solo a ogni passo.</p>`,
+   ${run?'':`<button class="link" onclick="rgPick()">Scegli un piano più facile per allenarti</button>`}<p class="center"><button class="link sm" style="display:inline-block;margin:0 10px" onclick="rgGuide()">📖 Guida</button><button class="link sm" style="display:inline-block;margin:0 10px" onclick="rgCode()">💾 Backup</button></p><p class="center muted">Si salva da solo a ogni passo.</p>`,
    foot:run?`<button class="btn big" onclick="rgRoom()">🕯️ Riprendi: piano ${run.f}, stanza ${run.r}</button>`:`<button class="btn big" onclick="rgDive(${R.max})">🕯️ Scendi al piano ${R.max}</button>`});
 }
 function rgPick(){const R=rgR();sheet(`<h2>Quale piano?</h2><div class="rfl">${Array.from({length:Math.min(12,R.max)},(_,i)=>R.max-i).map(f=>`<button onclick="closeSheets();rgDive(${f})">${f}</button>`).join('')}</div><button class="btn sec" onclick="closeSheets()">Chiudi</button>`)}
 
 /* ---------- Oggetti ---------- */
-function rItem(R,i,act,extra){const on=Object.values(R.eq).includes(i.id);
-  return `<button class="rit" style="--rc:${RR[i.r].c}" onclick="${act}"><b class="re">${RKE(i.k)}</b><span><strong>${rName(i)}</strong><small>${i.u?'✦ Unico':RR[i.r].t} · liv. ${i.l} · ${[rAtk(i)?'⚔️ '+rFmt(rAtk(i)):'',rHp(i)?'❤️ '+rFmt(rHp(i)):''].filter(Boolean).join(' ')} ${rAff(i)}</small></span>${extra||(on?rTag(i.id==R.eq.w2?'riserva':'in uso'):'')}</button>`}
+function rItem(R,i,act,extra){const on=Object.values(R.eq).includes(i.id),cur=rById(R,R.eq[RT[i.k]?'w':RSL[i.k]]),bet=!on&&(!cur||rSc(i)>rSc(cur)*1.02);
+  return `<button class="rit" style="--rc:${RR[i.r].c}" onclick="${act}"><b class="re">${RKE(i.k)}</b><span><strong>${bet?'<i class="rup">▲</i> ':''}${rName(i)}</strong><small>${i.u?'✦ Unico':RR[i.r].t} · liv. ${i.l} · ${[rAtk(i)?'⚔️ '+rFmt(rAtk(i)):'',rHp(i)?'❤️ '+rFmt(rHp(i)):''].filter(Boolean).join(' ')} ${rAff(i)}</small></span>${extra||(on?rTag(i.id==R.eq.w2?'riserva':'in uso'):'')}</button>`}
 const rOrd=R=>R.inv.slice().sort((a,b)=>(Object.values(R.eq).includes(b.id)-Object.values(R.eq).includes(a.id))||b.l*2+b.r*3-a.l*2-a.r*3);
 function rgBag(keep){const R=rgR();
-  screen({keep,top:{title:'🎒 Zaino'},body:`${rgHead(R)}<p class="muted">Tocca un oggetto per usarlo, venderlo o smontarlo in essenze 💠. Puoi portare un'arma in uso e una di riserva: in battaglia le cambi in base al nemico.</p><div class="rbox">${rOrd(R).map(i=>rItem(R,i,`rgItem(${i.id})`)).join('')}</div>`,foot:rgBack(R)});RBACK=rgLeaveSub}
+  screen({keep,top:{title:'🎒 Zaino'},body:`${rgHead(R)}<p class="muted">Tocca un oggetto per usarlo, venderlo o smontarlo in essenze 💠. Puoi portare un'arma in uso e una di riserva: in battaglia le cambi in base al nemico.</p><button class="btn sec" style="margin-bottom:12px" onclick="rgBestGo()">✨ Indossa il meglio</button><p class="muted">▲ segna gli oggetti migliori di quello che usi.</p><div class="rbox">${rOrd(R).map(i=>rItem(R,i,`rgItem(${i.id})`)).join('')}</div>`,foot:rgBack(R)});RBACK=rgLeaveSub}
 const rgBack=R=>`<button class="btn sec" onclick="rgLeaveSub()">${R.run&&RSUB?'Torna alla discesa':'Torna in paese'}</button>`;
 let RSUB=false;function rgLeaveSub(){if(RSUB&&rgR().run){RSUB=false;return rgRoom()}RSUB=false;rgTown()}
 function rgItem(id){const R=rgR(),i=rById(R,id),on=Object.values(R.eq).includes(id),w=!!RT[i.k];
@@ -2530,12 +2550,12 @@ function rgMarket(t,keep){const R=rgR();if(t)RMT=t;if(!R.mkt.stock.length&&!R.mk
   const sl=rOrd(R).filter(i=>!Object.values(R.eq).includes(i.id)),sell=sl.map(i=>rItem(R,i,`rgSellGo(${i.id},'m')`,`<em class="rtag gold">+${rFmt(rSellP(R,i))}</em>`)).join('')||'<p class="muted">Non hai niente da vendere. Gli oggetti in uso non si vendono.</p>';
   screen({keep,top:{title:'🏪 Mercato'},body:`<div class="rgold">🪙 <b>${rFmt(R.gold)}</b></div><section class="card"><h3 class="cap">Prezzi di oggi</h3><div class="rtr">${RK.concat(RGK).map(tr).join('')}</div><p class="muted" style="margin:8px 0 0">Se compri sale, se vendi scende. Vendi quando un tipo è caro.</p></section>
    <div class="rtabs"><button class="${RMT=='buy'?'on':''}" onclick="rgMarket('buy')">Compra</button><button class="${RMT=='sell'?'on':''}" onclick="rgMarket('sell')">Vendi</button></div>
-   ${RMT=='buy'?`<button class="rit" style="--rc:#4ff0a8" onclick="rgPot()"><b class="re">🧪</b><span><strong>Pozione</strong><small>Recupera il ${Math.round(rStats(R).pot*100)}% della vita · ne hai ${R.pot}/${POTMAX}</small></span><em class="rtag ${R.gold<rPotP(R)||R.pot>=POTMAX?'no':'gold'}">🪙 ${rFmt(rPotP(R))}</em></button>${Object.keys(RCI).map(k=>`<button class="rit" style="--rc:#4ff0a8" onclick="rgBuyC('${k}')"><b class="re">${RCI[k][0]}</b><span><strong>${RCI[k][1]}</strong><small>${RCI[k][2]} · ne hai ${R.bag[k]||0}/3</small></span><em class="rtag ${R.gold<rCiP(R,k)||R.bag[k]>=3?'no':'gold'}">🪙 ${rFmt(rCiP(R,k))}</em></button>`).join('')}${buy}<button class="link" onclick="rgRef()">🔄 Merce nuova (🪙 ${rFmt(rRefP(R))})</button><p class="center muted">Gratis dopo ogni boss.</p>`:sell}`,foot:rgBack(R)});RBACK=rgLeaveSub}
+   ${RMT=='buy'?`<button class="rit" style="--rc:#4ff0a8" onclick="rgPot()"><b class="re">🧪</b><span><strong>Pozione</strong><small>Recupera il ${Math.round(rStats(R).pot*100)}% della vita · ne hai ${R.pot}/${rPotMax(R)}</small></span><em class="rtag ${R.gold<rPotP(R)||R.pot>=rPotMax(R)?'no':'gold'}">🪙 ${rFmt(rPotP(R))}</em></button>${Object.keys(RCI).map(k=>`<button class="rit" style="--rc:#4ff0a8" onclick="rgBuyC('${k}')"><b class="re">${RCI[k][0]}</b><span><strong>${RCI[k][1]}</strong><small>${RCI[k][2]} · ne hai ${R.bag[k]||0}/3</small></span><em class="rtag ${R.gold<rCiP(R,k)||R.bag[k]>=3?'no':'gold'}">🪙 ${rFmt(rCiP(R,k))}</em></button>`).join('')}${buy}<button class="link" onclick="rgRef()">🔄 Merce nuova (🪙 ${rFmt(rRefP(R))})</button><p class="center muted">Gratis dopo ogni boss.</p>`:(sl.some(i=>i.r==0)?`<button class="btn sec" style="margin-bottom:12px" onclick="rgSellAll()">Vendi tutti i comuni (${sl.filter(i=>i.r==0).length})</button>`:'')+sell}`,foot:rgBack(R)});RBACK=rgLeaveSub}
 function rgBuyAsk(id){const R=rgR(),i=R.mkt.stock.find(x=>x.id===id),w=!!RT[i.k],same=R.inv.filter(x=>x.k==i.k).sort((a,b)=>rVal(b)-rVal(a))[0],at=w||i.k=='anello',v=x=>at?rAtk(x):rHp(x),p=rBuyP(R,i);
   sheet(`<div class="center"><div class="logo">${RKE(i.k)}</div><h2 style="color:${RR[i.r].c}">${rName(i)}</h2><p>${at?'⚔️ Attacco':'❤️ Vita'} <b>${rFmt(v(i))}</b></p><p class="muted">${same?`Il tuo migliore dello stesso tipo: ${rFmt(v(same))}`:'Non ne hai ancora uno di questo tipo'}</p>${i.a.map(x=>`<p>${RA[x].e} ${RA[x].t}: ${RA[x].d}</p>`).join('')}</div><button class="btn gold" ${R.gold<p?'disabled':''} onclick="rgBuyGo(${id})">Compra per 🪙 ${rFmt(p)}</button><button class="link" onclick="closeSheets()">Lascia stare</button>`)}
 function rgBuyGo(id){const R=rgR(),e=rBuy(R,id);R.mkt.sold=1;closeSheets();if(e)return toast(e);save();tune([784,1047]);toast('Comprato! Lo trovi nello zaino');rgMarket(null,1)}
 function rgSellGo(id,from){const R=rgR(),p=rSell(R,id);closeSheets();if(!p)return;save();tune([1047,784]);toast('Venduto: +'+rFmt(p)+' 🪙');from=='bag'?rgBag(1):rgMarket(null,1)}
-function rgPot(){const R=rgR(),p=rPotP(R);if(R.pot>=POTMAX)return toast('Ne porti già il massimo');if(R.gold<p)return toast('Oro insufficiente');R.gold-=p;R.pot++;save();beep(600,.1,.1,'sine');rgMarket(null,1)}
+function rgPot(){const R=rgR(),p=rPotP(R);if(R.pot>=rPotMax(R))return toast('Ne porti già il massimo');if(R.gold<p)return toast('Oro insufficiente');R.gold-=p;R.pot++;save();beep(600,.1,.1,'sine');rgMarket(null,1)}
 function rgBuyC(k){const R=rgR(),p=rCiP(R,k);if(R.bag[k]>=3)return toast('Ne porti già 3');if(R.gold<p)return toast('Oro insufficiente');R.gold-=p;R.bag[k]=(R.bag[k]||0)+1;save();beep(600,.1,.1,'sine');rgMarket(null,1)}
 function rgRef(){const R=rgR(),p=rRefP(R);if(R.gold<p)return toast('Oro insufficiente');R.gold-=p;rStock(R);save();rgMarket(null,1)}
 
@@ -2569,21 +2589,22 @@ const rgBevs=u=>Object.keys(u.b||{}).length?`<div class="rtr" style="margin-top:
 const RDO={lotta:['⚔️','Rumori sospetti','Un nemico'],elite:['👑','Una presenza forte','Nemico élite, bottino doppio'],tesoro:['🎁','Qualcosa luccica','Un tesoro'],evento:['❓','Una voce nel buio','Può andare bene o male'],riposo:['🔥','Un fuoco acceso','Recupera il 40% della vita']};
 function rgRoom(){
   stopAll();const R=rgR(),u=R.run;if(!u)return rgTown();if(!u.b)u.b={};if(u.pick)return rgDrinkPick();if(u.en)return rgPre();
-  const st=rStats(R),b=rBio(u.f),boss=u.r==ROOMS;
+  const st=rStats(R),b=rBio(u.f),boss=u.r==ROOMS,riv=u.r==3&&rRivF(u.f)&&!R.seen['rv'+u.f];
   screen({top:{title:`🕯️ Piano ${u.f} · ${b.t}`},body:`<div class="rpath">${Array.from({length:ROOMS},(_,i)=>`<i class="${i+1<u.r?'ok':i+1==u.r?'cur':''}">${i+1==ROOMS?'💀':i+1<u.r?'✓':i+1}</i>`).join('')}</div>
    <section class="card rcard">${rHeroSvg(R)}<div class="rinf"><h2>${esc(R.name)}</h2>${rBar(u.hp,st.hp,'#ff3d68')}<p>🪙 <b>${rFmt(R.gold)}</b> 🧪 <b>${R.pot}</b></p>${R.pot&&u.hp<st.hp*.99?'<button class="rmini" onclick="rgDrink()">🧪 Bevi una pozione</button>':''}${rgBevs(u)}</div></section>
-   ${RFM[rFmod(u.f)]?`<p class="center" style="margin:0 0 10px">${RFM[rFmod(u.f)][0]} <b>${RFM[rFmod(u.f)][1]}</b>: ${RFM[rFmod(u.f)][2]}</p>`:''}<h3 class="cap">${boss?'In fondo al corridoio':'Scegli una porta'}</h3>
-   ${boss?`<button class="rdoor boss" style="--bc:${b.c}" onclick="rgEnter('boss')"><b>${rBoss(u.f).e}</b><span><strong>${rBoss(u.f).t}</strong><small>Il boss del piano. Teme ${RT[rBoss(u.f).w].e}</small></span></button>`:`<div class="rdoors">${u.doors.map(d=>`<button class="rdoor" style="--bc:${b.c}" onclick="rgEnter('${d}')"><b>${RDO[d][0]}</b><strong>${RDO[d][1]}</strong><small>${RDO[d][2]}</small></button>`).join('')}</div>`}`,
+   ${RFM[rFmod(u.f)]?`<p class="center" style="margin:0 0 10px">${RFM[rFmod(u.f)][0]} <b>${RFM[rFmod(u.f)][1]}</b>: ${RFM[rFmod(u.f)][2]}</p>`:''}<h3 class="cap">${riv?'Qualcuno ti sbarra la strada':boss?'In fondo al corridoio':'Scegli una porta'}</h3>
+   ${riv?`<button class="rdoor boss" style="--bc:#5b4a1a" onclick="rgEnter('rivale')"><b>🧐</b><span><strong>Gino, il rivale</strong><small>Cerca la tua stessa bottiglia. Se lo batti lascia un oggetto epico.</small></span></button>`:boss?`<button class="rdoor boss" style="--bc:${b.c}" onclick="rgEnter('boss')"><b>${rBoss(u.f).e}</b><span><strong>${rBoss(u.f).t}</strong><small>Il boss del piano. Teme ${RT[rBoss(u.f).w].e}</small></span></button>`:`<div class="rdoors">${u.doors.map(d=>`<button class="rdoor" style="--bc:${b.c}" onclick="rgEnter('${d}')"><b>${RDO[d][0]}</b><strong>${RDO[d][1]}</strong><small>${RDO[d][2]}</small></button>`).join('')}</div>`}`,
    foot:`<div class="row2"><button class="btn sec" onclick="RSUB=true;rgBag()">🎒 Zaino</button><button class="btn sec" onclick="rgQuit()">🏠 Risali</button></div>`});RBACK=rgTown;
 }
 function rgDrink(){const R=rgR(),u=R.run,m=rStats(R).hp;if(!R.pot||!u)return;R.pot--;u.hp=Math.min(m,u.hp+m*rStats(R).pot);save();beep(600,.12,.1,'sine');rgRoom()}
 function rgQuit(){sheet(`<h2>Risalire in paese?</h2><p class="muted center">Tieni oro e oggetti, ma il piano ricomincia dalla prima stanza.</p><button class="btn" onclick="closeSheets();rgR().run=null;save();rgTown()">Risali</button><button class="btn sec" onclick="closeSheets()">Resto qui</button>`)}
 function rgNext(){const R=rgR(),u=R.run;if(!u)return rgTown();u.r++;u.en=null;u.doors=rDoors();rDrift(R);save();rgRoom()}
-function rgAdd(R,i){if(R.inv.length<INVMAX){R.inv.push(i);return ''}const g=rSellP(R,i);R.gold+=g;return `Zaino pieno: venduto per 🪙 ${rFmt(g)}`}
+function rgAdd(R,i){if(R.inv.length<rInvMax(R)){R.inv.push(i);return ''}const g=rSellP(R,i);R.gold+=g;return `Zaino pieno: venduto per 🪙 ${rFmt(g)}`}
 function rgMsg(e,t,d,extra){save();screen({top:{title:`🕯️ Piano ${rgR().run?rgR().run.f:''}`},body:`<div class="center"><div class="logo xl">${e}</div><h1>${t}</h1><p class="sub">${d}</p></div>${extra||''}`,foot:`<button class="btn big" onclick="rgRoom()">Avanti</button>`});RBACK=rgTown}
 function rgStep(){const u=rgR().run;u.r++;u.doors=rDoors();rDrift(rgR())} // la stanza è fatta prima di mostrare l'esito: ricaricare non la ripete
 function rgEnter(d){
   const R=rgR(),u=R.run,m=rStats(R).hp;
+  if(d=='rivale'){u.en=rRival(R,u.f);save();return rgPre()}
   if(d=='lotta'||d=='elite'||d=='boss'){u.en=rEnemy(u.f,d);save();return rgPre()}
   if(d=='riposo'){u.hp=Math.min(m,u.hp+m*.4);rgStep();tune([392,494,587]);return rgMsg('🔥','Ti riposi','Ti scaldi accanto al fuoco e recuperi il 40% della vita.',`<section class="card">${rBar(u.hp,m,'#ff3d68')}</section>`)}
   if(d=='tesoro'){const i=rDrop(R,u.f,.05),g=Math.round(12*rG(u.f)*(.8+Math.random()*.4));R.gold+=g;const n=rgAdd(R,i),c=pick(Object.keys(RCI)),cg=(R.bag[c]||0)<3;if(cg)R.bag[c]=(R.bag[c]||0)+1;rgStep();tune([659,784,1047]);return rgMsg('🎁','Tesoro!',`Trovi 🪙 ${rFmt(g)}, un oggetto${cg?' e '+RCI[c][0]+' '+RCI[c][1].toLowerCase():''}. ${n}`,rItem(R,i,'void 0'))}
@@ -2599,11 +2620,14 @@ const REV=[
  {e:'🎲',t:'I giocatori di dadi',d:R=>`Tre scheletri giocano a dadi. Posta: 🪙 ${rFmt(Math.min(R.gold,20*rG(R.run.f)))}.`,o:[{t:'Gioca (50%)',c:R=>R.gold>0,f:(R,u)=>{const p=Math.round(Math.min(R.gold,20*rG(u.f)));if(Math.random()<.5){R.gold+=p;return ['🤑','Hai vinto!','+'+rFmt(p)+' 🪙']}R.gold-=p;return ['💸','Hai perso','−'+rFmt(p)+' 🪙. I dadi erano truccati, ovviamente.']}},{t:'Non gioco',f:()=>['🚶','Saggio','Loro ridono, tu hai ancora i soldi.']}]},
  {e:'🩸',t:'L\'altare dell\'oste',d:()=>'Una scritta: «Il sangue insegna».',o:[{t:'Offri il 25% della vita',f:(R,u,m)=>{u.hp-=m*.25;const x=Math.round(30*rG(u.f)),up=rXp(R,x);return ['📖','Hai imparato qualcosa','+'+rFmt(x)+' esperienza.'+(up?' Sei salito di livello!':'')]}},{t:'Lascia perdere',f:()=>['🚶','Meglio di no','L\'altare sembra deluso.']}]},
  {e:'🧳',t:'Un baule che respira',d:()=>'Il baule è socchiuso. Dentro luccica qualcosa. Il baule, però, respira.',o:[{t:'Aprilo',f:(R,u)=>{if(Math.random()<.45)return 'lotta';const i=rDrop(R,u.f,.15),n=rgAdd(R,i);return ['🎁','Dormiva!','Prendi l\'oggetto in punta di piedi. '+n,rItem(R,i,'void 0')]}},{t:'Allontanati piano',f:()=>['🤫','Via libera','Lo senti russare alle tue spalle.']}]},
- {e:'🥴',t:'Il cliente smarrito',d:()=>'«Cerco il bagno dal 1987.»',o:[{t:'Accompagnalo',f:R=>{if(R.pot<POTMAX){R.pot++;return ['🧪','Riconoscente','Ti regala una pozione.']}const g=Math.round(10*rG(R.run.f));R.gold+=g;return ['🪙','Riconoscente','Ti lascia '+rFmt(g)+' monete di mancia.']}},{t:'Chiedigli consigli di lotta',f:R=>{const k=rEq(R).w.k;R.mast[k]=(R.mast[k]||0)+3;return ['🎓','Era un maestro d\'armi','La tua maestria con '+RT[k].t.toLowerCase()+' cresce.']}}]},
+ {e:'🥴',t:'Il cliente smarrito',d:()=>'«Cerco il bagno dal 1987.»',o:[{t:'Accompagnalo',f:R=>{if(R.pot<rPotMax(R)){R.pot++;return ['🧪','Riconoscente','Ti regala una pozione.']}const g=Math.round(10*rG(R.run.f));R.gold+=g;return ['🪙','Riconoscente','Ti lascia '+rFmt(g)+' monete di mancia.']}},{t:'Chiedigli consigli di lotta',f:R=>{const k=rEq(R).w.k;R.mast[k]=(R.mast[k]||0)+3;return ['🎓','Era un maestro d\'armi','La tua maestria con '+RT[k].t.toLowerCase()+' cresce.']}}]},
  {e:'🍾',t:'Il barista fantasma',d:()=>'«Offre la casa. O la casa offre te, dipende.»',o:[{t:'Fatti servire a sorpresa',f:(R,u)=>{const k=pick(Object.keys(RBV));u.b[k]=(u.b[k]||0)+1;return [RBV[k][0],RBV[k][1],RBV[k][2]+' finché non risali.']}},{t:'Chiedi da scegliere (−15% vita)',f:(R,u,m)=>{u.hp-=m*.15;u.pick=rDrinks();return ['😏','«Esigente.»','Ti pizzica il braccio e apre il menu.']}}]},
  {e:'🪞',t:'Lo specchio',d:()=>'Il tuo riflesso è più bello, più forte e ti sta facendo un gestaccio.',o:[{t:'Rompilo',f:(R,u,m)=>{R.ess+=4;u.hp-=m*.12;return ['💠','Sette anni di guai','Ti tagli, ma tra i cocci trovi 4 essenze.']}},{t:'Sfidalo',f:()=>'lotta'}]},
  {e:'🧑‍🍳',t:'La cuoca della cripta',d:()=>'«Assaggia lo stufato. Non chiedere cosa c\'è dentro.»',o:[{t:'Assaggia',f:(R,u,m)=>{if(Math.random()<.7){R.v++;return ['💪','Buonissimo','+1 Vigore per sempre. Meglio non sapere.']}u.hp-=m*.3;return ['🤮','C\'era un dito','Perdi il 30% della vita.']}},{t:'«Sono a dieta»',f:()=>['🙃','Offesa','Ti segue con lo sguardo fino alla porta.']}]},
- {e:'🏦',t:'La slot infernale',d:R=>`Tre rulli, un teschio che ride. Un giro costa 🪙 ${rFmt(rMendP(R))}.`,o:[{t:'Tira la leva',c:R=>R.gold>=rMendP(R),f:(R,u)=>{const c=rMendP(R);R.gold-=c;const x=Math.random();if(x<.08){R.gold+=c*6;return ['🎰','JACKPOT!','+'+rFmt(c*6)+' 🪙']}if(x<.3){R.gold+=c*2;return ['🍒','Tris di ciliegie','+'+rFmt(c*2)+' 🪙']}return ['💀','Niente','Il teschio ride più forte.']}},{t:'Il banco vince sempre',f:()=>['🚶','Verissimo','E infatti ci resta male.']}]}
+ {e:'🏦',t:'La slot infernale',d:R=>`Tre rulli, un teschio che ride. Un giro costa 🪙 ${rFmt(rMendP(R))}.`,o:[{t:'Tira la leva',c:R=>R.gold>=rMendP(R),f:(R,u)=>{const c=rMendP(R);R.gold-=c;const x=Math.random();if(x<.08){R.gold+=c*6;return ['🎰','JACKPOT!','+'+rFmt(c*6)+' 🪙']}if(x<.3){R.gold+=c*2;return ['🍒','Tris di ciliegie','+'+rFmt(c*2)+' 🪙']}return ['💀','Niente','Il teschio ride più forte.']}},{t:'Il banco vince sempre',f:()=>['🚶','Verissimo','E infatti ci resta male.']}]},
+ {e:'🧔',t:'Il fabbro errante',d:()=>'«Due essenze e te la sistemo io, quell\'arma. Lavoro pulito.»',o:[{t:'Paga 2 💠',c:R=>R.ess>=2&&rEq(R).w.p<PMAX,f:R=>{R.ess-=2;const w=rEq(R).w;w.p++;return ['⚒️','Lavoro pulito',rName(w)+': un potenziamento in più.']}},{t:'No grazie',f:()=>['🚶','«Come vuoi.»','Si rimette lo zaino in spalla.']}]},
+ {e:'🪙',t:'Il pozzo dei desideri',d:R=>`In fondo brilla qualcosa. Un desiderio costa 🪙 ${rFmt(rMendP(R))}.`,o:[{t:'Getta le monete',c:R=>R.gold>=rMendP(R),f:R=>{R.gold-=rMendP(R);const x=Math.random();if(x<.5){R.ess+=3;return ['💠','Esaudito','Dal pozzo risalgono 3 essenze.']}if(x<.8&&R.pot<rPotMax(R)){R.pot++;return ['🧪','Quasi esaudito','Volevi la gloria, arriva una pozione.']}return ['🐸','Plof','Una rana ti guarda. Nient\'altro.']}},{t:'I desideri non esistono',f:()=>['🚶','Cinico','Il pozzo fa un\'eco offesa.']}]},
+ {e:'🗺️',t:'Il venditore di mappe',d:R=>`«Scorciatoia per il boss, garantita. 🪙 ${rFmt(rMendP(R))} e ti ci porto riposato.»`,o:[{t:'Compra la scorciatoia',c:R=>R.gold>=rMendP(R),f:(R,u,m)=>{R.gold-=rMendP(R);u.r=ROOMS-1;u.hp+=m*.3;return ['🚪','Era vera!','Sbuchi davanti alla porta del boss e recuperi il 30% della vita.']}},{t:'Preferisco il giro lungo',f:()=>['🚶','Turista','Più stanze, più bottino.']}]}
 ];
 
 </script>
@@ -2653,6 +2677,24 @@ function rgCls(){const R=rgR();if(R.lv<10)return;screen({top:{title:'Vocazione'}
 function rgClsGo(k){const R=rgR();if(R.cls==k)return rgSkills();if(R.cls){if(R.ess<15)return toast('Servono 15 💠');R.ess-=15}R.cls=k;save();confetti();tune([523,659,784,1047]);toast('Ora sei: '+RCL[k][1]);rgSkills()}
 function rgResp(){const R=rgR();if(R.ess<5)return toast('Servono 5 💠');R.ess-=5;rRespec(R);save();toast('Punti restituiti');rgSkills(1)}
 
+/* Taverna, regalo del giorno, guida, comodità */
+function rgTav(keep){const R=rgR();
+  screen({keep,top:{title:'🏠 Taverna'},body:`<div class="rgold">🪙 <b>${rFmt(R.gold)}</b></div><p class="muted">Migliorie permanenti: restano anche se perdi. I prezzi salgono con il piano raggiunto.</p>${Object.keys(RUP).map(k=>{const U=RUP[k],l=R.up[k]||0,c=rTavP(R,k),mx=l>=U[3];return `<button class="rit" style="--rc:${mx?'#4ff0a8':'#ffc933'}" ${mx?'disabled':''} onclick="rgTavGo('${k}')"><b class="re">${U[0]}</b><span><strong>${U[1]} ${'●'.repeat(l)+'○'.repeat(U[3]-l)}</strong><small>${U[2]} per grado</small></span>${mx?rTag('al massimo'):`<em class="rtag ${R.gold<c?'no':'gold'}">🪙 ${rFmt(c)}</em>`}</button>`}).join('')}`,foot:rgBack(R)});RBACK=rgLeaveSub}
+function rgTavGo(k){const R=rgR();if((R.up[k]||0)>=RUP[k][3])return;if(!rTav(R,k))return toast('Oro insufficiente');save();tune([523,784,1047]);toast(RUP[k][1]+': grado '+R.up[k]);rgTav(1)}
+function rgDaily(){const R=rgR(),g=rDaily(R,Date.now());if(!g)return;save();confetti();tune([659,784,1047]);toast(`🎁 Giorno ${g.s}: +${rFmt(g.g)} 🪙, +2 💠${g.c?' e '+RCI[g.c][0]+' '+RCI[g.c][1]:''}`);rgTown()}
+function rgBestGo(){const R=rgR(),n=rBest(R);if(R.run)R.run.hp=Math.min(R.run.hp,rStats(R).hp);save();toast(n?'Indossati '+n+' oggetti migliori':'Hai già addosso il meglio');if(n)beep(700,.07,.1,'triangle');rgBag(1)}
+function rgSellAll(){const R=rgR();let g=0,n=0;R.inv.filter(i=>i.r==0&&!Object.values(R.eq).includes(i.id)).forEach(i=>{g+=rSell(R,i.id);n++});if(!n)return;save();tune([1047,784]);toast(`Venduti ${n} oggetti: +${rFmt(g)} 🪙`);rgMarket(null,1)}
+function rgGuide(){sheet(`<h2>📖 Guida</h2><div class="rgd">
+ <p><b>Attacco.</b> Ogni arma ha la sua prova: più sei preciso, più fai male.</p>
+ <p><b>Stili.</b> 🎯 Preciso è più facile ma fa meno danno. 💢 Rischioso è più difficile e fa il 35% in più.</p>
+ <p><b>🔗 Combo.</b> I colpi riusciti di fila aumentano il danno. Se sbagli o ti colpiscono in pieno, cala.</p>
+ <p><b>Guardia.</b> È la barra azzurra del nemico. Colpi buoni e parate la consumano: quando si spezza lui salta il turno e il tuo colpo dopo fa +50%.</p>
+ <p><b>Mosse nemiche.</b> Le vedi prima di agire. 💥 Colpo caricato e 💚 cura si interrompono con un attacco perfetto o uno speciale. Contro la 🛡️ guardia alta usa una tecnica o Difendi.</p>
+ <p><b>⚡ Energia.</b> Si carica colpendo. A 50 puoi usare la tecnica dell'arma, a 100 il colpo speciale.</p>
+ <p><b>Parata.</b> Tocca quando i due cerchi coincidono.</p>
+ <p><b>Debolezze.</b> L'arma giusta fa ×1,4, quella sbagliata ×0,75. Porta sempre un'arma di riserva.</p>
+ <p><b>Crescita.</b> Metti i punti nella statistica della tua arma, scegli una vocazione al livello 10, potenzia dal fabbro e compra le migliorie della taverna.</p></div><button class="btn sec" onclick="closeSheets()">Chiudi</button>`)}
+
 </script>
 <script>
 /* =====================================================================
@@ -2669,7 +2711,7 @@ function rTick(fn){const t0=performance.now(),b=BF,s=b.s;const f=t=>{if(BF!==b||
 function rgPre(){
   stopAll();const R=rgR(),u=R.run,en=u.en,q=rEq(R),st=rStats(R);
   const line=(i,l)=>i?`<div class="rvs"><span>${RKE(i.k)} ${rName(i)}<small>${l}</small></span>${rMul(i.k,en)>1?'<em class="up">Efficace ×1,4</em>':rMul(i.k,en)<1?'<em class="dn">Debole ×0,75</em>':'<em>Normale</em>'}</div>`:'';
-  screen({top:{title:`🕯️ Piano ${u.f} · stanza ${u.r}`},body:`<div class="center"><div class="ren big">${en.e}</div><h1 style="font-size:28px">${en.t}</h1><p class="sub">${en.h>1?en.h+' colpi per turno':'1 colpo per turno'} · ❤️ ${rFmt(en.max)}</p>${en.kind=='boss'?`<p><i>${rBoss(u.f).q}</i></p>`:''}</div>
+  screen({top:{title:`🕯️ Piano ${u.f} · stanza ${u.r}`},body:`<div class="center"><div class="ren big">${en.e}</div><h1 style="font-size:28px">${en.t}</h1><p class="sub">${en.h>1?en.h+' colpi per turno':'1 colpo per turno'} · ❤️ ${rFmt(en.max)}</p>${en.kind=='boss'?`<p><i>${rBoss(u.f).q}</i></p>`:''}${en.rv?`<p><i>${RIV[(R.cnt.riv||0)%RIV.length]}</i></p>`:''}${R.kills?'':'<p class="muted">Prima lotta? Usa lo stile 🎯 Preciso finché non prendi la mano.</p>'}</div>
    <section class="card">${(en.mv||[]).length?`<p style="margin:0 0 8px">Sa fare: ${en.mv.map(m=>RINT[m][0]+' '+{forte:'colpo caricato',scudo:'guardia alta',cura:'cura',veleno:'veleno',furto:'furto'}[m]).join(' · ')}</p>`:''}<p style="margin:0 0 8px">Teme <b>${RT[en.w].e} ${RT[en.w].t}</b>, resiste a <b>${RT[en.r].e} ${RT[en.r].t}</b></p>${line(q.w,'in mano')}${line(q.w2,'di riserva')}</section>
    <section class="card">${rBar(u.hp,st.hp,'#ff3d68')}<p class="muted" style="margin:8px 0 0">${RT[q.w.k].how}</p></section>`,
    foot:`<button class="btn big" onclick="rgFight()">⚔️ Combatti</button><div class="row2"><button class="btn sec" onclick="RSUB=true;rgBag()">🎒 Zaino</button>${en.kind=='boss'?'<button class="btn sec" onclick="rgQuit()">🏠 Risali</button>':'<button class="btn sec" onclick="rgFlee()">🏃 Evita (−15% vita)</button>'}</div>`});RBACK=rgTown;
@@ -2834,11 +2876,12 @@ const RMINI={
 function rgWin(){
   closeSheets();const R=BF.R,u=BF.u,en=BF.en,boss=en.kind=='boss',el=en.kind=='elite',st=rBst(),k=st.w.k;stopAll();const m0=rMLv(R.mast[k]);
   R.kills++;R.bes[en.n||en.t]=(R.bes[en.n||en.t]||0)+1;rCount(R,'kill');rCount(R,'arma',k);if(el)rCount(R,'elite');if(boss)rCount(R,'boss');if(R.pet)R.pets[R.pet]++;R.mast[k]=(R.mast[k]||0)+1;const cb=1+.1*Math.min(5,u.ch||0),gold=Math.round(en.gold*st.gold*cb*(R.pet=='scimmia'?1+.15*rPPow(R,st):1));R.gold+=gold;const up=rXp(R,Math.round(en.xp*cb));u.hp=up?rStats(R).hp:Math.max(1,Math.min(rStats(R).hp,BF.hp));u.en=null;
-  let it=null,note='';if(boss||el||Math.random()<.35){it=boss?rBossDrop(R,u.f):rDrop(R,u.f,el?.05:0);note=rgAdd(R,it)}
+  if(en.rv){R.seen['rv'+u.f]=1;rCount(R,'riv')}if(boss)R.ess+=2*(R.up.altare||0);
+  let it=null,note='';if(boss||el||Math.random()<.35){it=en.rv?rNew(R,pick(RK.concat(RGK)),u.f+1,2):boss?rBossDrop(R,u.f):rDrop(R,u.f,el?.05:0);note=rgAdd(R,it)}
   const f=u.f,newF=boss&&f>=R.max;if(boss){R.max=Math.max(R.max,f+1);S.best=S.best||{};S.best.gdr=R.max;R.chain={f:f+1,b:u.b||{},hp:u.hp,ch:(u.ch||0)+1};R.run=null;R.mkt.sold=0;rStock(R);rDrift(R)}else{rgStep();if(el)u.pick=rDrinks()}
   const mile=newF?rMile(R,f):null,mn=mile?rgAdd(R,mile):'';const pet=rPetCheck(R),tr=rTroCheck(R);
   BF=null;save();tune(boss?[523,659,784,1047]:[523,659,784]);if(boss||up)confetti();
-  screen({top:{title:'Vittoria'},body:`<div class="center"><div class="logo xl">${boss?'🏆':'⚔️'}</div><h1>${boss?'Piano <span>'+f+'</span> superato!':'Nemico battuto'}</h1><p class="sub">🪙 +${rFmt(gold)} · ✨ +${rFmt(en.xp)} esperienza</p></div>
+  screen({top:{title:'Vittoria'},body:`<div class="center"><div class="logo xl">${boss?'🏆':'⚔️'}</div><h1>${boss?'Piano <span>'+f+'</span> superato!':'Nemico battuto'}</h1><p class="sub">🪙 +${rFmt(gold)} · ✨ +${rFmt(en.xp)} esperienza${boss&&R.up.altare?' · 💠 +'+2*R.up.altare:''}</p>${en.rv?'<p><i>«Non finisce qui! Ci rivediamo più sotto.»</i></p>':''}</div>
    ${up?`<section class="card rlv"><b>⬆️ Livello ${R.lv}!</b><p>Vita piena e ${up*2} punti abilità da usare in paese.${R.lv%3<up?' Hai anche un talento nuovo.':''}${RCLV.some(l=>R.lv>=l&&R.lv-up<l)?` <b>${R.cls?'La tua vocazione si rafforza!':'Ora puoi scegliere una vocazione!'}</b>`:''}</p></section>`:''}${rMLv(R.mast[k])>m0?`<section class="card"><b>${RT[k].e} Maestria: ${RT[k].t}, grado ${rMLv(R.mast[k])}</b>${({2:`<p style="margin:4px 0 0">Nuova tecnica: ${RTC[k].t}, ${RTC[k].d}</p>`,5:'<p style="margin:4px 0 0">La tecnica ora costa 40 energia</p>',10:'<p style="margin:4px 0 0">Colpi speciali +20%</p>'})[rMLv(R.mast[k])]||''}</section>`:''}
    ${pet?`<section class="card rlv"><b>${RPT[pet][0]} ${RPT[pet][1]}</b><p>Si unisce a te! ${RPT[pet][3]}.</p></section>`:''}${tr.map(t=>`<section class="card"><b>${t[1]} Trofeo: ${t[0]}</b><p class="muted" style="margin:4px 0 0">+1% danni e vita per sempre, +3 💠</p></section>`).join('')}
    ${mile?`<h3 class="cap">🎁 Forziere del piano ${f}</h3>${rItem(R,mile,'void 0')}<p class="muted">E 10 💠. ${mn}</p>`:''}

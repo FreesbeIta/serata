@@ -42,3 +42,21 @@ let RLD=null;function rgLoad(){RLD=rgDec($('#rc2').value);if(!RLD)return toast('
 function rgCls(){const R=rgR();if(R.lv<10)return;screen({top:{title:'Vocazione'},body:`<div class="center"><h1>Chi vuoi diventare?</h1><p class="sub">${R.cls?'Cambiare costa 15 💠.':'La prima scelta è gratis.'} Cresce ai livelli 25 e 40.</p></div>${Object.keys(RCL).map(k=>`<button class="rit rbv" style="--rc:${R.cls==k?'#4ff0a8':'#ffc933'}" onclick="rgClsGo('${k}')"><b class="re">${RCL[k][0]}</b><span><strong>${RCL[k][1]}</strong><small>${RCL[k][2]}</small></span></button>`).join('')}`,foot:'<button class="btn sec" onclick="rgSkills()">Indietro</button>'});RBACK=rgSkills}
 function rgClsGo(k){const R=rgR();if(R.cls==k)return rgSkills();if(R.cls){if(R.ess<15)return toast('Servono 15 💠');R.ess-=15}R.cls=k;save();confetti();tune([523,659,784,1047]);toast('Ora sei: '+RCL[k][1]);rgSkills()}
 function rgResp(){const R=rgR();if(R.ess<5)return toast('Servono 5 💠');R.ess-=5;rRespec(R);save();toast('Punti restituiti');rgSkills(1)}
+
+/* Taverna, regalo del giorno, guida, comodità */
+function rgTav(keep){const R=rgR();
+  screen({keep,top:{title:'🏠 Taverna'},body:`<div class="rgold">🪙 <b>${rFmt(R.gold)}</b></div><p class="muted">Migliorie permanenti: restano anche se perdi. I prezzi salgono con il piano raggiunto.</p>${Object.keys(RUP).map(k=>{const U=RUP[k],l=R.up[k]||0,c=rTavP(R,k),mx=l>=U[3];return `<button class="rit" style="--rc:${mx?'#4ff0a8':'#ffc933'}" ${mx?'disabled':''} onclick="rgTavGo('${k}')"><b class="re">${U[0]}</b><span><strong>${U[1]} ${'●'.repeat(l)+'○'.repeat(U[3]-l)}</strong><small>${U[2]} per grado</small></span>${mx?rTag('al massimo'):`<em class="rtag ${R.gold<c?'no':'gold'}">🪙 ${rFmt(c)}</em>`}</button>`}).join('')}`,foot:rgBack(R)});RBACK=rgLeaveSub}
+function rgTavGo(k){const R=rgR();if((R.up[k]||0)>=RUP[k][3])return;if(!rTav(R,k))return toast('Oro insufficiente');save();tune([523,784,1047]);toast(RUP[k][1]+': grado '+R.up[k]);rgTav(1)}
+function rgDaily(){const R=rgR(),g=rDaily(R,Date.now());if(!g)return;save();confetti();tune([659,784,1047]);toast(`🎁 Giorno ${g.s}: +${rFmt(g.g)} 🪙, +2 💠${g.c?' e '+RCI[g.c][0]+' '+RCI[g.c][1]:''}`);rgTown()}
+function rgBestGo(){const R=rgR(),n=rBest(R);if(R.run)R.run.hp=Math.min(R.run.hp,rStats(R).hp);save();toast(n?'Indossati '+n+' oggetti migliori':'Hai già addosso il meglio');if(n)beep(700,.07,.1,'triangle');rgBag(1)}
+function rgSellAll(){const R=rgR();let g=0,n=0;R.inv.filter(i=>i.r==0&&!Object.values(R.eq).includes(i.id)).forEach(i=>{g+=rSell(R,i.id);n++});if(!n)return;save();tune([1047,784]);toast(`Venduti ${n} oggetti: +${rFmt(g)} 🪙`);rgMarket(null,1)}
+function rgGuide(){sheet(`<h2>📖 Guida</h2><div class="rgd">
+ <p><b>Attacco.</b> Ogni arma ha la sua prova: più sei preciso, più fai male.</p>
+ <p><b>Stili.</b> 🎯 Preciso è più facile ma fa meno danno. 💢 Rischioso è più difficile e fa il 35% in più.</p>
+ <p><b>🔗 Combo.</b> I colpi riusciti di fila aumentano il danno. Se sbagli o ti colpiscono in pieno, cala.</p>
+ <p><b>Guardia.</b> È la barra azzurra del nemico. Colpi buoni e parate la consumano: quando si spezza lui salta il turno e il tuo colpo dopo fa +50%.</p>
+ <p><b>Mosse nemiche.</b> Le vedi prima di agire. 💥 Colpo caricato e 💚 cura si interrompono con un attacco perfetto o uno speciale. Contro la 🛡️ guardia alta usa una tecnica o Difendi.</p>
+ <p><b>⚡ Energia.</b> Si carica colpendo. A 50 puoi usare la tecnica dell'arma, a 100 il colpo speciale.</p>
+ <p><b>Parata.</b> Tocca quando i due cerchi coincidono.</p>
+ <p><b>Debolezze.</b> L'arma giusta fa ×1,4, quella sbagliata ×0,75. Porta sempre un'arma di riserva.</p>
+ <p><b>Crescita.</b> Metti i punti nella statistica della tua arma, scegli una vocazione al livello 10, potenzia dal fabbro e compra le migliorie della taverna.</p></div><button class="btn sec" onclick="closeSheets()">Chiudi</button>`)}
