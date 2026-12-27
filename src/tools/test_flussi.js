@@ -11,7 +11,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable:true}));
 (async()=>{
  check('Ingresso 18+',txt().includes('Ho 18 anni'));$('.foot .btn').click();
- check('Menu: 7 giochi di gruppo, Serata, 7 da solo',w.document.querySelectorAll('.menu .game').length==7&&!!$('.game.serata')&&w.document.querySelectorAll('.sgame').length==7);
+ check('Menu: 7 giochi di gruppo, Serata, 8 da solo',w.document.querySelectorAll('.menu .game').length==7&&!!$('.game.serata')&&w.document.querySelectorAll('.sgame').length==8);
  for(const n of ['Fabio','Marco','Giulia','Sara','Luca','Anna','Pietro']){$('#pn').value=n;$('form.add').dispatchEvent(new w.Event('submit',{cancelable:true}))}
  check('7 giocatori',E('S.players.length')==7);
  // Carte nuove e livelli
@@ -52,6 +52,14 @@ const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable
  E("soloStart('occhio')");pd($('#og button[data-o="1"]'));check('Occhio di falco: livello',E('G.L')==2);
  E("soloStart('notte')");$('.nchoices button:last-child').click();await wait(400);check('Notte brava: avanza l\'orario',E('N.t')==20);
  E("serIntro();serStart(true)");await wait(2600);check('Serata: gioco estratto',!$('#sgo').disabled);
+ // Cubetto: livelli generati, risolvibili, salvataggio
+ let okGen=true;for(let n=1;n<=80;n++){const L=E(`cubLevel(${n})`);if(!L||!E(`cubSolve(cubLevel(${n}),cubLevel(${n}).start,0)`))okGen=false}check('Cubetto: 80 livelli generati e risolvibili',okGen);
+ check('Cubetto: stesso livello = stessa mappa',E("JSON.stringify(cubLevel(25).g)")===E("(delete CUB_CACHE[25],JSON.stringify(cubLevel(25).g))"));
+ E("S.cub=null;soloIntro('cubetto')");check('Cubetto: mappa dei livelli',txt().includes('Mondo 1')&&txt().includes('Inizia'));
+ E("cubPlay(1)");for(let i=0;i<20;i++){if(!E('CB')||E('cubWon(CB.Lv,CB.pos,CB.mask)')||txt().includes('Perfetto'))break;const f=E('(cubSolve(CB.Lv,CB.pos,CB.mask)||{}).first');if(!f)break;E(`cubMove('${f}')`);await wait(900)}
+ await wait(900);check('Cubetto: livello 1 vinto con 3 stelle e salvato',txt().includes('Perfetto')&&E('S.cub.max')==2&&E('S.cub.stars[1]')==3&&JSON.parse(w.localStorage.getItem('p18_S')).cub.max==2);
+ E("cubPlay(2)");const p0=E('JSON.stringify(CB.pos)');const f2=E('cubSolve(CB.Lv,CB.pos,0).first');E(`cubMove('${f2}')`);await wait(900);E('cubUndo()');check('Cubetto: annulla',E('JSON.stringify(CB.pos)')===p0&&E('CB.moves')==0);
+ const h0=E('S.cub.hints');E('cubHint()');check('Cubetto: aiuto',E('S.cub.hints')==h0-1&&!!$('.ct.hintc'));
  E("home()");check('Nessun errore JavaScript',errs.length==0);if(errs.length)console.log(errs);
  console.log(`\n${ok} superati, ${ko} falliti`);process.exit(ko?1:0);
 })();

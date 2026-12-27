@@ -12,6 +12,7 @@ Live: https://freesbeita.github.io/serata/
 - `js/impostore.js`, `obbligo.js`, `lupus.js`, `ruota.js`, `mazzi.js`, `patata.js`, `carte.js` – giochi di gruppo
 - `js/serata.js` – modalità Serata con premi finali
 - `js/solo.js`, `js/notte.js` – giochi da solo e "Notte brava"
+- `js/cubetto.js` – 🧊 Cubetto: puzzle a livelli infiniti. Ogni livello è generato da un seme fisso (uguale su ogni telefono) e verificato con una ricerca in ampiezza che calcola le mosse minime per le 3 stelle. Un mondo nuovo ogni 8 livelli (limoni, buchi, birra, portali, frecce, poi tutto insieme). Progressi in `S.cub`.
 - `sw.js` – service worker per l'uso offline (cambiare `CACHE` a ogni rilascio)
 
 ## Lupus in Tabula

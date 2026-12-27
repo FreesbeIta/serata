@@ -7,6 +7,7 @@
 
 const SOLO_URL='https://freesbeita.github.io/serata/';
 const SOLO=[
+ {k:'cubetto',e:'🧊',t:'Cubetto',u:'livelli',hi:true,feat:true,d:'Livelli infiniti: fai scivolare il cubetto di ghiaccio fino al bicchiere.',how:''},
  {k:'notte',e:'🌙',t:'Notte brava',u:'scelte',hi:true,feat:true,d:'Una notte, mille scelte sbagliate. Arriva vivo alle 6 di mattina.',how:'Leggi la situazione e scorri la carta a destra o a sinistra, oppure tocca una scelta. Ogni decisione cambia 🍺 Alcol, 💸 Soldi, 😎 Fama e ❤️ Cuore: se uno arriva a zero o al massimo, la serata finisce male. Mentre trascini, i pallini mostrano quali valori cambieranno. Alcune persone ritornano più tardi, gli oggetti nello 🎒 zaino aprono strade nuove e certe scelte sono un azzardo. Ci sono 12 finali da scoprire.'},
  {k:'torre',e:'🧱',t:'Torre',u:'piani',hi:true,d:'Impila i blocchi al momento giusto e costruisci più in alto che puoi.',how:'Il blocco scorre avanti e indietro: tocca lo schermo per farlo cadere. Quello che sporge viene tagliato, quindi il blocco si restringe. Tre incastri perfetti di fila lo fanno ricrescere.'},
  {k:'occhio',e:'🎨',t:'Occhio di falco',u:'livelli',hi:true,d:'Trova il quadrato di un colore diverso. Hai 60 secondi.',how:'Tutti i quadrati sono dello stesso colore tranne uno, appena più chiaro: toccalo. A ogni livello i quadrati aumentano e la differenza si riduce. Ogni errore costa 3 secondi.'},
@@ -22,6 +23,7 @@ const soloTop=k=>({title:SG[k].e+' '+SG[k].t});
 function hudBest(k){const b=bestOf(k);return `<span>Record <b>${b==null?'—':b}</b></span>`}
 
 function soloIntro(k){
+  if(k=='cubetto')return cubMap();
   stopAll();CUR=null;INGAME=false;SER=null;closeSheets();
   const g=SG[k],b=bestOf(k);
   screen({top:{title:''},body:`<div class="hero sm"><div class="logo">${g.e}</div><h1>${g.t}</h1><p class="sub">${g.d}</p></div>
@@ -29,7 +31,7 @@ function soloIntro(k){
    <section class="card center"><p class="cap" style="margin-bottom:4px">Il tuo record</p><div class="word" style="font-size:38px">${b==null?'—':b+' <small class="unit">'+g.u+'</small>'}</div></section>${k=='notte'?notteEndsGrid():''}`,
    foot:`<button class="btn big" onclick="soloStart('${k}')">▶️ Gioca</button>`});
 }
-function soloStart(k){stopAll();ac();({notte:notteStart,torre:torreStart,occhio:occhioStart,talpa:talpaStart,g2048:g2048Start,memory:memStart,riflessi:riflStart})[k]()}
+function soloStart(k){stopAll();ac();({cubetto:cubMap,notte:notteStart,torre:torreStart,occhio:occhioStart,talpa:talpaStart,g2048:g2048Start,memory:memStart,riflessi:riflStart})[k]()}
 function soloOver(k,v,line){
   stopAll();const g=SG[k],rec=soloRecord(k,v),b=bestOf(k);
   if(rec){confetti();tune([523,659,784,1047])}else tune([440,392,330]);vib(rec?[40,40,40]:60);

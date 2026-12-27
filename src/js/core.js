@@ -146,7 +146,7 @@ function home(keep){
   <h2 class="sect">Oppure scegli un gioco</h2>
   <div class="menu">${GAMES.map(g=>`<button class="game" onclick="openG('${g.k}')"><b>${g.e}</b><div><h3>${g.t}</h3><p>${g.d}</p><small>${g.p}</small></div><i>›</i></button>`).join('')}</div>
   <h2 class="sect">🎮 Da solo</h2>
-  <div class="sgrid">${SOLO.map(g=>`<button class="sgame${g.feat?' feat':''}" onclick="soloIntro('${g.k}')"><b>${g.e}</b><span>${g.t}</span><small>${bestOf(g.k)!=null?'Record '+bestOf(g.k)+' '+g.u:'Da provare'}</small></button>`).join('')}</div>
+  <div class="sgrid">${SOLO.map(g=>`<button class="sgame${g.feat?' feat':''}${g.k=='cubetto'?' cub':''}" onclick="soloIntro('${g.k}')"><b>${g.e}</b><span>${g.t}</span><small>${g.k=='cubetto'?(S.cub?'Livello '+S.cub.max+' · ⭐ '+cubTotal():'Livelli infiniti, si salva da solo'):bestOf(g.k)!=null?'Record '+bestOf(g.k)+' '+g.u:'Da provare'}</small></button>`).join('')}</div>
   ${hasSt?`<h2 class="sect">Questa serata</h2><section class="card"><div class="ch"><h2>🍺 Chi ha bevuto di più</h2></div>${board(S.drinks,'🍺')}<button class="btn gold" style="margin-top:12px" onclick="awardsPage()">🏆 Vedi i premi della serata</button></section>`:''}
   <button class="link" onclick="S.sound=!S.sound;save();home(1)">${S.sound?'🔊 Suoni attivi (tocca per spegnere)':'🔇 Suoni spenti (tocca per accendere)'}</button>`});
 }
