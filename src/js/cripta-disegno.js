@@ -59,6 +59,7 @@ function dunBg(D){
 
 function dunHero(x,D){
   const P=D.p,W=DWP[P.w],T=D.t,dash=P.dash>0,z=dash?Math.sin((1-P.dash/.17)*Math.PI)*16:0,fall=D.fall>0?D.fall/.55:1,mov=Math.hypot(D.jx,D.jy)>.2&&!D.pause&&D.fall<=0,bob=mov?Math.abs(Math.sin(P.wk))*2.2:Math.sin(T*3)*.6,st=mov?Math.sin(P.wk):0;
+  if(P.evo){x.fillStyle=W.col;for(let i=0;i<3;i++){const an=T*2.2+i*2.094;x.globalAlpha=.55+.3*Math.sin(T*5+i);dCi(x,P.x+Math.cos(an)*19,P.y+9+Math.sin(an)*7-(1+Math.sin(T*3+i))*3,1.9)}x.globalAlpha=1}
   if(P.ult>=1){x.strokeStyle=W.col;x.globalAlpha=.5+.3*Math.sin(T*8);x.lineWidth=2;x.beginPath();x.ellipse(P.x,P.y+11,17,7,0,0,7);x.stroke();x.globalAlpha=1}
   x.save();x.translate(P.x,P.y-z-bob-3);x.scale(1.28,1.28);if(fall<1){x.scale(fall,fall);x.rotate((1-fall)*5);x.globalAlpha=fall}else if(P.inv>0&&!dash&&Math.floor(T*18)%2==0)x.globalAlpha=.45;
   const sw=Math.sin(T*6)*(mov?1.8:.5);x.fillStyle=dCol(W.col,-.4);x.beginPath();x.moveTo(-7,-2);x.lineTo(7,-2);x.lineTo(6-P.fx*12+sw,13-P.fy*6);x.lineTo(-6-P.fx*12+sw,13-P.fy*6);x.closePath();x.fill();

@@ -20,13 +20,17 @@ const DWP={
  frusta:{e:'➰',t:'Frusta',d:'Lunghissima e veloce: danni bassi, ma rallenta chi tocca.',cd:.36,dmg:.7,k:'arc',melee:1,rng:104,half:.75,slow:1,col:'#c9963a',cls:'m',price:280},
  falce:{e:'🌙',t:'Falce',d:'Mieti tutto intorno a te e rubi vita a ogni colpo.',cd:.8,dmg:1.7,k:'arc',melee:1,rng:72,half:3.2,leech:.6,col:'#8e3fb0',cls:'m',price:500},
  arco:{e:'🏹',t:'Arco',d:'Frecce veloci e lontane. Tira solo quando ti fermi.',cd:.48,dmg:1,k:'shot',sp:430,still:1,col:'#2f9d6c',cls:'r',price:0},
- pugnali:{e:'🗡️',t:'Pugnali',d:'Tre lame a ventaglio, velocissime ma a corto raggio. Critici +10%.',cd:.3,dmg:.55,k:'shot',sp:420,n:3,spread:.2,life:.42,crit:.1,pr:4,col:'#3aa7a0',cls:'r',price:80},
- balestra:{e:'🎯',t:'Balestra',d:'Dardi pesanti che trapassano tre nemici. Lenta, solo da fermo.',cd:.95,dmg:2.9,k:'shot',sp:540,still:1,pierce:2,pr:6,col:'#5d6b8a',cls:'r',price:200},
- bastone:{e:'🪄',t:'Bastone',d:'Sfere lente che attraversano tutti i nemici.',cd:.85,dmg:1.25,k:'shot',sp:210,pierce:99,pr:9,col:'#3a7bd5',cls:'g',price:240,unl:8},
+ pugnali:{e:'🗡️',t:'Pugnali',d:'Tre lame a ventaglio, velocissime ma a corto raggio. Critici +10%.',cd:.3,dmg:.42,k:'shot',sp:420,n:3,spread:.2,life:.42,crit:.1,pr:4,col:'#3aa7a0',cls:'r',price:80},
+ balestra:{e:'🎯',t:'Balestra',d:'Dardi pesanti che trapassano tre nemici. Lenta, solo da fermo.',cd:.85,dmg:2.9,k:'shot',sp:540,still:1,pierce:2,pr:6,col:'#5d6b8a',cls:'r',price:200},
+ bastone:{e:'🪄',t:'Bastone',d:'Sfere lente che attraversano tutti i nemici.',cd:.8,dmg:1.45,k:'shot',sp:210,pierce:99,pr:9,col:'#3a7bd5',cls:'g',price:240,unl:8},
  tomo:{e:'📖',t:'Tomo',d:'Due dardi magici che inseguono il bersaglio da soli.',cd:.8,dmg:.8,k:'shot',sp:200,n:2,spread:.9,home:1,life:3,pr:6,col:'#b0489a',cls:'g',price:320},
- ascia:{e:'🪓',t:'Ascia',d:'La lanci e torna indietro: colpisce due volte. Solo da fermo.',cd:1.1,dmg:.9,k:'shot',sp:330,boom:1,still:1,pr:11,col:'#c0563a',cls:'t',price:360,unl:15},
+ ascia:{e:'🪓',t:'Ascia',d:'La lanci e torna indietro: colpisce due volte. Solo da fermo.',cd:1.1,dmg:.78,k:'shot',sp:330,boom:1,still:1,pr:11,col:'#c0563a',cls:'t',price:360,unl:15},
  bombe:{e:'💣',t:'Bombe',d:'Le lanci sul nemico ed esplodono ad area.',cd:1.1,dmg:2,k:'shot',lob:1,sp:0,col:'#566070',cls:'t',price:420}
 };
+/* Risveglio: a maestria 5 ogni arma cambia davvero */
+const DEVO={spada:['Lama doppia','fendente più ampio e +15% danni',P=>P.multi++],lancia:['Punta assassina','+12% critici',P=>P.crit+=.12],martello:['Terremoto','schianto più grande del 30%',P=>P.area*=1.3],frusta:['Schiocco','+18% velocità d\'attacco',P=>P.as*=1.18],
+ falce:['Mietitrice','+20% danni',P=>P.dm*=1.2],arco:['Doppia freccia','una freccia in più',P=>P.multi++],pugnali:['Lame avvelenate','+10% critici e +10% danni',P=>{P.crit+=.1;P.dm*=1.1}],balestra:['Perforante','trapassa altri due nemici',P=>P.pierce+=2],
+ bastone:['Canalizzazione','+20% velocità d\'attacco',P=>P.as*=1.2],tomo:['Terzo dardo','un dardo in più',P=>P.multi++],ascia:['Ascia pesante','+22% danni',P=>P.dm*=1.22],bombe:['Polvere nera','esplosioni più grandi del 30%',P=>P.area*=1.3]};
 const DULT={m:['Turbine','Giri su te stesso: colpisci tutti intorno e sei intoccabile'],r:['Pioggia di colpi','Tre raffiche in tutte le direzioni'],g:['Nova di gelo','Un\'esplosione che ferisce, congela e cancella i proiettili vicini'],t:['Tempesta','Otto lanci in tutte le direzioni']};
 /* Elementi: il primo infonde l'arma, i due insieme decidono la magia (10 combinazioni) */
 const DEL={fuoco:{e:'🔥',t:'Fuoco',c:'#ff7a3a',d:'i colpi bruciano',price:0},gelo:{e:'❄️',t:'Gelo',c:'#7fd8ff',d:'i colpi rallentano',price:0},fulmine:{e:'⚡',t:'Fulmine',c:'#ffe45a',d:'ogni 4 colpi parte un fulmine a catena',price:150},veleno:{e:'☠️',t:'Veleno',c:'#8be04e',d:'i colpi avvelenano, e il veleno si accumula',price:250}};
@@ -110,6 +114,7 @@ function dunP(meta,w,pk){
     crit:.05+.015*g('l')+(W.crit||0),vamp:0,orb:0,burn:0,ice:0,pois:0,chain:0,dmax:2.4,arm:Math.min(.3,.005*g('v')),area:1,coin:1+.03*g('l'),mg:1+.06*g('m'),cdr:1+.03*g('m'),ug:1+.03*g('m'),scd:1.5,smax:1.5,
     dash:0,dcd:0,inv:0,acd:.4,lv:1,xp:0,pk:[],ult:0,expl:0,hc:0,dashd:0,did:0,sh:0,shm:0,sht:0,fury:0,wk:0,rc:0};
   if(el[0]=='fuoco')P.burn=.3;else if(el[0]=='gelo')P.ice=1;else if(el[0]=='fulmine')P.chain=1;else P.pois=1;
+  if(dunWL(meta,w)>=5){DEVO[w][2](P);P.evo=1}
   P.hp=P.max;P.hpv=P.max;(pk||[]).forEach(k=>{if(DPK[k]){DPK[k][3](P);P.pk.push(k)}});return P;
 }
 function dunPerks(P){return shuf(Object.keys(DPK).filter(k=>!DPK[k][4]||DPK[k][4](P))).slice(0,3)}
@@ -330,7 +335,7 @@ function dunMenu(keep){
     ${Object.keys(DST).map(k=>`<div class="rsk"><b>${DST[k][0]}</b><span><strong>${DST[k][1]} ${M.sp[k]||0}</strong><small>${DST[k][2]}</small></span><button ${pts>0?'':'disabled'} onclick="dunSt('${k}')" aria-label="Aumenta ${DST[k][1]}">+</button></div>`).join('')}
     <p class="muted" style="margin:8px 0 0">2 punti per ogni livello dell'eroe. L'esperienza resta anche quando cadi.</p>${Object.keys(M.sp).length?'<button class="link sm" onclick="dunMeta().sp={};save();dunMenu(1)">Riassegna i punti</button>':''}</section>
    <section class="card"><h3 class="cap">Armeria · ${Object.keys(M.own).length}/${Object.keys(DWP).length}</h3><div class="dwg">${Object.keys(DWP).map(k=>{const X=DWP[k],ok=M.own[k];return `<button class="${k==M.w?'on':''} ${ok?'':'lk'}" style="--ec:${X.col}" onclick="dunWp('${k}')"><b>${X.e}</b>${X.t}<small>${ok?'Maestria '+dunWL(M,k):'🪙 '+X.price}</small></button>`}).join('')}</div>
-    <p style="margin:12px 0 0"><b>${W.e} ${W.t}.</b> ${W.d}</p><p style="margin:6px 0 0">⚡ <b>${DULT[W.cls][0]}</b>: ${DULT[W.cls][1]}.</p><p class="muted" style="margin:6px 0 0">🎖️ Maestria ${wl}/10: +${wl*3}% danni. Cresce usando quest'arma.</p></section>
+    <p style="margin:12px 0 0"><b>${W.e} ${W.t}.</b> ${W.d}</p><p style="margin:6px 0 0">⚡ <b>${DULT[W.cls][0]}</b>: ${DULT[W.cls][1]}.</p><p class="muted" style="margin:6px 0 0">🎖️ Maestria ${wl}/10: +${wl*3}% danni. Cresce usando quest'arma.</p><p${wl>=5?'':' style="opacity:.6"'}>${wl>=5?'🌟':'🔒'} <b>Risveglio: ${DEVO[M.w][0]}</b> · ${DEVO[M.w][1]}${wl>=5?'':' (a maestria 5)'}</p></section>
    <section class="card"><h3 class="cap">Magie: mescola due elementi</h3><p class="muted" style="margin:0 0 6px">Primo elemento: infonde l'arma (${DEL[M.el[0]].d}).</p>${elRow(0)}<p class="muted" style="margin:10px 0 6px">Secondo elemento: si mescola al primo.</p>${elRow(1)}
     <div class="dsp" style="--c1:${DEL[M.el[0]].c};--c2:${DEL[M.el[1]].c}"><b>${DEL[M.el[0]].e}${M.el[0]==M.el[1]?'':'+'+DEL[M.el[1]].e} ${S[0]}</b><span>${S[1]}. Ricarica ${S[2]} secondi.</span></div></section>
    <section class="card"><h3 class="cap">Imprese ${Object.keys(M.ac).length}/${DAC.length}</h3>${DAC.map(a=>`<div class="rsk ${M.ac[a[0]]?'':'off'}" style="padding:7px 0"><b>${M.ac[a[0]]?'✅':a[1]}</b><span><strong style="font-size:15px">${a[2]}</strong></span><em class="rtag ${M.ac[a[0]]?'':'gold'}">🪙 ${a[4]}</em></div>`).join('')}</section>

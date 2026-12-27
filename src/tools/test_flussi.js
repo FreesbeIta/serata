@@ -120,6 +120,7 @@ const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable
  E("S.dun={coins:10,up:{forza:2,vita:1},best:9,run:null,w:'spada'};dunMenu()");check('Sotterranei: vecchie migliorie rimborsate, armi tenute',E("S.dun.coins")==10+40+64+40+30&&E("S.dun.own.bastone")==1&&!E("S.dun.own.ascia")&&txt().includes('restituito'));
  E("S.dun.lv=4;dunMenu();dunSt('f');dunSt('v');dunSt('m')");check('Sotterranei: le statistiche fanno crescere l\'eroe',E("dunPts(S.dun)")==3&&E("(()=>{const P=dunP(S.dun,'spada',[]);return P.dm>1&&P.max==108&&P.mg>1&&P.cdr>1})()")&&txt().includes('Forza 1'));
  E("S.dun.coins=400;dunWp('lancia');dunEl(1,'fulmine');dunEl(0,'fulmine')");check('Sotterranei: armeria e magie si comprano e si scelgono',E("S.dun.w=='lancia'&&S.dun.own.lancia&&S.dun.els.fulmine&&S.dun.el.join()=='fulmine,fulmine'&&S.dun.coins==130")&&txt().includes('Tempesta di fulmini'));
+ check('Sotterranei: a maestria 5 l\'arma si risveglia',E("Object.keys(DWP).every(w=>DEVO[w]&&dunP({wx:{[w]:50}},w,[]).evo&&!dunP({wx:{[w]:49}},w,[]).evo)")&&E("dunP({wx:{arco:50}},'arco',[]).multi")==1);
  E("dunPlay();stopAll();DN.hx=500;dunStats(DN)");check('Sotterranei: l\'esperienza dell\'eroe resta e fa salire di livello',E("S.dun.lv")>4&&JSON.parse(w.localStorage.getItem('p18_S')).dun.sp.f==1);
 
  E("home()");check('Nessun errore JavaScript',errs.length==0);if(errs.length)console.log(errs);
