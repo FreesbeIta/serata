@@ -24,12 +24,13 @@ const DSEG={
 const DTZ={acqua:{c:'#3f8fd0'},olio:{c:'#1a1420'},ghiaccio:{c:'#bfeaff'},lava:{c:'#ff6a1f'},rovi:{c:'#3f7a35'},portale:{c:'#b06cff'}};
 const DTB=[['olio','acqua'],['ghiaccio','acqua'],['rovi','acqua'],['lava','olio'],['portale','olio']];
 function dunMap(D,n){
-  const H=D.H,y0=WT+46,L=H-WB-74-y0,m=Math.max(1,Math.round(L/235)),h=L/m,K=Object.keys(DSEG).filter(k=>n>=3||!/fossa|croce|ponte|trappole|isola/.test(k));let last='';
+  const H=D.H,W0=DW,cl=Math.max(1,Math.round(DW/400)),y0=WT+46,L=H-WB-74-y0,m=Math.max(1,Math.round(L/235)),h=L/m,K=Object.keys(DSEG).filter(k=>(n>=3||!/fossa|croce|ponte|trappole|isola/.test(k))&&(cl==1||k!='fossa'));let last='';
   D.obs=[];D.pit=[];D.spk=[];D.tz=[];const over=(a,b,g)=>a[0]-g<b[0]+b[2]&&a[0]+a[2]+g>b[0]&&a[1]-g<b[1]+b[3]&&a[1]+a[3]+g>b[1];
-  for(let i=0;i<m;i++){let k;do k=pick(K);while(k==last||k=='fossa'&&D.pit.length);last=k;const g=DSEG[k](y0+i*h,h),fl=Math.random()<.5?b=>[DW-b[0]-b[2],b[1],b[2],b[3]]:b=>b,rd=b=>fl(b).map(Math.round);
+  /* stanze larghe: più colonne di pezzi affiancati */
+  for(let c=0;c<cl;c++)for(let i=0;i<m;i++){let k;do k=cl*m>5&&Math.random()<.22?'aperto':pick(K);while(k==last&&k!='aperto'||k=='fossa'&&D.pit.length);last=k;DW=W0/cl;const g=DSEG[k](y0+i*h,h),w=DW,fl=Math.random()<.5?b=>[w-b[0]-b[2],b[1],b[2],b[3]]:b=>b,rd=b=>fl(b).map((v,q)=>Math.round(q?v:v+c*w));DW=W0;
     (g.o||[]).forEach(b=>D.obs.push(rd(b)));(g.p||[]).forEach(b=>D.pit.push(rd(b)));(g.s||[]).forEach((b,j)=>D.spk.push({b:rd(b),o:j*1.1}))}
   if(n>=2){const T=DTB[Math.floor((n-1)/5)%DTB.length],all=()=>D.obs.concat(D.pit,D.spk.map(s=>s.b)),put=(k,rx,ry)=>{for(let j=0;j<24;j++){const x=dR(WM+rx+4,DW-WM-rx-4),y=dR(WT+60,H-WB-100),b=[x-rx,y-ry,rx*2,ry*2];if(all().some(o=>over(b,o,4))||D.tz.some(t=>Math.hypot(t.x-x,t.y-y)<t.rx+rx+14))continue;const t={k,x,y,rx,ry,s:Math.random()*99,t:0};D.tz.push(t);return t}return null};
-    for(let i=0,c=m+(Math.random()<.5?1:0);i<c;i++){const k=Math.random()<.7?T[0]:T[1];if(k=='portale'){if(D.tz.some(t=>t.k=='portale'))continue;const a=put(k,20,15),b=a&&put(k,20,15);if(a&&b){a.to=b;b.to=a}else if(a)D.tz.splice(D.tz.indexOf(a),1)}else put(k,dR(30,52),dR(22,34))}}
+    for(let i=0,c=Math.min(9,m*cl+(Math.random()<.5?1:0));i<c;i++){const k=Math.random()<.7?T[0]:T[1];if(k=='portale'){if(D.tz.some(t=>t.k=='portale'))continue;const a=put(k,20,15),b=a&&put(k,20,15);if(a&&b){a.to=b;b.to=a}else if(a)D.tz.splice(D.tz.indexOf(a),1)}else put(k,dR(30,52),dR(22,34))}}
 }
 const dunOn=(D,x,y,k)=>D.tz.find(t=>(!k||t.k==k)&&((x-t.x)/t.rx)**2+((y-t.y)/t.ry)**2<1);
 /* Un elemento tocca il terreno: olio che prende fuoco, acqua elettrificata o ghiacciata, rovi che bruciano, lava raffreddata */
@@ -147,34 +148,34 @@ function dunTick(D,dt,ek){
   if(P.brina&&(P.brt=(P.brt==null?3:P.brt)-dt)<=0&&cls(P.x,P.y,130)){P.brt=7;D.fx.push({k:'nv',x:P.x,y:P.y,r:120,t:.45});for(const e of near(P.x,P.y,120)){if(e.k!='boss')e.slow=3;dunHit(D,e,dunAD(P,1.4),0)}}
   /* orda: resisti fino allo scadere */
   if(D.kind=='orda'&&!D.clear){D.ot-=dt;D.on-=dt;if(D.ot<=0){D.eb=[];for(const e of D.en)if(!e.dead){D.fx.push({k:'pf',x:e.x,y:e.y,t:.3});e.dead=1}D.w2=[];D.fx.push({k:'nv',x:P.x,y:P.y,r:320,t:.6,c:'#ffc933'})}
-    else if(D.on<=0&&D.en.length<10){D.on=Math.max(.7,1.9-D.n*.03);dunSpawn(D,dunRndE(D.n,3),false,H*.85)}}
+    else if(D.on<=0&&D.en.length<10){D.on=Math.max(.7,1.9-D.n*.03);dunSpawn(D,dunRndE(D.n,3),false,H*.85,1)}}
 }
-const dunRndE=(n,mx)=>pick(Object.keys(DEN).filter(k=>DEN[k].from<=n&&DEN[k].cost<=mx));
+const dunRndE=(n,mx)=>pick(Object.keys(DEN).filter(k=>DEN[k].from<=n&&DEN[k].cost<=mx&&DEN[k].spd&&(DEN[k].z==null||DEN[k].z==Math.floor((n-1)/5)%5)));
 /* totem: fermi, evocano nemici finché non li abbatti */
 DEN.totem={e:'🗿',ai:'totem',r:17,hp:62,spd:0,dmg:8,xp:9,c:5,from:99,cost:3,col:'#c9a36a'};
 DAI.totem=(D,e)=>{if(e.t<=.6)e.tel=4;if(e.t<=0){e.tel=0;e.t=4.6;if(D.en.length<11){const m=dunMk(D,dunRndE(D.n,2),e.x+dR(-24,24),e.y+30);m.sp=.5;m.aw=1;D.en.push(m)}}};
 
 /* ---------- Forme delle stanze: larghezza e altezza in schermi, masse di muro, dove si entra e dove stanno le porte ---------- */
 const DSH={
- sala:{n:'Sala',w:1,h:1},
- corridoio:{n:'Corridoio',w:1,h:1.9},
- salone:{n:'Salone',w:1.7,h:1},
- piazza:{n:'Piazza',w:1.55,h:1.4},
- elle:{n:'Gomito',w:1.6,h:1.45,sx:.24,m:(W,H)=>[[W*.5,H*.42,W*.5,H*.58]]},
- zeta:{n:'Zeta',w:1.6,h:1.6,sx:.26,d:[.52,.97],m:(W,H)=>[[0,WT,W*.46,H*.36],[W*.55,H*.62,W*.45,H*.38]]},
- croce:{n:'Crocevia',w:1.7,h:1.5,d:[.27,.73],m:(W,H)=>[[0,WT,W*.25,H*.28],[W*.75,WT,W*.25,H*.28],[0,H*.68,W*.25,H*.32],[W*.75,H*.68,W*.25,H*.32]]},
- anello:{n:'Anello',w:1.5,h:1.35,m:(W,H)=>[[W*.31,H*.32,W*.38,H*.36]]},
- clessidra:{n:'Clessidra',w:1.35,h:1.5,m:(W,H)=>[[0,H*.38,W*.33,H*.24],[W*.67,H*.38,W*.33,H*.24]]},
- gallerie:{n:'Gallerie',w:1.7,h:1.3,m:(W,H)=>[[W*.29,H*.2,W*.09,H*.22],[W*.29,H*.56,W*.09,H*.2],[W*.62,H*.2,W*.09,H*.22],[W*.62,H*.56,W*.09,H*.2]]},
- serpente:{n:'Serpente',w:1.2,h:1.9,m:(W,H)=>[[0,H*.24,W*.68,38],[W*.32,H*.44,W*.68,38],[0,H*.64,W*.68,38]]},
- ottagono:{n:'Ottagono',w:1.5,h:1.3,d:[.2,.8],m:(W,H)=>[[0,WT,64,110],[64,WT,34,56],[W-64,WT,64,110],[W-98,WT,34,56],[0,H-150,64,150],[64,H-100,34,100],[W-64,H-150,64,150],[W-98,H-100,34,100]]},
- due:{n:'Due camere',w:1.4,h:1.6,m:(W,H)=>[[0,H*.45,W*.38,46],[W*.62,H*.45,W*.38,46]]},
- caverna:{n:'Caverna',w:1.45,h:1.6,m:(W,H)=>{const o=[];for(let i=0;i<5;i++){const y=H*(.2+i*.13),a=W*(.06+Math.random()*.2),b=W*(.06+Math.random()*.2);o.push([0,y,a,H*.13],[W-b,y,b,H*.13])}return o}}
+ sala:{n:'Sala',w:1.4,h:1.35},
+ corridoio:{n:'Corridoio',w:1.1,h:2.8},
+ salone:{n:'Salone',w:2.5,h:1.3},
+ piazza:{n:'Piazza',w:2.1,h:1.9},
+ elle:{n:'Gomito',w:2.2,h:2,sx:.24,m:(W,H)=>[[W*.5,H*.42,W*.5,H*.58]]},
+ zeta:{n:'Zeta',w:2.2,h:2.2,sx:.26,d:[.52,.97],m:(W,H)=>[[0,WT,W*.46,H*.36],[W*.55,H*.62,W*.45,H*.38]]},
+ croce:{n:'Crocevia',w:2.4,h:2.1,d:[.27,.73],m:(W,H)=>[[0,WT,W*.25,H*.28],[W*.75,WT,W*.25,H*.28],[0,H*.68,W*.25,H*.32],[W*.75,H*.68,W*.25,H*.32]]},
+ anello:{n:'Anello',w:2.1,h:1.9,m:(W,H)=>[[W*.31,H*.32,W*.38,H*.36]]},
+ clessidra:{n:'Clessidra',w:1.8,h:2.1,m:(W,H)=>[[0,H*.38,W*.33,H*.24],[W*.67,H*.38,W*.33,H*.24]]},
+ gallerie:{n:'Gallerie',w:2.5,h:1.8,m:(W,H)=>[[W*.29,H*.2,W*.09,H*.22],[W*.29,H*.56,W*.09,H*.2],[W*.62,H*.2,W*.09,H*.22],[W*.62,H*.56,W*.09,H*.2]]},
+ serpente:{n:'Serpente',w:1.6,h:2.7,m:(W,H)=>[[0,H*.24,W*.68,38],[W*.32,H*.44,W*.68,38],[0,H*.64,W*.68,38]]},
+ ottagono:{n:'Ottagono',w:2.1,h:1.8,d:[.2,.8],m:(W,H)=>[[0,WT,64,110],[64,WT,34,56],[W-64,WT,64,110],[W-98,WT,34,56],[0,H-150,64,150],[64,H-100,34,100],[W-64,H-150,64,150],[W-98,H-100,34,100]]},
+ due:{n:'Due camere',w:1.9,h:2.3,m:(W,H)=>[[0,H*.45,W*.38,46],[W*.62,H*.45,W*.38,46]]},
+ caverna:{n:'Caverna',w:2,h:2.3,m:(W,H)=>{const o=[];for(let i=0;i<5;i++){const y=H*(.2+i*.13),a=W*(.06+Math.random()*.2),b=W*(.06+Math.random()*.2);o.push([0,y,a,H*.13],[W-b,y,b,H*.13])}return o}}
 };
-function dunShapeFor(D,n,kd){const K=Object.keys(DSH).filter(k=>k!=D.lsh&&k!=D.lsh2&&(kd!='orda'||/salone|piazza|anello|ottagono|croce/.test(k))),k=n==2&&D.lsh!='salone'&&D.lsh!='corridoio'?pick(['salone','corridoio']):pick(K);D.lsh2=D.lsh;D.lsh=k;return DSH[k]}
+function dunShapeFor(D,n,kd){const K=Object.keys(DSH).filter(k=>k!=D.lsh&&k!=D.lsh2&&(kd!='orda'||/salone|piazza|anello|ottagono|croce/.test(k))),k=n==2&&D.lsh!='salone'&&D.lsh!='corridoio'?pick(['salone','corridoio']):pick(K);D.lsh2=D.lsh;D.lsh=k;const f=n<3?.62:n<5?.82:1,S=DSH[k];return f==1?S:Object.assign({},S,{w:Math.max(1,S.w*f),h:Math.max(1,S.h*f)})} // i primi piani sono più raccolti
 /* costruisce la stanza e controlla che porte e centro siano raggiungibili: se no riprova */
 function dunBuild(D,n,sh,sx,kd){const H=D.H,ov=(a,b,g)=>a[0]-g<b[0]+b[2]&&a[0]+a[2]+g>b[0]&&a[1]-g<b[1]+b[3]&&a[1]+a[3]+g>b[1],y0=H-WB-26;D.rf=null;
-  for(let q=0;q<14;q++){D.gk=null;if(kd=='orda'){D.obs=[];D.pit=[];D.spk=[];D.tz=[]}else dunMap(D,n);const m=(sh.m?sh.m(DW,H):[]).map(b=>{const c=b.map(Math.round);if(c[0]<=0){c[2]+=c[0];c[0]=0}c.push(1);return c});
+  for(let q=0;q<26;q++){D.gk=null;if(kd=='orda'){D.obs=[];D.pit=[];D.spk=[];D.tz=[]}else dunMap(D,n);const m=(sh.m?sh.m(DW,H):[]).map(b=>{const c=b.map(Math.round);if(c[0]<=0){c[2]+=c[0];c[0]=0}c.push(1);return c});
     if(m.length||DW>VW)D.pit=D.pit.filter(b=>b[2]<DW-60);const st=[sx-40,y0-50,80,80],free=b=>!m.some(o=>ov(b,o,20))&&!ov(b,st,0);
     D.obs=D.obs.filter(free).concat(m);D.pit=D.pit.filter(free);D.spk=D.spk.filter(s=>free(s.b));D.tz=D.tz.filter(t=>free([t.x-t.rx,t.y-t.ry,t.rx*2,t.ry*2]));for(const t of D.tz)if(t.to&&!D.tz.includes(t.to))t.dead=1;D.tz=D.tz.filter(t=>!t.dead);
     if(D.pit.some(b=>b[2]>DW-60)){D.rf=null;return}
@@ -198,7 +199,7 @@ function dunCombo(a,b){const A=a.split('+'),B=b.split('+');for(const p of [A[0],
 /* elementi in gioco: quello inciso sull'arma e quello della prima magia */
 function dunElOf(M,w,rel){const en=(M.en||{})[w]||(M.el||['fuoco','gelo'])[0];if(rel)return [en,rel[1]];if(M.s1){const a=M.s1.split('+');return [en,a.find(k=>k!=en)||a[0]]}return [en,(M.el||['fuoco','gelo'])[1]]}
 /* porta i vecchi salvataggi al grimorio: chi usava già un mix lo tiene */
-function dunMig(M){M.es=M.es||{};M.en=M.en||{};M.wt=M.wt||{};M.wr=M.wr||{};M.wc=M.wc||{};M.rn=M.rn||{};M.seen=M.seen||{};M.look=M.look||{};M.sl=M.sl||{};M.en2=M.en2||{};
+function dunMig(M){M.es=M.es||{};M.en=M.en||{};M.wt=M.wt||{};M.wr=M.wr||{};M.wc=M.wc||{};M.rn=M.rn||{};M.seen=M.seen||{};M.look=M.look||{};M.op=M.op||{};M.sl=M.sl||{};M.en2=M.en2||{};
   if(!M.gr){M.gr={};for(const k in M.sx)if(DSP[k])M.gr[k]=1;M.gr[dunSK(M.el[0],M.el[1])]=1;M.s1=dunSK(M.el[0],M.el[1])}
   for(const k in M.els)M.gr[k+'+'+k]=1;if(!M.gr[M.s1])M.s1=Object.keys(M.gr)[0];if(!M.s2||!M.gr[M.s2]||M.s2==M.s1)M.s2=Object.keys(M.gr).find(k=>k!=M.s1)||null}
 function dunFuse2(M,k){const [a,b]=k.split('+');if(M.gr[k]||!M.els[a]||!M.els[b]||(M.es[a]||0)<DFC||(M.es[b]||0)<DFC)return false;M.es[a]-=DFC;M.es[b]-=DFC;M.gr[k]=1;M.seen[k]=1;return true}
