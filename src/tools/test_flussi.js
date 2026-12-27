@@ -74,8 +74,14 @@ const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable
  check('GDR: backup copia e ricarica',E("rgDec(rgEnc()).lv")===E("S.rpg.lv")&&E("rgDec('ciao')")===null&&E("rgDec(btoa('{}'))")===null);
  check('GDR: missione ritirata e sostituita',E("(()=>{const R=S.rpg,q=R.qs[0],g=R.gold;if(rClaim(R,0))return false;q.p=q.n;rClaim(R,0);return R.gold==g+q.g&&R.qs.length==3&&R.qs[0]!==q})()"));
  check('GDR: essenze',E("(()=>{const R=S.rpg;const i=rNew(R,'liuto',1,0);R.inv.push(i);R.ess=100;R.max=6;const a=rEnch(R,i.id,'l')&&i.l==6,b=rEnch(R,i.id,'r')&&i.r==1&&i.a.length==1;return a&&b&&rScrap(R,i.id)==3&&!rScrap(R,R.eq.w)})()"));
- check('GDR: perfetto interrompe il colpo caricato',E("(()=>{rgDive(1);S.rpg.run.en=rEnemy(1,'lotta');rgFight();BF.int='forte';BF.act=true;rgStrike(1.2);return BF.stun&&S.rpg.cnt.stop>=1})()"));
+ check('GDR: perfetto interrompe il colpo caricato',E("(()=>{rgDive(1);S.rpg.run.pick=null;S.rpg.run.en=rEnemy(1,'lotta');rgFight();BF.int='forte';BF.act=true;rgStrike(1.2);return BF.stun&&S.rpg.cnt.stop>=1})()"));
  E("stopAll();BF=null;S.rpg.run=null;S.rpg.max=21;S.rpg.tal.guerriero=3");check('GDR: rinascita',E("(()=>{const n=rAscend(S.rpg);return n.lv==1&&n.asc==1&&n.max==1&&n.inv.length==2&&n.cnt===S.rpg.cnt})()"));E("S.rpg.max=2;save()");
+ check('GDR: punti restituiti con le statistiche nuove',E("(()=>{const o=JSON.parse(JSON.stringify(S.rpg));delete o.ver;o.f=5;o.pts=1;rMig(o);return o.f==0&&o.pts>=6&&o.s===0&&o.g===0})()"));
+ check('GDR: ogni arma cresce con la sua statistica',E("(()=>{const R=rHero0('x','bastone'),a=rStats(R).atk;R.f=10;const b=rStats(R).atk;R.f=0;R.g=10;return rStats(R).atk>b&&b>a})()"));
+ check('GDR: cinque pezzi indossabili e oggetti unici',E("(()=>{const R=rHero0('x','spada'),h=rStats(R).hp;for(const k of RGK){const i=rNew(R,k,1,0);R.inv.push(i);R.eq[RSL[k]]=i.id}const c=rStats(R).cd,u=rUni(R,'excalibeer',1);R.inv.push(u);R.eq.w=u.id;return rStats(R).hp>h&&rStats(R).cd>c+.39&&rName(u)=='Excalibeer'})()"));
+ check('GDR: combo, guardia spezzata e bomba',E("(()=>{const R=S.rpg;R.bag.bomba=1;rgDive(1);R.run.pick=null;R.run.en=rEnemy(1,'boss');rgFight();BF.en.hp=BF.en.max=1e9;BF.act=true;rgStrike(1);const c=BF.cmb;BF.ps=rPsMax(BF.en,0)-1;BF.act=true;rgStrike(1.2);const v=BF.vuln;BF.act=false;rgUse('bomba');return c==1&&v&&BF.cmb==2&&R.bag.bomba==0&&R.cnt.brk>=1})()"));
+ E("stopAll();BF=null;S.rpg.run=null");check('GDR: vocazione dal livello 10',E("(()=>{const R=rHero0('x','ascia');R.lv=10;R.cls='berserker';const a=rStats(R).bers;R.lv=40;return a==.35&&rStats(R).bers==.7})()"));
+ check('GDR: forziere ogni 5 piani',E("(()=>{const R=rHero0('x','ascia');return !rMile(R,4)&&rMile(R,5).r==2&&!!rMile(R,10).u&&R.ess==20})()"));
  check('GDR: salvato sul telefono',JSON.parse(w.localStorage.getItem('p18_S')).rpg.max==2);
  E("home()");check('Nessun errore JavaScript',errs.length==0);if(errs.length)console.log(errs);
  console.log(`\n${ok} superati, ${ko} falliti`);process.exit(ko?1:0);

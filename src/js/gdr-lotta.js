@@ -22,44 +22,57 @@ function rgFlee(){const R=rgR(),u=R.run;u.hp-=rStats(R).hp*.15;if(u.hp<=0)return
 /* ---------- Lotta ---------- */
 function rgFight(){
   stopAll();ac();const R=rgR(),u=R.run;if(!u||!u.en)return rgRoom();
-  BF={R,u,en:Object.assign({},u.en),hp:u.hp,en0:0,s:0,int:'att',pv:0,def:1,rage:false,pd:false,turn:0,two:false,stun:false,poison:0,free:false,pot:R.pot};G=BF;BF.free=rEq(R).w.k=='arco';BF.en0=rStats(R).e0;
+  BF={R,u,en:Object.assign({},u.en),hp:u.hp,en0:0,s:0,int:'att',pv:0,cmb:0,ps:0,nb:0,vuln:false,sty:BF&&BF.sty||'normale',def:1,rage:false,pd:false,turn:0,two:false,stun:false,poison:0,free:false,pot:R.pot};G=BF;BF.free=rEq(R).w.k=='arco';BF.en0=rStats(R).e0;if(R.sty)BF.sty=R.sty;
   const b=rBio(u.f);
-  screen({top:{title:`${BF.en.t}`},body:`<div class="rar" id="rar" style="--bc:${b.c}"><div class="rtop" id="reb"></div><div class="ren" id="ren">${BF.en.e}</div><div class="rme" id="rme">${rHeroSvg(R)}</div>${R.pet?`<div class="rpet" id="rpet">${RPT[R.pet][0]}</div>`:''}</div>
+  screen({top:{title:`${BF.en.t}`},body:`<div class="rar" id="rar" style="--bc:${b.c}"><div class="rtop" id="reb"></div><div class="rcb" id="rcb"></div><div class="ren" id="ren">${BF.en.e}</div><div class="rme" id="rme">${rHeroSvg(R)}</div>${R.pet?`<div class="rpet" id="rpet">${RPT[R.pet][0]}</div>`:''}</div>
    <div class="rpb" id="rpb"></div><div class="rgp" id="rgp"></div>`});
   RBACK=()=>sheet(`<h2>Lasciare la lotta?</h2><p class="muted center">Il nemico ti aspetta: la riprendi dall'inizio.</p><button class="btn" onclick="closeSheets();rgTown()">Esci</button><button class="btn sec" onclick="closeSheets()">Resto</button>`);
   rgTurn();
 }
 const rBst=()=>rStats(BF.R,BF.two);
-function rgBars(){const st=rBst();$('#reb').innerHTML=rBar(BF.en.hp,BF.en.max,'#ff7a45')+`<small>Teme ${RT[BF.en.w].e} · Resiste ${RT[BF.en.r].e}${BF.poison?' · ☠️ veleno':''}${BF.rage?' · 😡 furioso':''}</small>`;
+function rgBars(){const st=rBst();$('#reb').innerHTML=rBar(BF.en.hp,BF.en.max,'#ff7a45')+`<div class="rps ${BF.vuln?'brk':''}"><i style="width:${BF.vuln?100:Math.min(100,BF.ps/rPsMax(BF.en,BF.nb)*100)}%"></i></div><small>${BF.vuln?'💫 Guardia spezzata: +50% danni · ':''}Teme ${RT[BF.en.w].e} · Resiste ${RT[BF.en.r].e}${BF.poison?' · ☠️ veleno':''}${BF.rage?' · 😡 furioso':''}</small>`;const cb=$('#rcb');cb.textContent=BF.cmb?`🔗 Combo ${BF.cmb} · +${Math.round(BF.cmb*st.cmb*100)}%`:'';cb.classList.toggle('max',BF.cmb>=CMAX);
   $('#rpb').innerHTML=rBar(BF.hp,st.hp,'#ff3d68',(BF.pv?'☠️ ':'❤️ ')+rFmt(Math.max(0,BF.hp))+' / '+rFmt(st.hp))+rBar(BF.en0,100,'#ffc933',BF.en0>=100?'⚡ Speciale pronto':'⚡ '+Math.floor(BF.en0)+'%')}
 function rgPop(sel,t,good){const e=$(sel);if(e)floatTxt(e,t,good)}
 function rgTurn(){
   const st=rBst();BF.turn++;BF.act=false;BF.def=1;BF.pd=false;if(BF.turn>1&&st.reg)BF.hp=Math.min(st.hp,BF.hp+st.hp*st.reg);if(BF.pv){BF.pv--;BF.hp=Math.max(1,BF.hp-st.hp*.04)}BF.int=rIntent(BF.en,BF.turn);rgMenu()}
 function rgMenu(){
-  const st=rBst();BF.hp=Math.min(BF.hp,st.hp);rgBars();$('#rgp').onpointerdown=null;const w=st.w,q=rEq(BF.R),o=BF.two?q.w:q.w2;
-  $('#rgp').innerHTML=`<div class="rint ${BF.int}"><b>${RINT[BF.int][0]}</b><span>${RINT[BF.int][1]}</span></div><button class="btn big" onclick="rgAtk()">${RKE(w.k)} Attacca</button>
-   <div class="rac"><button ${BF.en0>=100?'':'disabled'} class="${BF.en0>=100?'hot':''}" onclick="rgSpec()"><b>⚡</b>${RT[w.k].sp}</button><button ${BF.R.pot?'':'disabled'} onclick="rgBPot()"><b>🧪</b>Pozione (${BF.R.pot})</button><button onclick="rgGuard()"><b>🛡️</b>Difendi</button>${o?`<button onclick="rgSwap()"><b>${RKE(o.k)}</b>Cambia</button>`:''}</div>`;
+  const st=rBst();BF.hp=Math.min(BF.hp,st.hp);rgBars();$('#rgp').onpointerdown=null;$('#rgp').classList.remove('mg');const w=st.w,q=rEq(BF.R),o=BF.two?q.w:q.w2;
+  $('#rgp').innerHTML=`<div class="rint ${BF.int}"><b>${RINT[BF.int][0]}</b><span>${RINT[BF.int][1]}</span></div><div class="rsy">${Object.keys(RSY).map(k=>`<button class="${BF.sty==k?'on':''}" onclick="rgSty('${k}')">${RSY[k][0]} ${RSY[k][1]}</button>`).join('')}</div><button class="btn big" onclick="rgAtk()">${RKE(w.k)} Attacca</button>
+   <div class="rac"><button ${BF.en0>=100?'':'disabled'} class="${BF.en0>=100?'hot':''}" onclick="rgSpec()"><b>⚡</b>${RT[w.k].sp}</button><button ${st.tech&&BF.en0>=st.tcost?'':'disabled'} onclick="rgTech()"><b>${st.tech?'✴️':'🔒'}</b>${st.tech?RTC[w.k].t+' ('+st.tcost+')':'Maestria 2'}</button><button onclick="rgItems()"><b>🎒</b>Oggetti (${BF.R.pot+rBagN(BF.R)})</button><button onclick="rgGuard()"><b>🛡️</b>Difendi</button>${o?`<button onclick="rgSwap()"><b>${RKE(o.k)}</b>Cambia</button>`:''}</div>`;
 }
+function rgSty(k){if(BF.act)return;BF.sty=k;BF.R.sty=k;beep(620,.04,.08,'triangle');rgMenu()}
+/* Moltiplicatore comune a tutti i tuoi colpi: combo, guardia spezzata, furia */
+function rgMod(){const st=rBst(),v=BF.vuln;BF.vuln=false;return (1+BF.cmb*st.cmb)*(v?1.5:1)*(1+st.bers*(1-Math.max(0,BF.hp)/st.hp))}
+function rgPs(n){if(BF.en.hp<=0)return '';BF.ps+=n;const m=rPsMax(BF.en,BF.nb);if(BF.ps<m)return '';BF.ps=0;BF.nb++;BF.vuln=true;BF.stun=true;BF.brk=true;rCount(BF.R,'brk');tune([196,294,440]);vib([40,30,80]);rgAnim('#rar','spec');return ' 💫 Guardia spezzata!'}
+const rgFirst=()=>BF.R.cls=='ladro'&&!BF.hit1;
+function rgTech(){const st=rBst(),k=st.w.k,T=RTC[k];if(BF.act||!st.tech||BF.en0<st.tcost)return;BF.act=true;BF.en0-=st.tcost;const h=rHit(st,BF.en,T.m*st.spec,rgFirst());BF.hit1=true;h.d=Math.round(h.d*rgMod());
+  if(T.def)BF.def=T.def;if(T.poi)BF.poison=Math.max(BF.poison,T.poi);if(T.heal)BF.hp=Math.min(st.hp,BF.hp+st.hp*T.heal);BF.cmb=Math.min(CMAX,BF.cmb+(T.cmb||1));rCount(BF.R,'tech');rgDmg(h,T.t+'!'+rgPs(T.ps*st.ps))}
 function rgSwap(){if(BF.act)return;BF.two=!BF.two;const s=rBst();$('#rme').innerHTML=rHeroSvg(BF.R,s.w.k);beep(500,.06,.1,'triangle');if(BF.turn==1)BF.free=s.w.k=='arco';rgMenu()}
-function rgBPot(){const R=BF.R;if(!R.pot||BF.act)return;R.pot--;const m=rBst().hp;BF.hp=Math.min(m,BF.hp+m*rBst().pot);BF.pv=0;BF.u.hp=BF.hp;save();rgBars();rgPop('#rme','+'+rFmt(m*rBst().pot),true);beep(600,.12,.1,'sine');rgMenu()}
-function rgGuard(){if(BF.act)return;BF.act=true;BF.def=rBst().def;BF.en0=Math.min(100,BF.en0+18*rBst().en);let ex=0;if(BF.poison){BF.poison--;ex=Math.round(rBst().atk*.4);BF.en.hp-=ex}rgBars();beep(320,.1,.12,'triangle');$('#rgp').innerHTML='<p class="rh">🛡️ Ti metti in guardia: subirai molto meno danno</p>';rLater(700,rgAfter)}
+function rgItems(){if(BF.act)return;const R=BF.R,row=(e,t,d,n,f)=>`<button class="rit" style="--rc:#4ff0a8" ${n?'':'disabled'} onclick="${f}"><b class="re">${e}</b><span><strong>${t}</strong><small>${d}</small></span>${rTag('×'+n)}</button>`;
+  sheet(`<h2>Oggetti</h2>${row('🧪','Pozione','Recupera il '+Math.round(rBst().pot*100)+'% della vita e toglie il veleno',R.pot,'rgBPot()')}${Object.keys(RCI).map(k=>row(RCI[k][0],RCI[k][1],RCI[k][2],R.bag[k]||0,`rgUse('${k}')`)).join('')}<button class="link" onclick="closeSheets()">Chiudi</button>`)}
+function rgUse(k){const R=BF.R;closeSheets();if(BF.act||!R.bag[k])return;R.bag[k]--;save();const st=rBst();
+  if(k=='tonico'){BF.en0=Math.min(100,BF.en0+60);beep(900,.12,.1,'sine');return rgMenu()}
+  if(k=='fumo'){BF.stun=true;toast('💨 Il nemico non ti vede: salterà il turno');return rgMenu()}
+  BF.act=true;boom();rgDmg({c:false,d:Math.round(st.atk*2.5)},'💣 Bum!'+rgPs(45))}
+function rgBPot(){closeSheets();const R=BF.R;if(!R.pot||BF.act)return;R.pot--;const m=rBst().hp;BF.hp=Math.min(m,BF.hp+m*rBst().pot);BF.pv=0;BF.u.hp=BF.hp;save();rgBars();rgPop('#rme','+'+rFmt(m*rBst().pot),true);beep(600,.12,.1,'sine');rgMenu()}
+function rgGuard(){if(BF.act)return;BF.act=true;BF.def=rBst().def;BF.en0=Math.min(100,BF.en0+18*rBst().en);let ex=0;if(BF.poison){BF.poison--;ex=Math.round(rBst().atk*.4*rBst().poi);BF.en.hp-=ex}rgBars();beep(320,.1,.12,'triangle');$('#rgp').innerHTML='<p class="rh">🛡️ Ti metti in guardia: subirai molto meno danno</p>';rLater(700,rgAfter)}
 /* Attacco perfetto o speciale contro una mossa interrompibile */
 function rgStop(){if(BF.int!='forte'&&BF.int!='cura')return '';BF.int='att';BF.stun=true;rCount(BF.R,'stop');return ' ✋ Mossa interrotta!'}
-function rgAtk(){if(BF.act)return;BF.act=true;const st=rBst(),b=BF;let done=false;const fin=q=>{if(done||BF!==b||G!==b)return;done=true;b.s++;cancelAnimationFrame(RAF);rgStrike(Math.max(.1,Math.min(1.25,q)))};BF.fin=fin;RMINI[st.w.k]($('#rgp'),st.win,fin)}
+function rgAtk(){if(BF.act)return;BF.act=true;const st=rBst(),b=BF;$('#rgp').classList.add('mg');let done=false;const fin=q=>{if(done||BF!==b||G!==b)return;done=true;b.s++;cancelAnimationFrame(RAF);rgStrike(Math.max(.1,Math.min(1.25,q)))};BF.fin=fin;RMINI[st.w.k]($('#rgp'),st.win*RSY[BF.sty][2].w,fin)}
 function rgStrike(q){
-  const st=rBst(),k=st.w.k,h=rHit(st,BF.en,q);BF.en0=Math.min(100,BF.en0+30*q*st.en);
+  const st=rBst(),k=st.w.k,Y=RSY[BF.sty][2],h=rHit(st,BF.en,q*Y.m,rgFirst());BF.hit1=true;BF.en0=Math.min(100,BF.en0+30*q*st.en*Y.e);if(q>=.7)BF.cmb=Math.min(CMAX,BF.cmb+1);else if(q<.4)BF.cmb=0;h.d=Math.round(h.d*rgMod());
   if(k=='martello'&&q>=1.1&&Math.random()<.35)BF.stun=true;
   if(BF.int=='scudo')h.d=Math.max(1,Math.round(h.d*.5));const sx=q>=1.05?rgStop():'';
-  rgDmg(h,(q>=1.05?'Perfetto!':q>=.7?'Bel colpo':q>=.4?'Di striscio':'Quasi a vuoto')+sx);
+  rgDmg(h,(q>=1.05?'Perfetto!':q>=.7?'Bel colpo':q>=.4?'Di striscio':'Quasi a vuoto')+sx+rgPs(rPsHit(st,q)*Y.ps));
 }
 function rgSpec(){
-  if(BF.act||BF.en0<100)return;BF.act=true;BF.en0=0;const st=rBst(),k=st.w.k,m=(k=='ascia'?(BF.en.hp<BF.en.max/2?2.4:1.6):{spada:2,martello:1.5,pugnali:1.1,arco:1.3,bastone:1.5,liuto:1.3}[k])*st.spec,h=rHit(st,BF.en,m,k=='arco');
-  const sx=rgStop();rCount(BF.R,'spec');if(k=='martello'||k=='liuto')BF.stun=true;if(k=='liuto')BF.hp=Math.min(st.hp,BF.hp+st.hp*.08);if(k=='pugnali')BF.poison=3;if(k=='bastone'){BF.hp=Math.min(st.hp,BF.hp+st.hp*.2);rgPop('#rme','+'+rFmt(st.hp*.2),true)}
-  const a=$('#rar');a.classList.add('spec');setTimeout(()=>a.classList.remove('spec'),500);boom();rgDmg(h,RT[k].sp+'!'+sx);
+  if(BF.act||BF.en0<100)return;BF.act=true;BF.en0=0;const st=rBst(),k=st.w.k,m=(k=='ascia'?(BF.en.hp<BF.en.max/2?2.4:1.6):{spada:2,martello:1.5,pugnali:1.1,arco:1.3,bastone:1.5,liuto:1.3,guanti:1.7,catena:1.4}[k])*st.spec,h=rHit(st,BF.en,m,k=='arco'||rgFirst());BF.hit1=true;h.d=Math.round(h.d*rgMod());BF.cmb=Math.min(CMAX,BF.cmb+1);
+  const sx=rgStop();rCount(BF.R,'spec');if(k=='martello'||k=='liuto'||k=='catena')BF.stun=true;if(k=='guanti')BF.cmb=CMAX;if(k=='liuto')BF.hp=Math.min(st.hp,BF.hp+st.hp*.08);if(k=='pugnali')BF.poison=3;if(k=='bastone'){BF.hp=Math.min(st.hp,BF.hp+st.hp*.2);rgPop('#rme','+'+rFmt(st.hp*.2),true)}
+  const a=$('#rar');a.classList.add('spec');setTimeout(()=>a.classList.remove('spec'),500);boom();rgDmg(h,RT[k].sp+'!'+sx+rgPs(30*st.ps));
 }
 function rgDmg(h,msg){
   const st=rBst();BF.en.hp-=h.d;if(st.vamp)BF.hp=Math.min(st.hp,BF.hp+Math.min(h.d*st.vamp,st.hp*.12));if(h.c)rCount(BF.R,'crit');rgAnim('#rme','lun');
-  let ex=0;if(BF.poison){BF.poison--;ex=Math.round(st.atk*.4);BF.en.hp-=ex}
+  let ex=0;if(BF.poison){BF.poison--;ex=Math.round(st.atk*.4*st.poi);BF.en.hp-=ex}
   rgBars();shake($('#ren'));rgPop('#ren',(h.c?'💥 ':'−')+rFmt(h.d)+(ex?' ☠️'+rFmt(ex):''),true);beep(h.c?260:200,.12,.18,'sawtooth');vib(h.c?[30,20,40]:20);
   $('#rgp').innerHTML=`<p class="rh">${msg}${h.c?' Critico!':''}${BF.stun?' 💫 Stordito!':''}</p>`;
   rLater(850,rgAfter);
@@ -75,7 +88,7 @@ function rgAfter(){
     else if(R.pet=='rana'&&!BF.stun&&Math.random()<.1*w){BF.stun=true;t='🐸 Il nemico vede doppio e salta il turno!'}
     rgAnim('#rpet','lun');rgBars();if(en.hp<=0)return rLater(400,rgWin);if(t)return rgSay(t,800,rgAfter)}
   if(en.kind=='boss'&&!BF.rage&&en.hp<en.max/2){BF.rage=true;en.at*=1.12;en.sp*=.9;rgBars();boom();shake($('#rar'));return rgSay('😡 '+en.t+' si infuria: più veloce e più forte!',1100,rgAfter)}
-  if(BF.stun){BF.stun=false;return rgTurn()}
+  BF.brk=false;if(BF.stun){BF.stun=false;return rgTurn()}
   if(BF.free){BF.free=false;return rgSay('🏹 È ancora lontano: tiri di nuovo!',700,rgTurn)}
   if(BF.int=='cura'){const x=Math.round(en.max*.09);en.hp=Math.min(en.max,en.hp+x);rgBars();rgPop('#ren','+'+rFmt(x),false);return rgSay('💚 '+en.t+' si cura',850,rgTurn)}
   rgDef(BF.int=='forte'?1:en.h);
@@ -83,7 +96,7 @@ function rgAfter(){
 
 /* ---------- Difesa: tocca quando i due cerchi coincidono ---------- */
 function rgDef(n){
-  const st=rBst(),en=BF.en;$('#rgp').innerHTML=`<p class="rh">🛡️ Para! ${BF.int=='forte'?'Arriva il colpo caricato!':'Tocca quando i cerchi coincidono'}${n>1?' · '+n+' colpi':''}</p><div class="rring" id="rr"><i class="t"></i><i class="m" id="rm"></i><b>${en.e}</b></div>`;
+  const st=rBst(),en=BF.en;$('#rgp').classList.add('mg');$('#rgp').innerHTML=`<p class="rh">🛡️ Para! ${BF.int=='forte'?'Arriva il colpo caricato!':'Tocca quando i cerchi coincidono'}${n>1?' · '+n+' colpi':''}</p><div class="rring" id="rr"><i class="t"></i><i class="m" id="rm"></i><b>${en.e}</b></div>`;
   const dur=en.sp*(.85+Math.random()*.35)*(st.af.gelo?1.15:1),m=$('#rm'),pad=$('#rgp');let over=false;m.style.opacity=0;
   rLater(350+Math.random()*450,()=>{
     let sc=3;m.style.opacity=1;
@@ -98,9 +111,10 @@ function rgHurt(r,n){
   if(blk){msg='🐕 Il cane blocca il colpo!';beep(500,.1,.12,'triangle')}
   else if(r==0){rCount(BF.R,'parry');BF.en0=Math.min(100,BF.en0+8);beep(1100,.08,.12,'triangle');if(st.w.k=='spada'){const c=Math.round(st.atk*.35);en.hp-=c;msg+=' Contrattacchi: '+rFmt(c);shake($('#ren'))}}
   else{beep(140,.2,.2,'square');vib(r<1?20:[50,30,50]);shake($('#rar'));rgPop('#rme','−'+rFmt(d),false);if(st.af.spine)en.hp-=Math.round(d*.25)}
+  if(r==1&&BF.def==1&&BF.cmb){BF.cmb=Math.floor(BF.cmb/2);msg+=' Combo dimezzata'}if(r<1&&!blk)msg+=rgPs((r==0?20:5)*st.ps);
   if(I=='veleno'&&r==1){BF.pv=3;msg+=' ☠️ Sei avvelenato'}if(I=='furto'&&r>0){const g=Math.min(BF.R.gold,Math.round(3*rG(en.f)));BF.R.gold-=g;if(g)msg+=' Ti ruba 🪙 '+rFmt(g)}
   rgBars();$('#rgp').innerHTML=`<p class="rh">${msg}</p>`;
-  rLater(650,()=>{if(BF.hp<=0)return rgDead();if(en.hp<=0)return rgWin();n>1?rgDef(n-1):rgTurn()});
+  rLater(650,()=>{if(BF.hp<=0)return rgDead();if(en.hp<=0)return rgWin();if(BF.brk){BF.brk=false;BF.stun=false;return rgTurn()}n>1?rgDef(n-1):rgTurn()});
 }
 
 /* ---------- I minigiochi delle armi ---------- */
@@ -146,20 +160,31 @@ const RMINI={
   el.innerHTML=`<p class="rh" id="rl">🪕 Tocca le note sulla linea</p><div class="rlt" id="rt">${[0,1,2].map(i=>`<button id="la${i}" aria-label="Corda ${i+1}"></button>`).join('')}<hr>${nt.map((_,i)=>`<i id="no${i}">🎵</i>`).join('')}</div>`;
   nt.forEach((o,i)=>{o.e=$('#no'+i);o.e.style.left=16.6+o.k*33.3+'%'});const kill=(o,v)=>{o.x=1;o.e.remove();sum+=v;left--};
   rTick(t=>{if(end)return false;now=t;nt.forEach(o=>{if(o.x)return;const f=1-(o.t-t)/TR;o.e.style.top=f*78+'%';o.e.style.opacity=f<0?0:1;if(t-o.t>190*win)kill(o,0)});if(!left){end=true;done(.03+sum);return false}});
-  [0,1,2].forEach(k=>$('#la'+k).addEventListener('pointerdown',e=>{e.preventDefault();const o=nt.filter(o=>!o.x&&o.k==k).sort((a,b)=>Math.abs(a.t-now)-Math.abs(b.t-now))[0],x=o?Math.abs(o.t-now):999;if(x<80*win){kill(o,.205);beep([523,659,784][k],.18,.13,'triangle')}else if(x<190*win){kill(o,.13);beep([523,659,784][k],.1,.08,'sine')}else{sum-=.03;beep(150,.06,.08,'square')}}))}
+  [0,1,2].forEach(k=>$('#la'+k).addEventListener('pointerdown',e=>{e.preventDefault();const o=nt.filter(o=>!o.x&&o.k==k).sort((a,b)=>Math.abs(a.t-now)-Math.abs(b.t-now))[0],x=o?Math.abs(o.t-now):999;if(x<80*win){kill(o,.205);beep([523,659,784][k],.18,.13,'triangle')}else if(x<190*win){kill(o,.13);beep([523,659,784][k],.1,.08,'sine')}else{sum-=.03;beep(150,.06,.08,'square')}}))},
+ guanti(el,win,done){
+  const T=2200,need=Math.round(15/Math.sqrt(win));let n=0,go=false,end=false;
+  el.innerHTML=`<p class="rh">🥊 Tocca più veloce che puoi!</p><div class="rtm"><i class="f" id="rf" style="width:100%"></i></div><button class="btn big rhold" id="rk">👊 Colpisci! <span id="rn">0</span></button>`;
+  const f=$('#rf'),start=()=>{go=true;rTick(t=>{if(end)return false;f.style.width=Math.max(0,100-t/T*100)+'%';if(t>=T){end=true;done(.1+1.15*Math.min(1,n/need));return false}})};
+  $('#rk').addEventListener('pointerdown',e=>{e.preventDefault();if(end)return;if(!go)start();n++;$('#rn').textContent=n;if(n%3==0)beep(300+n*25,.03,.08,'square')});rLater(5000,()=>{if(!go){end=true;done(.1)}})},
+ catena(el,win,done){
+  const A=['◀','▲','▼','▶'],N=6,life=900*win;let i=0,h=0,cur=-1,tm=0,lock=true;
+  el.innerHTML=`<p class="rh">⛓️ Tocca la freccia uguale, in fretta!</p><div class="rq" id="rq"></div><div class="rqb">${A.map((a,k)=>`<button id="qa${k}" aria-label="Freccia ${k+1}">${a}</button>`).join('')}</div>`;
+  const next=()=>{if(i>=N)return rLater(150,()=>done(.02+h*.205));i++;let c;do c=Math.floor(Math.random()*4);while(c==cur);cur=c;lock=false;const q=$('#rq');q.textContent=A[c];q.dataset.k=c;rgAnim('#rq','pp');tm=rLater(life,()=>{lock=true;beep(150,.08,.1,'square');next()})};
+  A.forEach((_,k)=>$('#qa'+k).addEventListener('pointerdown',e=>{e.preventDefault();if(lock)return;lock=true;clearTimeout(tm);if(k==cur){h++;beep(600+h*80,.05,.12,'triangle');vib(8)}else beep(150,.1,.12,'square');rLater(90,next)}));rLater(350,next)}
 };
 
 /* ---------- Esito ---------- */
 function rgWin(){
   closeSheets();const R=BF.R,u=BF.u,en=BF.en,boss=en.kind=='boss',el=en.kind=='elite',st=rBst(),k=st.w.k;stopAll();const m0=rMLv(R.mast[k]);
   R.kills++;R.bes[en.n||en.t]=(R.bes[en.n||en.t]||0)+1;rCount(R,'kill');rCount(R,'arma',k);if(el)rCount(R,'elite');if(boss)rCount(R,'boss');if(R.pet)R.pets[R.pet]++;R.mast[k]=(R.mast[k]||0)+1;const cb=1+.1*Math.min(5,u.ch||0),gold=Math.round(en.gold*st.gold*cb*(R.pet=='scimmia'?1+.15*rPPow(R,st):1));R.gold+=gold;const up=rXp(R,Math.round(en.xp*cb));u.hp=up?rStats(R).hp:Math.max(1,Math.min(rStats(R).hp,BF.hp));u.en=null;
-  let it=null,note='';if(boss||el||Math.random()<.35){it=rDrop(R,u.f,boss?.12:el?.05:0);note=rgAdd(R,it)}
+  let it=null,note='';if(boss||el||Math.random()<.35){it=boss?rBossDrop(R,u.f):rDrop(R,u.f,el?.05:0);note=rgAdd(R,it)}
   const f=u.f,newF=boss&&f>=R.max;if(boss){R.max=Math.max(R.max,f+1);S.best=S.best||{};S.best.gdr=R.max;R.chain={f:f+1,b:u.b||{},hp:u.hp,ch:(u.ch||0)+1};R.run=null;R.mkt.sold=0;rStock(R);rDrift(R)}else{rgStep();if(el)u.pick=rDrinks()}
-  const pet=rPetCheck(R),tr=rTroCheck(R);
+  const mile=newF?rMile(R,f):null,mn=mile?rgAdd(R,mile):'';const pet=rPetCheck(R),tr=rTroCheck(R);
   BF=null;save();tune(boss?[523,659,784,1047]:[523,659,784]);if(boss||up)confetti();
   screen({top:{title:'Vittoria'},body:`<div class="center"><div class="logo xl">${boss?'🏆':'⚔️'}</div><h1>${boss?'Piano <span>'+f+'</span> superato!':'Nemico battuto'}</h1><p class="sub">🪙 +${rFmt(gold)} · ✨ +${rFmt(en.xp)} esperienza</p></div>
-   ${up?`<section class="card rlv"><b>⬆️ Livello ${R.lv}!</b><p>Vita piena e ${up*2} punti abilità da usare in paese.</p></section>`:''}${rMLv(R.mast[k])>m0?`<section class="card"><b>${RT[k].e} Maestria: ${RT[k].t}, grado ${rMLv(R.mast[k])}</b></section>`:''}
+   ${up?`<section class="card rlv"><b>⬆️ Livello ${R.lv}!</b><p>Vita piena e ${up*2} punti abilità da usare in paese.${R.lv%3<up?' Hai anche un talento nuovo.':''}${RCLV.some(l=>R.lv>=l&&R.lv-up<l)?` <b>${R.cls?'La tua vocazione si rafforza!':'Ora puoi scegliere una vocazione!'}</b>`:''}</p></section>`:''}${rMLv(R.mast[k])>m0?`<section class="card"><b>${RT[k].e} Maestria: ${RT[k].t}, grado ${rMLv(R.mast[k])}</b>${({2:`<p style="margin:4px 0 0">Nuova tecnica: ${RTC[k].t}, ${RTC[k].d}</p>`,5:'<p style="margin:4px 0 0">La tecnica ora costa 40 energia</p>',10:'<p style="margin:4px 0 0">Colpi speciali +20%</p>'})[rMLv(R.mast[k])]||''}</section>`:''}
    ${pet?`<section class="card rlv"><b>${RPT[pet][0]} ${RPT[pet][1]}</b><p>Si unisce a te! ${RPT[pet][3]}.</p></section>`:''}${tr.map(t=>`<section class="card"><b>${t[1]} Trofeo: ${t[0]}</b><p class="muted" style="margin:4px 0 0">+1% danni e vita per sempre, +3 💠</p></section>`).join('')}
+   ${mile?`<h3 class="cap">🎁 Forziere del piano ${f}</h3>${rItem(R,mile,'void 0')}<p class="muted">E 10 💠. ${mn}</p>`:''}
    ${it?`<h3 class="cap">Bottino</h3>${rItem(R,it,note?'void 0':`RSUB=${!boss};rgBag();rgItem(${it.id})`)}${note?`<p class="muted">${note}</p>`:'<p class="muted">Toccalo per confrontarlo ed equipaggiarlo.</p>'}`:''}${newF&&f%5==0?`<p class="center">Si apre una nuova zona: <b>${rBio(f+1).t}</b></p>`:''}`,
    foot:boss?`<button class="btn big" onclick="rgTown()">🏠 Torna in paese</button><button class="btn sec" onclick="rgDeep()">🍷 Continua: piano ${f+1}, tieni le bevande e +${Math.min(5,(u.ch||0)+1)*10}% premi</button>`:`<button class="btn big" onclick="rgRoom()">Avanti</button>`});RBACK=rgTown;
 }
