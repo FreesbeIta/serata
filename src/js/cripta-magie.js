@@ -112,7 +112,7 @@ const dunArt=()=>({ar:pick(Object.keys(DAR)),q:3});
 /* ---------- Set: pezzi rari o migliori possono appartenere a un set ---------- */
 const DSE={brace:['della Brace','🔥','le bruciature fanno +80% danni','chi uccidi esplode',P=>P.bmul=1.8,P=>P.expl+=.6],brina:['della Brina','❄️','+20% danni ai nemici rallentati','ogni 7 secondi un\'onda di gelo parte da te',P=>P.vslow=1.2,P=>P.brina=1],tuono:['del Tuono','⚡','+12% velocità d\'attacco','fulmini a catena più lunghi e più spesso',P=>P.as*=1.12,P=>P.chain+=2],notte:['della Notte','🌑','+8% critico','ogni uccisione ti cura e lo scatto taglia',P=>P.crit+=.08,P=>{P.vamp+=2;P.dashd+=1.5}]};
 const dunSets=G=>{const c={};for(const k in G||{})if(G[k]&&G[k].t)c[G[k].t]=(c[G[k].t]||0)+1;return c};
-const dunGU=g=>1+.1*(g.u||0),dunForgeP=g=>Math.round((18+g.l*2)*(1+g.q*.5)*((g.u||0)+1));
+const dunGU=g=>1+.1*(g.u||0),dunForgeP=g=>Math.round((18+g.l*2)*(1+g.q*.5)*((g.u||0)+1)*Math.pow(1.1,Math.max(0,(g.u||0)-5)));
 
 /* ---------- Un passo di tutto ciò che è nuovo ---------- */
 function dunTick(D,dt,ek){
@@ -135,6 +135,7 @@ function dunTick(D,dt,ek){
   if(D.bl){const b=D.bl;b.a+=dt*5.2;b.t-=dt;for(let i=0;i<b.n;i++){const a=b.a+i*6.283/b.n,x=P.x+Math.cos(a)*56,y=P.y+Math.sin(a)*56;for(const e of near(x,y,9))if(!(e.bc>0)){e.bc=.35;if(e.k!='boss')e.slow=1.5;dunHit(D,e,b.dmg,a)}}for(const e of D.en)if(e.bc>0)e.bc-=dt;
     if(b.t<=0){for(let i=0;i<b.n;i++){const a=b.a+i*6.283/b.n;D.sh.push({x:P.x+Math.cos(a)*50,y:P.y+Math.sin(a)*50,vx:Math.cos(a)*400,vy:Math.sin(a)*400,r:8,dmg:b.dmg*1.6,pierce:3,bnc:0,life:1.2,hit:[],boom:0,ice:1,a,w:'lama'})}D.bl=null;dunSfx('sw')}}
   D.tor=D.tor.filter(q=>q.t>0);D.bh=D.bh.filter(q=>q.t>0);D.cl=D.cl.filter(q=>q.t>0);D.al=D.al.filter(q=>q.t>0);
+  if(D.mg.length)dunMg(D,dt);
   /* artefatto addosso */
   const L=P.arl||0,A=P.ar;
   if(A){P.art=(P.art||0)-dt;
@@ -197,7 +198,7 @@ function dunCombo(a,b){const A=a.split('+'),B=b.split('+');for(const p of [A[0],
 /* elementi in gioco: quello inciso sull'arma e quello della prima magia */
 function dunElOf(M,w,rel){const en=(M.en||{})[w]||(M.el||['fuoco','gelo'])[0];if(rel)return [en,rel[1]];if(M.s1){const a=M.s1.split('+');return [en,a.find(k=>k!=en)||a[0]]}return [en,(M.el||['fuoco','gelo'])[1]]}
 /* porta i vecchi salvataggi al grimorio: chi usava già un mix lo tiene */
-function dunMig(M){M.es=M.es||{};M.en=M.en||{};M.wt=M.wt||{};M.wr=M.wr||{};M.wc=M.wc||{};M.rn=M.rn||{};M.seen=M.seen||{};M.look=M.look||{};
+function dunMig(M){M.es=M.es||{};M.en=M.en||{};M.wt=M.wt||{};M.wr=M.wr||{};M.wc=M.wc||{};M.rn=M.rn||{};M.seen=M.seen||{};M.look=M.look||{};M.sl=M.sl||{};M.en2=M.en2||{};
   if(!M.gr){M.gr={};for(const k in M.sx)if(DSP[k])M.gr[k]=1;M.gr[dunSK(M.el[0],M.el[1])]=1;M.s1=dunSK(M.el[0],M.el[1])}
   for(const k in M.els)M.gr[k+'+'+k]=1;if(!M.gr[M.s1])M.s1=Object.keys(M.gr)[0];if(!M.s2||!M.gr[M.s2]||M.s2==M.s1)M.s2=Object.keys(M.gr).find(k=>k!=M.s1)||null}
 function dunFuse2(M,k){const [a,b]=k.split('+');if(M.gr[k]||!M.els[a]||!M.els[b]||(M.es[a]||0)<DFC||(M.es[b]||0)<DFC)return false;M.es[a]-=DFC;M.es[b]-=DFC;M.gr[k]=1;M.seen[k]=1;return true}
@@ -205,5 +206,10 @@ function dunFuse2(M,k){const [a,b]=k.split('+');if(M.gr[k]||!M.els[a]||!M.els[b]
 /* ---------- Personalizzazione: origine dell'eroe, tempra e rune delle armi ---------- */
 const DOR={guerriero:['🛡️','Guerriero','+20 vita, +6% danni',P=>{P.max+=20;P.dm*=1.06}],mago:['🧙','Mago','+20% danni delle magie, ricarica +10%',P=>{P.mg*=1.2;P.cdr*=1.1}],ladro:['🗝️','Ladro','+8% critico, +25% monete',P=>{P.crit+=.08;P.coin+=.25}],ramingo:['🏹','Ramingo','+10% movimento, scatto più rapido',P=>{P.spd*=1.1;P.dmax*=.85}]};
 const DRU={ampia:['📏','Ampia','+20% raggio, in mischia e nelle esplosioni; +15% danni alle altre',(P,W)=>W.melee||W.lob?P.area*=1.2:P.dm*=1.15],rapida:['💨','Rapida','+18% velocità d\'attacco, −6% danni',P=>{P.as*=1.18;P.dm*=.94}],pesante:['⚓','Pesante','+25% danni e spinta, −12% velocità',P=>{P.dm*=1.25;P.as*=.88;P.kbm*=1.4}],sete:['🩸','Assetata','ogni colpo ti cura un po\'',P=>P.lst=.45],critica:['🎯','Affilata','+12% critico',P=>P.crit+=.12],arcana:['🔮','Arcana','ogni terzo colpo accorcia le magie di mezzo secondo',P=>P.rar=1]};
-const DRP=140,dunTP=u=>60+u*70;
-function dunCustom(P,M,w){const W=DWP[w],o=DOR[M.or||'guerriero'];if(M.lv)o[3](P);P.dm*=1+.06*((M.wt||{})[w]||0);P.kbm=P.kbm||1;const r=(M.wr||{})[w];if(r&&DRU[r])DRU[r][3](P,W);P.bt=(M.wc||{})[w]||null}
+const DRP=140,dunTP=u=>Math.round((60+u*70)*Math.pow(1.12,Math.max(0,u-5)));
+/* potenziamento delle magie con le essenze: nessun tetto, +10% danni a livello */
+const dunSU=(M,k)=>((M.sl||{})[k]||0),dunSUC=u=>3+u*2;
+function dunSUp(M,k){const E=[...new Set(k.split('+'))],c=dunSUC(dunSU(M,k));if(!M.gr[k]||E.some(e=>(M.es[e]||0)<c))return false;E.forEach(e=>M.es[e]-=c);M.sl=M.sl||{};M.sl[k]=dunSU(M,k)+1;return true}
+/* quanto è forte l'eroe, in un numero solo */
+function dunPow(M){const P=dunP(M,M.w,[]),W=DWP[M.w],s=[M.s1,M.s2].filter(Boolean).reduce((t,k)=>t+(1+.08*dunSL(M,k))*(1+.1*dunSU(M,k))*(k.split('+').length>2?1.25:1),0)/2;return Math.round((P.dm*P.as*(1+P.crit)*62+P.mg*P.cdr*s*38)*Math.sqrt(P.max/100/(1-P.arm))*(1+.04*(P.evo||0)+.05*(P.arl||0)))}
+function dunCustom(P,M,w){const W=DWP[w],o=DOR[M.or||'guerriero'];if(M.lv)o[3](P);P.dm*=1+.06*((M.wt||{})[w]||0);P.kbm=P.kbm||1;const r=(M.wr||{})[w];if(r&&DRU[r])DRU[r][3](P,W);const e2=(M.en2||{})[w];if(e2&&((M.wt||{})[w]||0)>=5&&e2!=P.el[0])dunInf(P,e2);P.bt=(M.wc||{})[w]||null}

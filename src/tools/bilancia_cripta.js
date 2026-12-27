@@ -2,7 +2,7 @@
    Uso: node tools/bilancia_cripta.js   (il bot schiva in modo semplice: una persona può fare meglio o peggio) */
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const c={Math,console};vm.createContext(c);
-vm.runInContext("const pick=a=>a[Math.floor(Math.random()*a.length)];function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}"+fs.readFileSync(path.join(__dirname,'../js/cripta.js'),'utf8').split('/* ---------- Menu, partita')[0]+fs.readFileSync(path.join(__dirname,'../js/cripta-magie.js'),'utf8')+`
+vm.runInContext("const pick=a=>a[Math.floor(Math.random()*a.length)];function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}"+fs.readFileSync(path.join(__dirname,'../js/cripta.js'),'utf8').split('/* ---------- Menu, partita')[0]+fs.readFileSync(path.join(__dirname,'../js/cripta-magie.js'),'utf8')+fs.readFileSync(path.join(__dirname,'../js/cripta-tris.js'),'utf8')+`
 /* se resta incastrato contro un ostacolo prova di lato per un momento */
 function unstick(D){const P=D.p,want=Math.hypot(D.jx,D.jy)>.3;if(D._j>0){D._j-=.033;D.jx=D._jx;D.jy=D._jy}else if(want&&Math.hypot(P.x-(D._x||0),P.y-(D._y||0))<.8){D._s=(D._s||0)+.033;if(D._s>.4){D._s=0;D._j=.6;const a=Math.random()*6.28;D._jx=Math.cos(a);D._jy=Math.sin(a)}}else D._s=0;D._x=P.x;D._y=P.y}
 function jump(D){const P=D.p;
@@ -39,5 +39,5 @@ const EL=c.ALL||[['fuoco','gelo'],['fuoco','fuoco'],['gelo','gelo'],['fulmine','
 const row=(lab,r)=>console.log(' ',lab.padEnd(20),'stanze: mediana',String(med(r.map(x=>x.n))).padStart(2),'| migliore',String(Math.max(...r.map(x=>x.n))).padStart(2),'| livello',med(r.map(x=>x.lv)),'| monete',Math.round(med(r.map(x=>x.coins))),'| sec/stanza',(r.reduce((s,x)=>s+x.avg,0)/r.length).toFixed(1),'| reazioni',med(r.map(x=>x.rx)),'fusioni',med(r.map(x=>x.fu)),'schivate',med(r.map(x=>x.pf)),'nel vuoto',med(r.map(x=>x.vo)),'stalli',r.filter(x=>x.stall).length);
 const N=+process.env.N||40,run=(w,up)=>{const r=[];for(let i=0;i<N;i++)r.push(c.game(w,.8,up));return r};
 console.log('eroe nuovo, per arma (magia fuoco+gelo)');for(const w of c.WK)row(w,run(w,{}));
-console.log('eroe nuovo con la spada, per magia');for(const el of EL)row(el.join('+'),run('spada',{el}));
+console.log('eroe nuovo con la spada, per magia');for(const el of EL)row(el.join('+'),run('spada',{el,s1:el.join('+')}));
 console.log('eroe di livello 11 (20 punti), per arma');for(const w of c.WK)row(w,run(w,{sp:{f:6,a:3,v:6,m:3,l:2}}));

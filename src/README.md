@@ -16,6 +16,7 @@ Live: https://freesbeita.github.io/serata/
 - `sw.js` – service worker per l'uso offline (cambiare `CACHE` a ogni rilascio)
 - `js/cripta-magie.js` – mappe a pezzi, terreni, 6 elementi e 21 magie, fusioni, artefatti, set; `js/cripta-effetti.js` ne è il disegno.
 - `js/cripta-persona.js` – grimorio, incantesimi e rune sulle armi, aspetto dell'eroe, mappa del piano. Le forme delle stanze (`DSH`) stanno in `cripta-magie.js`.
+- `js/cripta-tris.js` / `cripta-tris-disegno.js` – le 20 fusioni a tre elementi. `js/cripta-menu.js` – il menu: caselle attorno all'eroe, altare, fucina, anteprima delle magie.
 - `js/cripta-nemici.js` – nemici e boss dei Sotterranei disegnati a mano (`DFX`, `DFB`). `js/cripta-disegno.js` – ambienti, luci, eroe ed effetti.
 - `js/cripta.js` – 🗡️ Sotterranei: azione in tempo reale. `dunStep` è logica pura (ondate, voragini, barili, abilità speciali).
 - `js/cripta-disegno.js` – il disegno su canvas in stile 2D con profondità: fondale per stanza, armi disegnate a mano, effetti. Progressi in `S.dun`. Equilibrio: `tools/bilancia_cripta.js`
