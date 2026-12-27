@@ -62,7 +62,7 @@ const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable
  const h0=E('S.cub.hints');E('cubHint()');check('Cubetto: aiuto',E('S.cub.hints')==h0-1&&!!$('.ct.hintc'));
  // GDR: economia, equipaggiamento, combattimento, salvataggio
  E("S.rpg=null;soloIntro('gdr')");check('GDR: creazione eroe',txt().includes('Prima arma'));E("rgNew('arco');rgCreate()");check('GDR: paese',txt().includes('Prossimo obiettivo')&&E("rEq(S.rpg).w.k")=='arco');
- E("S.rpg.gold=1e6");let gain=false;for(let i=0;i<300;i++){const r=E("(()=>{const R=S.rpg;for(const k in R.mkt.idx)R.mkt.idx[k]=.7+Math.random()*.6;if(!R.mkt.stock.length)rStock(R);const s=R.mkt.stock[0],g=R.gold;if(rBuy(R,s.id))return 0;for(const k in R.mkt.idx)R.mkt.idx[k]=1.3;rSell(R,s.id);return R.gold-g})()");if(r>0)gain=true}
+ E("S.rpg.gold=1e6");let gain=false;for(let i=0;i<300;i++){const r=E("(()=>{const R=S.rpg;for(const k in R.mkt.idx)R.mkt.idx[k]=.7+Math.random()*.6;if(!R.mkt.stock.length)rStock(R);const s=R.mkt.stock[0],g=R.gold;R.tal.mercante=5;if(rBuy(R,s.id))return 0;for(const k in R.mkt.idx)R.mkt.idx[k]=1.3;rSell(R,s.id);return R.gold-g})()");if(r>0)gain=true}
  check('GDR mercato: comprare e rivendere non dà mai guadagno',!gain);
  check('GDR mercato: vendere abbassa il prezzo',E("(()=>{const R=S.rpg;R.mkt.idx={};const a=rNew(R,'spada',1,0),b=rNew(R,'spada',1,0);R.inv.push(a,b);const p=rSell(R,a.id);return rSell(R,b.id)<p})()"));
  check('GDR: oggetto in uso non vendibile',E("rSell(S.rpg,S.rpg.eq.w)")===0);
@@ -70,6 +70,12 @@ const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable
  E("rgDive(1);S.rpg.run.en=rEnemy(1,'lotta');rgFight();BF.en.hp=1;rgAtk();BF.fin(1)");await wait(1100);check('GDR: vittoria con oro ed esperienza',txt().includes('Nemico battuto')&&E("S.rpg.kills")==1&&E("S.rpg.run.r")==2);
  E("S.rpg.run.en=rEnemy(1,'boss');rgFight();BF.en.hp=0;rgWin()");check('GDR: il boss apre il piano 2',E("S.rpg.max")==2&&!E("S.rpg.run"));
  E("rgDive(2);S.rpg.run.en=rEnemy(2,'lotta');rgFight();rgDead()");check('GDR: sconfitta, tieni oggetti e piani',txt().includes('Ti risvegli')&&E("S.rpg.max")==2&&E("!!rEq(S.rpg).w"));
+ E("rgTown()");check('GDR: salvataggio vecchio aggiornato',E("(()=>{const o=JSON.parse(JSON.stringify(S.rpg));['tal','ess','pets','pet','qs','tro','bes','asc','cnt','seen','tp'].forEach(k=>delete o[k]);o.lv=9;rMig(o);return o.tp==3&&o.qs.length==3&&o.inv.length==S.rpg.inv.length&&isFinite(rStats(o).atk)})()"));
+ check('GDR: backup copia e ricarica',E("rgDec(rgEnc()).lv")===E("S.rpg.lv")&&E("rgDec('ciao')")===null&&E("rgDec(btoa('{}'))")===null);
+ check('GDR: missione ritirata e sostituita',E("(()=>{const R=S.rpg,q=R.qs[0],g=R.gold;if(rClaim(R,0))return false;q.p=q.n;rClaim(R,0);return R.gold==g+q.g&&R.qs.length==3&&R.qs[0]!==q})()"));
+ check('GDR: essenze',E("(()=>{const R=S.rpg;const i=rNew(R,'liuto',1,0);R.inv.push(i);R.ess=100;R.max=6;const a=rEnch(R,i.id,'l')&&i.l==6,b=rEnch(R,i.id,'r')&&i.r==1&&i.a.length==1;return a&&b&&rScrap(R,i.id)==3&&!rScrap(R,R.eq.w)})()"));
+ check('GDR: perfetto interrompe il colpo caricato',E("(()=>{rgDive(1);S.rpg.run.en=rEnemy(1,'lotta');rgFight();BF.int='forte';BF.act=true;rgStrike(1.2);return BF.stun&&S.rpg.cnt.stop>=1})()"));
+ E("stopAll();BF=null;S.rpg.run=null;S.rpg.max=21;S.rpg.tal.guerriero=3");check('GDR: rinascita',E("(()=>{const n=rAscend(S.rpg);return n.lv==1&&n.asc==1&&n.max==1&&n.inv.length==2&&n.cnt===S.rpg.cnt})()"));E("S.rpg.max=2;save()");
  check('GDR: salvato sul telefono',JSON.parse(w.localStorage.getItem('p18_S')).rpg.max==2);
  E("home()");check('Nessun errore JavaScript',errs.length==0);if(errs.length)console.log(errs);
  console.log(`\n${ok} superati, ${ko} falliti`);process.exit(ko?1:0);

@@ -15,6 +15,7 @@ Live: https://freesbeita.github.io/serata/
 - `js/cubetto.js` – 🧊 Cubetto: puzzle a livelli infiniti. Ogni livello è generato da un seme fisso (uguale su ogni telefono) e verificato con una ricerca in ampiezza che calcola le mosse minime per le 3 stelle. Un mondo nuovo ogni 8 livelli (limoni, buchi, birra, portali, frecce, poi tutto insieme). Progressi in `S.cub`.
 - `sw.js` – service worker per l'uso offline (cambiare `CACHE` a ogni rilascio)
 - `js/gdr-dati.js` – 🍷 Cantina Maledetta (GDR): dati, formule, economia, senza schermate
+- `js/gdr-paese.js` – GDR: talenti, incantesimi, missioni, compagni, trofei, rinascita, backup
 - `js/gdr.js`, `js/gdr-lotta.js` – GDR: schermate, eventi e combattimento con un minigioco per arma (`RMINI`). Progressi in `S.rpg`
 - `tools/bilancia_gdr.js` – simula migliaia di discese per controllare difficoltà, armi ed economia
 
