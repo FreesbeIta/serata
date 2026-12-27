@@ -7,6 +7,7 @@
 
 const SOLO_URL='https://freesbeita.github.io/serata/';
 const SOLO=[
+ {k:'cripta',e:'🗡️',t:'Sotterranei',u:'stanze',hi:true,feat:true,d:'Azione in tempo reale: muoviti, schiva e combatti stanza dopo stanza.',how:''},
  {k:'gdr',e:'🍷',t:'Cantina Maledetta',u:'piani',hi:true,feat:true,d:'GDR: fai crescere il tuo eroe e scendi in una cantina senza fine.',how:''},
  {k:'cubetto',e:'🧊',t:'Cubetto',u:'livelli',hi:true,feat:true,d:'Livelli infiniti: fai scivolare il cubetto di ghiaccio fino al bicchiere.',how:''},
  {k:'notte',e:'🌙',t:'Notte brava',u:'scelte',hi:true,feat:true,d:'Una notte, mille scelte sbagliate. Arriva vivo alle 6 di mattina.',how:'Leggi la situazione e scorri la carta a destra o a sinistra, oppure tocca una scelta. Ogni decisione cambia 🍺 Alcol, 💸 Soldi, 😎 Fama e ❤️ Cuore: se uno arriva a zero o al massimo, la serata finisce male. Mentre trascini, i pallini mostrano quali valori cambieranno. Alcune persone ritornano più tardi, gli oggetti nello 🎒 zaino aprono strade nuove e certe scelte sono un azzardo. Ci sono 12 finali da scoprire.'},
@@ -24,6 +25,7 @@ const soloTop=k=>({title:SG[k].e+' '+SG[k].t});
 function hudBest(k){const b=bestOf(k);return `<span>Record <b>${b==null?'—':b}</b></span>`}
 
 function soloIntro(k){
+  if(k=='cripta')return dunMenu();
   if(k=='gdr')return rgStart();
   if(k=='cubetto')return cubMap();
   stopAll();CUR=null;INGAME=false;SER=null;closeSheets();
@@ -33,7 +35,7 @@ function soloIntro(k){
    <section class="card center"><p class="cap" style="margin-bottom:4px">Il tuo record</p><div class="word" style="font-size:38px">${b==null?'—':b+' <small class="unit">'+g.u+'</small>'}</div></section>${k=='notte'?notteEndsGrid():''}`,
    foot:`<button class="btn big" onclick="soloStart('${k}')">▶️ Gioca</button>`});
 }
-function soloStart(k){stopAll();ac();({gdr:rgStart,cubetto:cubMap,notte:notteStart,torre:torreStart,occhio:occhioStart,talpa:talpaStart,g2048:g2048Start,memory:memStart,riflessi:riflStart})[k]()}
+function soloStart(k){stopAll();ac();({cripta:dunMenu,gdr:rgStart,cubetto:cubMap,notte:notteStart,torre:torreStart,occhio:occhioStart,talpa:talpaStart,g2048:g2048Start,memory:memStart,riflessi:riflStart})[k]()}
 function soloOver(k,v,line){
   stopAll();const g=SG[k],rec=soloRecord(k,v),b=bestOf(k);
   if(rec){confetti();tune([523,659,784,1047])}else tune([440,392,330]);vib(rec?[40,40,40]:60);

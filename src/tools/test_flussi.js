@@ -11,7 +11,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable:true}));
 (async()=>{
  check('Ingresso 18+',txt().includes('Ho 18 anni'));$('.foot .btn').click();
- check('Menu: 7 giochi di gruppo, Serata, 9 da solo',w.document.querySelectorAll('.menu .game').length==7&&!!$('.game.serata')&&w.document.querySelectorAll('.sgame').length==9);
+ check('Menu: 7 giochi di gruppo, Serata, 10 da solo',w.document.querySelectorAll('.menu .game').length==7&&!!$('.game.serata')&&w.document.querySelectorAll('.sgame').length==10);
  for(const n of ['Fabio','Marco','Giulia','Sara','Luca','Anna','Pietro']){$('#pn').value=n;$('form.add').dispatchEvent(new w.Event('submit',{cancelable:true}))}
  check('7 giocatori',E('S.players.length')==7);
  // Carte nuove e livelli
@@ -95,6 +95,17 @@ const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable
  E("rgDive(2);S.rpg.run.pick=null;S.rpg.gold=1e6;rgEnter('bottega')");const pz=E("S.rpg.pot"),nv=E("S.rpg.inv.length");E("rgShopBuy('pot');rgShopBuy('it')");check('Contrabbandiere: compra pozione e oggetto',txt().includes('contrabbandiere')&&E("S.rpg.pot")==pz+1&&E("S.rpg.inv.length")==nv+1&&E("S.rpg.run.shop.it")===null);
  E("rgShopOut()");check('Contrabbandiere: si prosegue',E("S.rpg.run.r")==2&&!E("S.rpg.run.shop"));E("S.rpg.run=null;S.rpg.max=2;save()");
  check('GDR: salvato sul telefono',JSON.parse(w.localStorage.getItem('p18_S')).rpg.max==2);
+ // Sotterranei: azione in tempo reale (la logica gira anche senza schermo)
+ E("S.dun=null;soloIntro('cripta')");check('Sotterranei: menu',txt().includes('Sotterranei')&&txt().includes('Scendi')&&txt().includes('Migliorie permanenti'));
+ check('Sotterranei: 40 stanze si generano, boss ogni 5',E("(()=>{for(let n=1;n<=40;n++){const D=dunNew({up:{}},{n,w:'arco',pk:[]},600);if(!D.en.length||(n%5==0)!=(D.en[0].k=='boss')||D.en.some(e=>dunIn(e.x,e.y,D.obs,0)))return false}return true})()"));
+ E("dunPlay();stopAll()");check('Sotterranei: la partita parte',E("G===DN&&DN.n==1&&DN.en.length>0&&DN.p.hp==100"));
+ E("DN.jx=1;for(let i=0;i<10;i++)dunStep(DN,.033)");const px=E("DN.p.x");check('Sotterranei: ci si muove',px>185);
+ check('Sotterranei: lo scatto rende intoccabili',E("dunDash(DN)&&DN.p.inv>0&&DN.p.dcd>0&&!dunDash(DN)"));
+ E("DN.jx=0;DN.en.forEach(e=>{e.sp=0;e.x=DN.p.x+30;e.y=DN.p.y});DN.p.acd=0;DN.p.dash=0;for(let i=0;i<200&&DN.en.length;i++){DN.p.hp=100;DN.p.inv=1;dunStep(DN,.033);while(DN.pick)dunTake(DN,0)}");check('Sotterranei: la spada uccide chi è vicino e la stanza si apre',E("DN.en.length==0&&DN.clear&&DN.kills>0&&DN.coins>0"));
+ E("DN.p.x=DW/2;DN.p.y=WM+DN.p.r;DN.jy=-1;for(let i=0;i<20&&!DN.next;i++)dunStep(DN,.033);if(DN.next)dunAdvance(DN)");check('Sotterranei: dalla porta alla stanza 2, salvata',E("DN.n==2&&S.dun.best==1&&S.dun.run.n==2&&DN.en.length>0&&S.dun.coins>0"));
+ E("DN.jy=0;DN.pend=1;dunStep(DN,.033)");check('Sotterranei: talento a scelta',E("DN.pick.length==3&&DN.pause")&&E("(dunTake(DN,0),DN.p.pk.length>=1&&!DN.pause)"));
+ E("DN.p.inv=0;DN.p.hp=1;dunHurt(DN,50);dunOver(DN)");check('Sotterranei: sconfitta, le monete restano',txt().includes('Sei caduto')&&E("S.dun.run===null&&S.dun.coins>0"));
+ E("S.dun.coins=100;dunMenu();dunBuy('forza')");check('Sotterranei: miglioria permanente',E("S.dun.up.forza==1&&S.dun.coins==60&&dunP(S.dun,'arco',[]).dm>1")&&JSON.parse(w.localStorage.getItem('p18_S')).dun.up.forza==1);
  E("home()");check('Nessun errore JavaScript',errs.length==0);if(errs.length)console.log(errs);
  console.log(`\n${ok} superati, ${ko} falliti`);process.exit(ko?1:0);
 })();
