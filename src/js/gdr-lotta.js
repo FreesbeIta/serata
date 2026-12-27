@@ -12,10 +12,10 @@ function rTick(fn){const t0=performance.now(),b=BF,s=b.s;const f=t=>{if(BF!==b||
 function rgPre(){
   stopAll();const R=rgR(),u=R.run,en=u.en,q=rEq(R),st=rStats(R);
   const line=(i,l)=>i?`<div class="rvs"><span>${RKE(i.k)} ${rName(i)}<small>${l}</small></span>${rMul(i.k,en)>1?'<em class="up">Efficace ×1,4</em>':rMul(i.k,en)<1?'<em class="dn">Debole ×0,75</em>':'<em>Normale</em>'}</div>`:'';
-  screen({top:{title:`🕯️ Piano ${u.f} · stanza ${u.r}`},body:`<div class="center"><div class="ren big">${en.e}</div><h1 style="font-size:28px">${en.t}</h1><p class="sub">${en.h>1?en.h+' colpi per turno':'1 colpo per turno'} · ❤️ ${rFmt(en.max)}</p>${en.kind=='boss'?`<p><i>${rBoss(u.f).q}</i></p>`:''}${en.rv?`<p><i>${RIV[(R.cnt.riv||0)%RIV.length]}</i></p>`:''}${R.kills?'':'<p class="muted">Prima lotta? Usa lo stile 🎯 Preciso finché non prendi la mano.</p>'}</div>
+  screen({top:{title:u.ar?`🏟️ Arena · ondata ${u.w}`:`🕯️ Piano ${u.f} · stanza ${u.r}`},body:`<div class="center"><div class="ren big">${en.e}</div><h1 style="font-size:28px">${en.t}</h1><p class="sub">${en.h>1?en.h+' colpi per turno':'1 colpo per turno'} · ❤️ ${rFmt(en.max)}</p>${en.kind=='boss'?`<p><i>${rBoss(u.f).q}</i></p>`:''}${en.rv?`<p><i>${RIV[(R.cnt.riv||0)%RIV.length]}</i></p>`:''}${R.kills?'':'<p class="muted">Prima lotta? Usa lo stile 🎯 Preciso finché non prendi la mano.</p>'}</div>
    <section class="card">${(en.mv||[]).length?`<p style="margin:0 0 8px">Sa fare: ${en.mv.map(m=>RINT[m][0]+' '+{forte:'colpo caricato',scudo:'guardia alta',cura:'cura',veleno:'veleno',furto:'furto'}[m]).join(' · ')}</p>`:''}<p style="margin:0 0 8px">Teme <b>${RT[en.w].e} ${RT[en.w].t}</b>, resiste a <b>${RT[en.r].e} ${RT[en.r].t}</b></p>${line(q.w,'in mano')}${line(q.w2,'di riserva')}</section>
    <section class="card">${rBar(u.hp,st.hp,'#ff3d68')}<p class="muted" style="margin:8px 0 0">${RT[q.w.k].how}</p></section>`,
-   foot:`<button class="btn big" onclick="rgFight()">⚔️ Combatti</button><div class="row2"><button class="btn sec" onclick="RSUB=true;rgBag()">🎒 Zaino</button>${en.kind=='boss'?'<button class="btn sec" onclick="rgQuit()">🏠 Risali</button>':'<button class="btn sec" onclick="rgFlee()">🏃 Evita (−15% vita)</button>'}</div>`});RBACK=rgTown;
+   foot:`<button class="btn big" onclick="rgFight()">⚔️ Combatti</button><div class="row2"><button class="btn sec" onclick="RSUB=true;rgBag()">🎒 Zaino</button>${u.ar?'<button class="btn sec" onclick="rgArEnd()">🏳️ Ritirati</button>':en.kind=='boss'?'<button class="btn sec" onclick="rgQuit()">🏠 Risali</button>':'<button class="btn sec" onclick="rgFlee()">🏃 Evita (−15% vita)</button>'}</div>`});RBACK=rgTown;
 }
 function rgFlee(){const R=rgR(),u=R.run;u.hp-=rStats(R).hp*.15;if(u.hp<=0)return rgDead();toast('Scappi, ma ti prendi un graffio');rgNext()}
 
@@ -71,9 +71,9 @@ function rgSpec(){
   const a=$('#rar');a.classList.add('spec');setTimeout(()=>a.classList.remove('spec'),500);boom();rgDmg(h,RT[k].sp+'!'+sx+rgPs(30*st.ps));
 }
 function rgDmg(h,msg){
-  const st=rBst();BF.en.hp-=h.d;if(st.vamp)BF.hp=Math.min(st.hp,BF.hp+Math.min(h.d*st.vamp,st.hp*.12));if(h.c)rCount(BF.R,'crit');rgAnim('#rme','lun');
+  const st=rBst();BF.en.hp-=h.d;if(st.vamp)BF.hp=Math.min(st.hp,BF.hp+Math.min(h.d*st.vamp,st.hp*.12));if(h.c){rCount(BF.R,'crit');rgAnim('#rar','crt')}{const C=BF.R.cnt;C.maxhit=Math.max(C.maxhit||0,h.d);C.maxcmb=Math.max(C.maxcmb||0,BF.cmb)}rgAnim('#rme','lun');
   let ex=0;if(BF.poison){BF.poison--;ex=Math.round(st.atk*.4*st.poi);BF.en.hp-=ex}
-  rgBars();shake($('#ren'));rgPop('#ren',(h.c?'💥 ':'−')+rFmt(h.d)+(ex?' ☠️'+rFmt(ex):''),true);beep(h.c?260:200,.12,.18,'sawtooth');vib(h.c?[30,20,40]:20);
+  rgBars();BF.en.hp<=0?$('#ren').classList.add('dead'):shake($('#ren'));rgPop('#rar',(h.c?'💥 ':'−')+rFmt(h.d)+(ex?' ☠️'+rFmt(ex):''),true);beep(h.c?260:200,.12,.18,'sawtooth');vib(h.c?[30,20,40]:20);
   $('#rgp').innerHTML=`<p class="rh">${msg}${h.c?' Critico!':''}${BF.stun?' 💫 Stordito!':''}</p>`;
   rLater(850,rgAfter);
 }
@@ -175,9 +175,10 @@ const RMINI={
 
 /* ---------- Esito ---------- */
 function rgWin(){
+  if(BF.u.ar)return rgArWin();
   closeSheets();const R=BF.R,u=BF.u,en=BF.en,boss=en.kind=='boss',el=en.kind=='elite',st=rBst(),k=st.w.k;stopAll();const m0=rMLv(R.mast[k]);
   R.kills++;R.bes[en.n||en.t]=(R.bes[en.n||en.t]||0)+1;rCount(R,'kill');rCount(R,'arma',k);if(el)rCount(R,'elite');if(boss)rCount(R,'boss');if(R.pet)R.pets[R.pet]++;R.mast[k]=(R.mast[k]||0)+1;const cb=1+.1*Math.min(5,u.ch||0),gold=Math.round(en.gold*st.gold*cb*(R.pet=='scimmia'?1+.15*rPPow(R,st):1));R.gold+=gold;const up=rXp(R,Math.round(en.xp*cb));u.hp=up?rStats(R).hp:Math.max(1,Math.min(rStats(R).hp,BF.hp));u.en=null;
-  if(en.rv){R.seen['rv'+u.f]=1;rCount(R,'riv')}if(boss)R.ess+=2*(R.up.altare||0);
+  if(en.rv){R.seen['rv'+u.f]=1;rCount(R,'riv')}if(boss)R.ess+=2*(R.up.altare||0);if(boss&&u.heat>=3)R.cnt.hot3=1;
   let it=null,note='';if(boss||el||Math.random()<.35){it=en.rv?rNew(R,pick(RK.concat(RGK)),u.f+1,2):boss?rBossDrop(R,u.f):rDrop(R,u.f,el?.05:0);note=rgAdd(R,it)}
   const f=u.f,newF=boss&&f>=R.max;if(boss){R.max=Math.max(R.max,f+1);S.best=S.best||{};S.best.gdr=R.max;R.chain={f:f+1,b:u.b||{},hp:u.hp,ch:(u.ch||0)+1};R.run=null;R.mkt.sold=0;rStock(R);rDrift(R)}else{rgStep();if(el)u.pick=rDrinks()}
   const mile=newF?rMile(R,f):null,mn=mile?rgAdd(R,mile):'';const pet=rPetCheck(R),tr=rTroCheck(R);
@@ -190,6 +191,7 @@ function rgWin(){
    foot:boss?`<button class="btn big" onclick="rgTown()">🏠 Torna in paese</button><button class="btn sec" onclick="rgDeep()">🍷 Continua: piano ${f+1}, tieni le bevande e +${Math.min(5,(u.ch||0)+1)*10}% premi</button>`:`<button class="btn big" onclick="rgRoom()">Avanti</button>`});RBACK=rgTown;
 }
 function rgDead(){
+  if(rgR().run&&rgR().run.ar)return rgArEnd(true);
   closeSheets();const R=rgR(),f=R.run.f,lost=Math.round(R.gold*.2),e=R.run.en;stopAll();BF=null;R.gold-=lost;R.deaths++;R.run=null;save();tune([392,330,262]);vib([80,50,120]);const q=rEq(R);
   const tip=R.pts?`Hai ${R.pts} punti abilità da usare.`:e&&q.w.k!=e.w?`${e.t} teme ${RT[e.w].e} ${RT[e.w].t.toLowerCase()}: portane una di riserva.`:'Prova a potenziare arma e armatura dal fabbro.';
   screen({top:{title:'Sconfitta'},body:`<div class="center"><div class="logo xl">🪦</div><h1>Ti risvegli in taverna</h1><p class="sub">Piano ${f}. Hai perso 🪙 ${rFmt(lost)}, ma tieni tutto il resto.</p></div><section class="card"><h3 class="cap">Consiglio</h3><p style="margin:0">${tip}</p></section>`,foot:`<button class="btn big" onclick="rgTown()">Torna in paese</button>`});RBACK=rgTown;

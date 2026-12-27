@@ -103,7 +103,7 @@ function rNew(R,k,l,r){
 const rName=i=>(i.u?RUQ[i.u].n:RTN[i.k][Math.min(RTN[i.k].length-1,Math.floor((i.l-1)/5))])+(i.p?' +'+i.p:'');
 function rRar(b){const x=Math.random()-(b||0);return x<.03?3:x<.13?2:x<.42?1:0}
 function rDrop(R,f,b){const x=Math.random(),k=x<.5?pick(RK):x<.66?'armatura':x<.76?'elmo':x<.86?'stivali':x<.93?'amuleto':'anello';
-  return rNew(R,k,f+(Math.random()<.35?1:0),rRar((b||0)+.01*(R.tal.fortuna||0)+(R.run&&rFmod(R.run.f)=='tesori'?.06:0)))}
+  return rNew(R,k,f+(Math.random()<.35?1:0),rRar((b||0)+.01*(R.tal.fortuna||0)+(R.run&&rFmod(R.run.f)=='tesori'?.06:0)+.02*(R.run&&R.run.heat||0)))}
 function rUni(R,u,l){const i=rNew(R,RUQ[u].k,l,3);i.u=u;return i}
 const rBossDrop=(R,f)=>Math.random()<.07?rUni(R,pick(Object.keys(RUQ)),f+1):rDrop(R,f,.12);
 /* Forziere ogni 5 piani, la prima volta: epico, e unico ogni 10 */
@@ -128,7 +128,8 @@ function rStats(R,useW2){
   [w].concat(gear).forEach(i=>i.u&&RUQ[i.u].f(st));if(R.run&&rFmod(R.run.f)=='nebbia')st.win*=.88;st.hp=Math.round(st.hp);return st;
 }
 const REL=[{t:'feroce',at:1.25},{t:'corazzato',hp:1.35},{t:'fulmineo',sp:.82},{t:'velenoso',mv:'veleno'},{t:'furioso',mv:'forte'},{t:'gigante',hp:1.6,sp:1.12},{t:'manolesta',mv:'furto'}];
-const rEnemy=(f,k)=>{const e=rEnemy0(f,k),m=RFM[rFmod(f)];if(m&&m[3])m[3](e);return e};
+/* h = piccante (0-3): nemici più forti, premi più ricchi */
+const rEnemy=(f,k,h)=>{const e=rEnemy0(f,k),m=RFM[rFmod(f)];if(m&&m[3])m[3](e);if(h){e.hp=e.max=Math.round(e.hp*(1+.15*h));e.at*=1+.1*h;e.xp=Math.round(e.xp*(1+.2*h));e.gold=Math.round(e.gold*(1+.2*h))}return e};
 function rEnemy0(f,kind){
   const boss=kind=='boss',T=boss?rBoss(f):pick(RE.slice(0,Math.min(RE.length,3+f))),B=boss?{hp:2.5,at:T.h>1?1.35/T.h+.12:1.25}:T,el=kind=='elite',M=el?pick(REL):{};
   const g=Math.pow(GROW,f-1),hp=Math.round(HP0*g*B.hp*(el?1.4*(M.hp||1):1)),mv=(T.mv||[]).slice();if(M.mv&&!mv.includes(M.mv))mv.push(M.mv);
@@ -166,13 +167,13 @@ function rForge(R,id){const i=rById(R,id),c=rForgeP(i);if(i.p>=PMAX||R.gold<c)re
 function rHero0(name,k){const R={name,lv:1,xp:0,pts:0,f:0,v:0,d:0,s:0,g:0,ver:3,gold:30,inv:[],eq:{},pot:2,mast:{},max:1,run:null,mkt:{idx:{},stock:[]},kills:0,deaths:0,nid:1};rMig(R);
   const w=rNew(R,k,1,0),a=rNew(R,'armatura',1,0);R.inv.push(w,a);R.eq={w:w.id,w2:null,a:a.id,m:null};rStock(R);return R}
 function rXp(R,x){R.xp+=x;let up=0;while(R.xp>=rNeed(R.lv)){R.xp-=rNeed(R.lv);R.lv++;R.pts+=2;if(R.lv%3==0)R.tp++;up++}return up}
-function rDoors(){const W=[['lotta',46],['elite',16],['tesoro',10],['evento',16],['riposo',12]];
-  const one=()=>{let x=Math.random()*100;for(const [k,p] of W){if((x-=p)<0)return k}return 'lotta'};
+function rDoors(){const W=[['lotta',43],['elite',16],['tesoro',10],['evento',16],['riposo',10],['bottega',7]],tot=W.reduce((s,x)=>s+x[1],0);
+  const one=()=>{let x=Math.random()*tot;for(const [k,p] of W){if((x-=p)<0)return k}return 'lotta'};
   const a=Math.random()<.75?'lotta':'elite';let b=one();if(b==a)b=a=='lotta'?'elite':'lotta';return shuf([a,b])}
 
 /* ---------- Salvataggi vecchi: aggiunge i campi nuovi senza perdere niente ---------- */
 function rMig(R){
-  if(R.tp==null)R.tp=Math.floor(R.lv/3);const D={tal:{},ess:0,pets:{},pet:null,qs:[],tro:{},bes:{},asc:0,cnt:{},seen:{},bag:{},up:{},day:{d:'',s:0}};
+  if(R.tp==null)R.tp=Math.floor(R.lv/3);const D={tal:{},ess:0,pets:{},pet:null,qs:[],tro:{},bes:{},asc:0,cnt:{},seen:{},bag:{},up:{},day:{d:'',s:0},heat:0};
   for(const k in D)if(R[k]==null)R[k]=D[k];if(R.cls===undefined)R.cls=null;
   if(R.ver!==3){R.s=0;R.g=0;rRespec(R);R.ver=3;R.news=1} // statistiche nuove: i punti già spesi tornano da distribuire
 while(R.qs.length<3)R.qs.push(rQuest(R));rPetCheck(R);return R}
@@ -205,7 +206,7 @@ function rEnch(R,id,w){const i=rById(R,id),c=w=='l'?rLvP(i):w=='a'?rReP(i):rUpP(
   if(w=='l')i.l=R.max;else if(w=='a')i.a=rNew(R,i.k,i.l,i.r).a;else{const o=i.a;i.r++;const n=rNew(R,i.k,i.l,i.r).a;i.a=o.concat(n.filter(x=>!o.includes(x))).slice(0,Math.max(o.length,n.length))}return true}
 
 /* ---------- Trofei: ognuno dà +1% danni e vita, per sempre ---------- */
-const RTR=[['Primo sangue','🩸','Batti un nemico',R=>R.kills>=1],['Buttafuori','🚪','Batti 50 nemici',R=>R.kills>=50],['Sterminatore','☠️','Batti 300 nemici',R=>R.kills>=300],['In discesa','🕯️','Raggiungi il piano 5',R=>R.max>=5],['Speleologo','⛏️','Raggiungi il piano 10',R=>R.max>=10],['Senza fondo','🕳️','Raggiungi il piano 20',R=>R.max>=20],['Leggenda','🌌','Raggiungi il piano 35',R=>R.max>=35],['Mani d\'oro','🪙','Possiedi 1.000 monete',R=>R.gold>=1000],['Riccone','💰','Possiedi 20.000 monete',R=>R.gold>=20000],['Intoccabile','✨','Fai 50 parate perfette',R=>R.cnt.parry>=50],['Fulmine','⚡','Usa 40 colpi speciali',R=>R.cnt.spec>=40],['Guastafeste','✋','Interrompi 20 mosse nemiche',R=>R.cnt.stop>=20],['Spaccamuri','💫','Spezza la guardia 25 volte',R=>R.cnt.brk>=25],['Nemesi','🧐','Batti Gino il rivale 5 volte',R=>R.cnt.riv>=5],['Di casa','🏠','Compra 8 migliorie della taverna',R=>Object.values(R.up).reduce((a,b)=>a+b,0)>=8],['Specialista','🎯','Porta un\'arma al grado 5',R=>RK.some(k=>rMLv(R.mast[k])>=5)],['Tuttofare','🧰','Vinci almeno una volta con ogni arma',R=>RK.every(k=>R.mast[k]>0)],['Pezzo unico','✦','Possiedi un oggetto unico',R=>R.inv.some(i=>i.u)],['Bardato','🧥','Indossa tutti e 5 i pezzi',R=>RGK.every(k=>R.eq[RSL[k]])],['Collezionista','🟠','Possiedi un oggetto leggendario',R=>R.inv.some(i=>i.r==3)],['Zoo','🐾','Sblocca 3 compagni',R=>Object.keys(R.pets).length>=3],['Fattorino','📜','Completa 10 missioni',R=>R.cnt.miss>=10],['Sbronza epica','🥴','Tieni 5 bevande in una discesa',R=>R.cnt.bev5>=1],['Zoologo','📖','Incontra 20 nemici diversi',R=>Object.keys(R.bes).length>=20],['Di nuovo qui','🔄','Rinasci una volta',R=>R.asc>=1]];
+const RTR=[['Primo sangue','🩸','Batti un nemico',R=>R.kills>=1],['Buttafuori','🚪','Batti 50 nemici',R=>R.kills>=50],['Sterminatore','☠️','Batti 300 nemici',R=>R.kills>=300],['In discesa','🕯️','Raggiungi il piano 5',R=>R.max>=5],['Speleologo','⛏️','Raggiungi il piano 10',R=>R.max>=10],['Senza fondo','🕳️','Raggiungi il piano 20',R=>R.max>=20],['Leggenda','🌌','Raggiungi il piano 35',R=>R.max>=35],['Mani d\'oro','🪙','Possiedi 1.000 monete',R=>R.gold>=1000],['Riccone','💰','Possiedi 20.000 monete',R=>R.gold>=20000],['Intoccabile','✨','Fai 50 parate perfette',R=>R.cnt.parry>=50],['Fulmine','⚡','Usa 40 colpi speciali',R=>R.cnt.spec>=40],['Guastafeste','✋','Interrompi 20 mosse nemiche',R=>R.cnt.stop>=20],['Spaccamuri','💫','Spezza la guardia 25 volte',R=>R.cnt.brk>=25],['Gladiatore','🏟️','Supera 10 ondate nell\'arena',R=>R.cnt.arena>=10],['Lingua di fuoco','🌶️','Batti un boss con il piccante al massimo',R=>R.cnt.hot3>=1],['Nemesi','🧐','Batti Gino il rivale 5 volte',R=>R.cnt.riv>=5],['Di casa','🏠','Compra 8 migliorie della taverna',R=>Object.values(R.up).reduce((a,b)=>a+b,0)>=8],['Specialista','🎯','Porta un\'arma al grado 5',R=>RK.some(k=>rMLv(R.mast[k])>=5)],['Tuttofare','🧰','Vinci almeno una volta con ogni arma',R=>RK.every(k=>R.mast[k]>0)],['Pezzo unico','✦','Possiedi un oggetto unico',R=>R.inv.some(i=>i.u)],['Bardato','🧥','Indossa tutti e 5 i pezzi',R=>RGK.every(k=>R.eq[RSL[k]])],['Collezionista','🟠','Possiedi un oggetto leggendario',R=>R.inv.some(i=>i.r==3)],['Zoo','🐾','Sblocca 3 compagni',R=>Object.keys(R.pets).length>=3],['Fattorino','📜','Completa 10 missioni',R=>R.cnt.miss>=10],['Sbronza epica','🥴','Tieni 5 bevande in una discesa',R=>R.cnt.bev5>=1],['Zoologo','📖','Incontra 20 nemici diversi',R=>Object.keys(R.bes).length>=20],['Di nuovo qui','🔄','Rinasci una volta',R=>R.asc>=1]];
 function rTroCheck(R){const n=[];RTR.forEach(t=>{if(!R.tro[t[0]]&&t[3](R)){R.tro[t[0]]=1;R.ess+=3;n.push(t)}});return n}
 
 /* ---------- Rinascita: si ricomincia più forti ---------- */
@@ -228,7 +229,7 @@ const RSY={preciso:['🎯','Preciso',{w:1.3,m:.82,e:1.25,ps:1}],normale:['⚔️
 const CMAX=6,rPsMax=(en,n)=>(en.kind=='boss'?150:en.kind=='elite'?115:90)+30*n;
 const rPsHit=(st,q)=>(q*16+(q>=1.05?12:0))*(st.w.k=='martello'?1.35:1)*st.ps;
 /* Quanto è dura: vita contro danni previsti nella lotta col boss */
-function rRisk(R,f){const st=rStats(R),B=rBoss(f),g=Math.pow(GROW,f-1),hp=HP0*g*2.5,at=AT0*g*(B.h>1?1.35/B.h+.12:1.25)*B.h,m=Math.max(rMul(st.w.k,{w:B.w,r:B.r}),rEq(R).w2?rMul(rEq(R).w2.k,{w:B.w,r:B.r})*.9:0);
+function rRisk(R,f){const st=rStats(R),B=rBoss(f),g=Math.pow(GROW,f-1),hp=HP0*g*2.5*(1+.15*(R.heat||0)),at=AT0*g*(B.h>1?1.35/B.h+.12:1.25)*B.h*(1+.1*(R.heat||0)),m=Math.max(rMul(st.w.k,{w:B.w,r:B.r}),rEq(R).w2?rMul(rEq(R).w2.k,{w:B.w,r:B.r})*.9:0);
   return st.hp/(hp/(st.atk*m*(1+st.crit*(st.cd-1)))*at*st.red)}
 const RRK=[[.45,'Facile','🟢'],[.3,'Alla pari','🟡'],[.18,'Dura','🟠'],[0,'Quasi impossibile','🔴']];
 const rRiskT=(R,f)=>RRK.find(x=>rRisk(R,f)>=x[0]);
@@ -250,3 +251,5 @@ function rRival(R,f){const g=Math.pow(GROW,f-1),hp=Math.round(HP0*g*1.6),k=pick(
 const rSc=x=>rAtk(x)*4+rHp(x);
 function rBest(R){let n=0;for(const k of RGK){const b=R.inv.filter(i=>i.k==k).sort((a,b)=>rSc(b)-rSc(a))[0];if(b&&R.eq[RSL[k]]!==b.id){R.eq[RSL[k]]=b.id;n++}}
   for(const s of ['w','w2']){const c=rById(R,R.eq[s]);if(!c)continue;const o=R.eq[s=='w'?'w2':'w'],b=R.inv.filter(i=>i.k==c.k&&i.id!==o).sort((a,b)=>rAtk(b)-rAtk(a))[0];if(b&&b.id!==c.id&&rAtk(b)>rAtk(c)){R.eq[s]=b.id;n++}}return n}
+
+const rArEss=n=>Math.floor(n/2)+(n>=10?5:0)+(n>=20?10:0); // essenze dell'arena per ondate superate

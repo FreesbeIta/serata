@@ -88,6 +88,12 @@ const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable
  E("S.rpg.seen={z0:1};rgDive(2);S.rpg.run.pick=null;S.rpg.run.r=3;rgRoom()");const gino=txt().includes('Gino');E("rgEnter('rivale');rgFight();BF.en.hp=0;rgWin()");
  check('GDR: il rivale aspetta alla stanza 3 e lascia un epico',gino&&E("S.rpg.seen.rv2")==1&&E("S.rpg.cnt.riv")==1&&txt().includes('Epico')&&E("S.rpg.run.r")==4);
  E("stopAll();BF=null;S.rpg.run=null");
+ check('GDR: piccante, nemici e premi crescono',E("(()=>{let a=0,b=0,g=0,h=0;for(let i=0;i<60;i++){const x=rEnemy(4,'boss'),y=rEnemy(4,'boss',3);a+=x.max;b+=y.max;g+=x.gold;h+=y.gold}return b>a*1.4&&h>g*1.4})()"));
+ E("S.rpg.max=6;S.rpg.run=null;rgArena()");check('Arena: parte con una bevanda',txt().includes('Cosa bevi'));E("rgSip(S.rpg.run.pick[0])");check('Arena: prima ondata',txt().includes('Ondata 1'));
+ E("rgArNext();rgFight();BF.en.hp=0;rgWin()");check('Arena: ondata superata senza sbloccare piani',txt().includes('Ondata 1 superata')&&E("S.rpg.max")==6&&E("S.rpg.run.w")==2);
+ E("S.rpg.run.w=11;rgArNext();rgFight();const g0=S.rpg.gold,e0=S.rpg.ess,d0=S.rpg.deaths;rgDead();window.__ar=[S.rpg.gold>=g0,S.rpg.ess-e0,S.rpg.deaths==d0,S.rpg.cnt.arena,S.rpg.run]");check('Arena: sconfitta senza penalità, premio e record',E("__ar[0]&&__ar[1]>=10&&__ar[2]&&__ar[3]==10&&__ar[4]===null")&&txt().includes('record'));
+ E("rgDive(2);S.rpg.run.pick=null;S.rpg.gold=1e6;rgEnter('bottega')");const pz=E("S.rpg.pot"),nv=E("S.rpg.inv.length");E("rgShopBuy('pot');rgShopBuy('it')");check('Contrabbandiere: compra pozione e oggetto',txt().includes('contrabbandiere')&&E("S.rpg.pot")==pz+1&&E("S.rpg.inv.length")==nv+1&&E("S.rpg.run.shop.it")===null);
+ E("rgShopOut()");check('Contrabbandiere: si prosegue',E("S.rpg.run.r")==2&&!E("S.rpg.run.shop"));E("S.rpg.run=null;S.rpg.max=2;save()");
  check('GDR: salvato sul telefono',JSON.parse(w.localStorage.getItem('p18_S')).rpg.max==2);
  E("home()");check('Nessun errore JavaScript',errs.length==0);if(errs.length)console.log(errs);
  console.log(`\n${ok} superati, ${ko} falliti`);process.exit(ko?1:0);

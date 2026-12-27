@@ -20,7 +20,7 @@ function rgPets(keep){const R=rgR();
   screen({keep,top:{title:'🐾 Compagni'},body:`<p class="muted">Ne porti uno alla volta. Cresce a ogni lotta vinta insieme, fino al livello 20.</p>${Object.keys(RPT).map(k=>{const P=RPT[k],h=R.pets[k]!=null;return `<button class="rit" style="--rc:${h?(R.pet==k?'#ffc933':'#b9b4d6'):'#555'}" ${h?`onclick="rgR().pet='${k}';save();rgPets(1)"`:'disabled'}><b class="re">${h?P[0]:'🔒'}</b><span><strong>${h?P[1]:'???'}${h?' · liv. '+rPLv(R.pets[k]):''}</strong><small>${h?P[3]:'Si unisce a te al piano '+P[2]}</small></span>${R.pet==k?rTag('con te'):''}</button>`}).join('')}`,foot:rgBack(R)});RBACK=rgLeaveSub}
 
 function rgTrophies(){const R=rgR(),n=Object.keys(R.tro).length,all=RE.concat(RB_);
-  screen({top:{title:'🏆 Trofei'},body:`<div class="rgold">${n}/${RTR.length} · bonus <b>+${n}%</b></div>${RTR.map(t=>`<div class="rsk ${R.tro[t[0]]?'':'off'}"><b>${R.tro[t[0]]?t[1]:'🔒'}</b><span><strong>${t[0]}</strong><small>${t[2]}</small></span></div>`).join('')}
+  screen({top:{title:'🏆 Trofei'},body:`<div class="rgold">${n}/${RTR.length} · bonus <b>+${n}%</b></div><section class="card"><h3 class="cap">I tuoi record</h3><div class="rst">${[['☠️','Nemici',R.kills],['🪦','Sconfitte',R.deaths],['💥','Colpo record',rFmt(R.cnt.maxhit||0)],['🔗','Combo record',R.cnt.maxcmb||0],['✨','Parate',R.cnt.parry||0],['💫','Guardie rotte',R.cnt.brk||0],['💀','Boss',R.cnt.boss||0],['🏟️','Arena',R.cnt.arena||0],['📅','Giorni',R.day.s||0]].map(x=>`<div><small>${x[0]} ${x[1]}</small><b>${x[2]}</b></div>`).join('')}</div></section>${RTR.map(t=>`<div class="rsk ${R.tro[t[0]]?'':'off'}"><b>${R.tro[t[0]]?t[1]:'🔒'}</b><span><strong>${t[0]}</strong><small>${t[2]}</small></span></div>`).join('')}
    <h3 class="cap" style="margin-top:22px">Bestiario: ${all.filter(e=>R.bes[e.t]).length}/${all.length}</h3>${all.map(e=>{const k=R.bes[e.t];return `<div class="rsk ${k?'':'off'}"><b>${k?e.e:'❔'}</b><span><strong>${k?e.t:'Mai battuto'}</strong><small>${k?`Teme ${RT[e.w].e} · resiste ${RT[e.r].e} · battuto ${k} volte`:'…'}</small></span></div>`}).join('')}`,foot:rgBack(R)});RBACK=rgLeaveSub}
 
 function rgAsc(){const R=rgR(),ok=R.max>=ASCF;
@@ -60,3 +60,32 @@ function rgGuide(){sheet(`<h2>📖 Guida</h2><div class="rgd">
  <p><b>Parata.</b> Tocca quando i due cerchi coincidono.</p>
  <p><b>Debolezze.</b> L'arma giusta fa ×1,4, quella sbagliata ×0,75. Porta sempre un'arma di riserva.</p>
  <p><b>Crescita.</b> Metti i punti nella statistica della tua arma, scegli una vocazione al livello 10, potenzia dal fabbro e compra le migliorie della taverna.</p></div><button class="btn sec" onclick="closeSheets()">Chiudi</button>`)}
+
+/* Piccante */
+function rgHeat(x){const R=rgR();R.heat=Math.max(0,Math.min(3,(R.heat||0)+x));save();beep(500+R.heat*150,.06,.1,'triangle');rgTown(true)}
+
+/* Contrabbandiere: bottega a metà discesa, prezzi +20% */
+const rShP=(R,k)=>Math.round((k=='pot'?rPotP(R):k=='it'?rBase(R.run.shop.it):rCiP(R,k))*1.2);
+function rgShop(keep){const R=rgR(),u=R.run,it=u.shop.it,row=(k,e,t,d,ok)=>`<button class="rit" style="--rc:#4ff0a8" onclick="rgShopBuy('${k}')"><b class="re">${e}</b><span><strong>${t}</strong><small>${d}</small></span><em class="rtag ${ok&&R.gold>=rShP(R,k)?'gold':'no'}">🪙 ${rFmt(rShP(R,k))}</em></button>`;
+  screen({keep,top:{title:`🛒 Piano ${u.f}`},body:`<div class="center"><div class="logo">🛒</div><h1>Il contrabbandiere</h1><p class="sub">«Un po' più caro del mercato. Ma qui sotto ci sono solo io.»</p></div><div class="rgold">🪙 <b>${rFmt(R.gold)}</b></div>
+   ${row('pot','🧪','Pozione',`ne hai ${R.pot}/${rPotMax(R)}`,R.pot<rPotMax(R))}${Object.keys(RCI).map(k=>row(k,RCI[k][0],RCI[k][1],`${RCI[k][2]} · ne hai ${R.bag[k]||0}/3`,(R.bag[k]||0)<3)).join('')}${it?rItem(R,it,`rgShopBuy('it')`,`<em class="rtag ${R.gold>=rShP(R,'it')?'gold':'no'}">🪙 ${rFmt(rShP(R,'it'))}</em>`):''}`,foot:`<button class="btn big" onclick="rgShopOut()">Prosegui</button>`});RBACK=rgTown}
+function rgShopBuy(k){const R=rgR(),u=R.run,p=rShP(R,k);if(k=='pot'&&R.pot>=rPotMax(R)||RCI[k]&&(R.bag[k]||0)>=3)return toast('Ne porti già il massimo');if(k=='it'&&R.inv.length>=rInvMax(R))return toast('Zaino pieno');if(R.gold<p)return toast('Oro insufficiente');
+  R.gold-=p;if(k=='pot')R.pot++;else if(k=='it'){R.inv.push(u.shop.it);u.shop.it=null}else R.bag[k]=(R.bag[k]||0)+1;save();beep(600,.1,.1,'sine');rgShop(1)}
+function rgShopOut(){const u=rgR().run;delete u.shop;rgStep();save();rgRoom()}
+
+/* Arena: ondate una dopo l'altra, tra una e l'altra recuperi il 20% della vita. Non sblocca piani e non ha penalità. */
+const rArKind=w=>w%5==0?'boss':w%3==0?'elite':'lotta';
+function rgArena(){const R=rgR();if(R.run||R.max<3)return;const f=Math.max(1,R.max-2);R.run={ar:1,w:1,f,f0:f,r:1,hp:1,doors:[],b:{},ch:0,heat:0,pick:rDrinks(),en:null};R.run.hp=rStats(R).hp;R.chain=null;save();rgRoom()}
+function rgArRoom(){const R=rgR(),u=R.run,st=rStats(R),k=rArKind(u.w);
+  screen({top:{title:'🏟️ Arena'},body:`<div class="center"><div class="logo xl">🏟️</div><h1>Ondata <span>${u.w}</span></h1><p class="sub">${k=='boss'?'Arriva un boss.':k=='elite'?'Arriva un élite.':'Arriva un nemico.'} Tra un'ondata e l'altra recuperi solo il 20% della vita. I nemici crescono ogni 2 ondate.</p></div>
+   <section class="card">${rBar(u.hp,st.hp,'#ff3d68')}<p style="margin:10px 0 0">Record: <b>${R.cnt.arena||0}</b> ondate · Se ti ritiri ora: <b>${rArEss(u.w-1)} 💠</b></p>${rgBevs(u)}</section>`,
+   foot:`<button class="btn big" onclick="rgArNext()">⚔️ Affronta l'ondata ${u.w}</button><div class="row2"><button class="btn sec" onclick="RSUB=true;rgBag()">🎒 Zaino</button><button class="btn sec" onclick="rgArEnd()">🏳️ Ritirati</button></div>`});RBACK=rgTown}
+function rgArNext(){const R=rgR(),u=R.run;u.f=u.f0+Math.floor((u.w-1)/2);u.en=rEnemy(u.f,rArKind(u.w),0);save();rgPre()}
+function rgArWin(){closeSheets();const R=BF.R,u=BF.u,en=BF.en,st=rBst(),k=st.w.k;stopAll();
+  R.kills++;rCount(R,'kill');rCount(R,'arma',k);if(R.pet)R.pets[R.pet]++;R.mast[k]=(R.mast[k]||0)+1;
+  const gold=Math.round(en.gold*st.gold*.5),xp=Math.round(en.xp*.5);R.gold+=gold;const up=rXp(R,xp),m=rStats(R).hp;u.hp=up?m:Math.min(m,Math.max(1,BF.hp)+m*.2);u.en=null;u.w++;if((u.w-1)%4==0)u.pick=rDrinks();
+  BF=null;save();tune([523,659,784]);
+  screen({top:{title:'🏟️ Arena'},body:`<div class="center"><div class="logo xl">⚔️</div><h1>Ondata <span>${u.w-1}</span> superata</h1><p class="sub">🪙 +${rFmt(gold)} · ✨ +${rFmt(xp)} esperienza${up?' · ⬆️ Livello '+R.lv:''}</p>${u.pick?'<p>🍹 Ti sei guadagnato da bere.</p>':''}</div>`,foot:`<button class="btn big" onclick="rgRoom()">Avanti</button>`});RBACK=rgTown}
+function rgArEnd(dead){closeSheets();const R=rgR(),u=R.run;if(!u||!u.ar)return;const n=u.w-1,e=rArEss(n),g=Math.round(6*rG(u.f0)*n),rec=n>(R.cnt.arena||0);stopAll();BF=null;R.ess+=e;R.gold+=g;if(rec)R.cnt.arena=n;R.run=null;const tr=rTroCheck(R);save();
+  if(rec&&n){confetti();tune([523,659,784,1047])}else tune([440,392,330]);
+  screen({top:{title:'🏟️ Arena'},body:`<div class="center"><div class="logo xl">${rec&&n?'🏆':dead===true?'🪦':'🏳️'}</div><h1>${rec&&n?'Nuovo <span>record!</span>':dead===true?'Sei caduto':'Ti ritiri'}</h1><div class="bigscore">${n}<small>ondate</small></div><p class="sub">Premio: ${e} 💠 e 🪙 ${rFmt(g)}. Tieni tutto, senza penalità.</p></div>${tr.map(t=>`<section class="card"><b>${t[1]} Trofeo: ${t[0]}</b></section>`).join('')}`,foot:`<button class="btn big" onclick="rgTown()">Torna in paese</button>`});RBACK=rgTown}
