@@ -93,7 +93,9 @@ function drink(n,x){S.drinks[n]=(S.drinks[n]||0)+(x||1);save()}
 function toast(m){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),2300);setTimeout(()=>t.remove(),2700)}
 
 /* Disegna una schermata: top = {title, help}, body = contenuto, foot = pulsanti fissi in basso, keep = mantieni lo scroll */
+let RBACK=null; // azione del tasto indietro per i giochi con più schermate
 function screen(o){
+  RBACK=null;
   const t=o.top,y=window.scrollY;
   const top=t?`<header class="top"><button class="ib" onclick="leave()" aria-label="Indietro">‹</button><div class="tt">${t.title||''}</div>${t.help?`<button class="ib" onclick="help('${t.help}')" aria-label="Regole">?</button>`:'<span></span>'}</header>`:'';
   const bar=(t&&!o.nobar&&SER&&SER.k)?serBar():'';
@@ -104,6 +106,7 @@ function sheet(html){const d=document.createElement('div');d.className='sheet';d
 function closeSheets(){document.querySelectorAll('.sheet').forEach(x=>x.remove())}
 function leave(){
   if(SER){serPause();return}
+  if(RBACK){closeSheets();RBACK();return}
   if(INGAME){
     const d=sheet(`<h2>Uscire dalla partita?</h2><p class="muted center">Il round in corso andrà perso.</p><button class="btn" id="sok">Sì, esci</button><button class="btn sec" id="sno">Continua a giocare</button>`);
     d.querySelector('#sok').onclick=()=>{d.remove();stopAll();INGAME=false;openG(CUR)};
@@ -146,7 +149,7 @@ function home(keep){
   <h2 class="sect">Oppure scegli un gioco</h2>
   <div class="menu">${GAMES.map(g=>`<button class="game" onclick="openG('${g.k}')"><b>${g.e}</b><div><h3>${g.t}</h3><p>${g.d}</p><small>${g.p}</small></div><i>›</i></button>`).join('')}</div>
   <h2 class="sect">🎮 Da solo</h2>
-  <div class="sgrid">${SOLO.map(g=>`<button class="sgame${g.feat?' feat':''}${g.k=='cubetto'?' cub':''}" onclick="soloIntro('${g.k}')"><b>${g.e}</b><span>${g.t}</span><small>${g.k=='cubetto'?(S.cub?'Livello '+S.cub.max+' · ⭐ '+cubTotal():'Livelli infiniti, si salva da solo'):bestOf(g.k)!=null?'Record '+bestOf(g.k)+' '+g.u:'Da provare'}</small></button>`).join('')}</div>
+  <div class="sgrid">${SOLO.map(g=>`<button class="sgame${g.feat?' feat':''}${g.k=='cubetto'?' cub':g.k=='gdr'?' gdr':''}" onclick="soloIntro('${g.k}')"><b>${g.e}</b><span>${g.t}</span><small>${g.k=='gdr'?(S.rpg?esc(S.rpg.name)+' · Liv. '+S.rpg.lv+' · Piano '+S.rpg.max:'Cresci, armati, scendi: GDR'):g.k=='cubetto'?(S.cub?'Livello '+S.cub.max+' · ⭐ '+cubTotal():'Livelli infiniti, si salva da solo'):bestOf(g.k)!=null?'Record '+bestOf(g.k)+' '+g.u:'Da provare'}</small></button>`).join('')}</div>
   ${hasSt?`<h2 class="sect">Questa serata</h2><section class="card"><div class="ch"><h2>🍺 Chi ha bevuto di più</h2></div>${board(S.drinks,'🍺')}<button class="btn gold" style="margin-top:12px" onclick="awardsPage()">🏆 Vedi i premi della serata</button></section>`:''}
   <button class="link" onclick="S.sound=!S.sound;save();home(1)">${S.sound?'🔊 Suoni attivi (tocca per spegnere)':'🔇 Suoni spenti (tocca per accendere)'}</button>`});
 }

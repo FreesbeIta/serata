@@ -14,6 +14,9 @@ Live: https://freesbeita.github.io/serata/
 - `js/solo.js`, `js/notte.js` – giochi da solo e "Notte brava"
 - `js/cubetto.js` – 🧊 Cubetto: puzzle a livelli infiniti. Ogni livello è generato da un seme fisso (uguale su ogni telefono) e verificato con una ricerca in ampiezza che calcola le mosse minime per le 3 stelle. Un mondo nuovo ogni 8 livelli (limoni, buchi, birra, portali, frecce, poi tutto insieme). Progressi in `S.cub`.
 - `sw.js` – service worker per l'uso offline (cambiare `CACHE` a ogni rilascio)
+- `js/gdr-dati.js` – 🍷 Cantina Maledetta (GDR): dati, formule, economia, senza schermate
+- `js/gdr.js`, `js/gdr-lotta.js` – GDR: schermate, eventi e combattimento con un minigioco per arma (`RMINI`). Progressi in `S.rpg`
+- `tools/bilancia_gdr.js` – simula migliaia di discese per controllare difficoltà, armi ed economia
 
 ## Lupus in Tabula
 Senza moderatore: di notte il telefono passa a tutti (lupi, veggente, guardia e chi vota un sospettato), così nessuno capisce chi ha un ruolo. Ruoli: Lupo, Veggente (da 5), Guardia (da 6), Matto (da 7), Strega (da 8), Medium (da 10), Cittadini. Narratore vocale (speechSynthesis, offline) diario finale di tutte le azioni notturne, ultima difesa di 30 secondi prima del rogo, attesa minima di notte (anti-sgamo), ululato sintetizzato e albo d'oro delle vittorie. All'alba può uscire uno dei 16 imprevisti, tra cui Il Morso: la vittima diventa lupo in segreto.

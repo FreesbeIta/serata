@@ -11,7 +11,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable:true}));
 (async()=>{
  check('Ingresso 18+',txt().includes('Ho 18 anni'));$('.foot .btn').click();
- check('Menu: 7 giochi di gruppo, Serata, 8 da solo',w.document.querySelectorAll('.menu .game').length==7&&!!$('.game.serata')&&w.document.querySelectorAll('.sgame').length==8);
+ check('Menu: 7 giochi di gruppo, Serata, 9 da solo',w.document.querySelectorAll('.menu .game').length==7&&!!$('.game.serata')&&w.document.querySelectorAll('.sgame').length==9);
  for(const n of ['Fabio','Marco','Giulia','Sara','Luca','Anna','Pietro']){$('#pn').value=n;$('form.add').dispatchEvent(new w.Event('submit',{cancelable:true}))}
  check('7 giocatori',E('S.players.length')==7);
  // Carte nuove e livelli
@@ -60,6 +60,17 @@ const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable
  await wait(900);check('Cubetto: livello 1 vinto con 3 stelle e salvato',txt().includes('Perfetto')&&E('S.cub.max')==2&&E('S.cub.stars[1]')==3&&JSON.parse(w.localStorage.getItem('p18_S')).cub.max==2);
  E("cubPlay(2)");const p0=E('JSON.stringify(CB.pos)');const f2=E('cubSolve(CB.Lv,CB.pos,0).first');E(`cubMove('${f2}')`);await wait(900);E('cubUndo()');check('Cubetto: annulla',E('JSON.stringify(CB.pos)')===p0&&E('CB.moves')==0);
  const h0=E('S.cub.hints');E('cubHint()');check('Cubetto: aiuto',E('S.cub.hints')==h0-1&&!!$('.ct.hintc'));
+ // GDR: economia, equipaggiamento, combattimento, salvataggio
+ E("S.rpg=null;soloIntro('gdr')");check('GDR: creazione eroe',txt().includes('Prima arma'));E("rgNew('arco');rgCreate()");check('GDR: paese',txt().includes('Prossimo obiettivo')&&E("rEq(S.rpg).w.k")=='arco');
+ E("S.rpg.gold=1e6");let gain=false;for(let i=0;i<300;i++){const r=E("(()=>{const R=S.rpg;for(const k in R.mkt.idx)R.mkt.idx[k]=.7+Math.random()*.6;if(!R.mkt.stock.length)rStock(R);const s=R.mkt.stock[0],g=R.gold;if(rBuy(R,s.id))return 0;for(const k in R.mkt.idx)R.mkt.idx[k]=1.3;rSell(R,s.id);return R.gold-g})()");if(r>0)gain=true}
+ check('GDR mercato: comprare e rivendere non dà mai guadagno',!gain);
+ check('GDR mercato: vendere abbassa il prezzo',E("(()=>{const R=S.rpg;R.mkt.idx={};const a=rNew(R,'spada',1,0),b=rNew(R,'spada',1,0);R.inv.push(a,b);const p=rSell(R,a.id);return rSell(R,b.id)<p})()"));
+ check('GDR: oggetto in uso non vendibile',E("rSell(S.rpg,S.rpg.eq.w)")===0);
+ const at0=E("rStats(S.rpg).atk");E("rForge(S.rpg,S.rpg.eq.w)");check('GDR fabbro: potenzia',E("rStats(S.rpg).atk")>at0);
+ E("rgDive(1);S.rpg.run.en=rEnemy(1,'lotta');rgFight();BF.en.hp=1;rgAtk();BF.fin(1)");await wait(1100);check('GDR: vittoria con oro ed esperienza',txt().includes('Nemico battuto')&&E("S.rpg.kills")==1&&E("S.rpg.run.r")==2);
+ E("S.rpg.run.en=rEnemy(1,'boss');rgFight();BF.en.hp=0;rgWin()");check('GDR: il boss apre il piano 2',E("S.rpg.max")==2&&!E("S.rpg.run"));
+ E("rgDive(2);S.rpg.run.en=rEnemy(2,'lotta');rgFight();rgDead()");check('GDR: sconfitta, tieni oggetti e piani',txt().includes('Ti risvegli')&&E("S.rpg.max")==2&&E("!!rEq(S.rpg).w"));
+ check('GDR: salvato sul telefono',JSON.parse(w.localStorage.getItem('p18_S')).rpg.max==2);
  E("home()");check('Nessun errore JavaScript',errs.length==0);if(errs.length)console.log(errs);
  console.log(`\n${ok} superati, ${ko} falliti`);process.exit(ko?1:0);
 })();
