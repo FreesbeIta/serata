@@ -41,7 +41,7 @@ function dunTerr(D,x,y,r,els){for(const t of D.tz){if(Math.hypot(t.x-x,t.y-y)>r+
   D.tz=D.tz.filter(t=>!t.dead)}
 
 /* Strada verso un punto: griglia di celle da 20, distanza da ogni cella. I nemici a terra la seguono quando un muro li separa da te. */
-function dunFlow(D,tx,ty){const C=18,R=Math.ceil(D.H/20),F=new Int16Array(C*R).fill(-1),bl=D.gk===D.n+'/'+D.H?D.gb:null;let B=bl;
+function dunFlow(D,tx,ty){const C=Math.ceil(DW/20),R=Math.ceil(D.H/20),F=new Int16Array(C*R).fill(-1),bl=D.gk===D.n+'/'+D.H?D.gb:null;let B=bl;
   if(!B){B=new Uint8Array(C*R);for(let j=0;j<R;j++)for(let i=0;i<C;i++){const x=i*20+10,y=j*20+10;if(x<WM+8||x>DW-WM-8||y<WT+4||y>D.H-WB-6||dunIn(x,y,D.obs,10)||dunIn(x,y,D.pit,8))B[j*C+i]=1}D.gb=B;D.gk=D.n+'/'+D.H}
   const q=[Math.max(0,Math.min(R-1,Math.floor(ty/20)))*C+Math.max(0,Math.min(C-1,Math.floor(tx/20)))];F[q[0]]=0;for(let h=0;h<q.length;h++){const c=q[h],i=c%C,j=(c-i)/C;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b,k=y*C+x;if(x<0||y<0||x>=C||y>=R||F[k]>=0||B[k])continue;F[k]=F[c]+1;q.push(k)}}
   return {F,C,R}}
@@ -152,3 +152,58 @@ const dunRndE=(n,mx)=>pick(Object.keys(DEN).filter(k=>DEN[k].from<=n&&DEN[k].cos
 /* totem: fermi, evocano nemici finché non li abbatti */
 DEN.totem={e:'🗿',ai:'totem',r:17,hp:62,spd:0,dmg:8,xp:9,c:5,from:99,cost:3,col:'#c9a36a'};
 DAI.totem=(D,e)=>{if(e.t<=.6)e.tel=4;if(e.t<=0){e.tel=0;e.t=4.6;if(D.en.length<11){const m=dunMk(D,dunRndE(D.n,2),e.x+dR(-24,24),e.y+30);m.sp=.5;m.aw=1;D.en.push(m)}}};
+
+/* ---------- Forme delle stanze: larghezza e altezza in schermi, masse di muro, dove si entra e dove stanno le porte ---------- */
+const DSH={
+ sala:{n:'Sala',w:1,h:1},
+ corridoio:{n:'Corridoio',w:1,h:1.9},
+ salone:{n:'Salone',w:1.7,h:1},
+ piazza:{n:'Piazza',w:1.55,h:1.4},
+ elle:{n:'Gomito',w:1.6,h:1.45,sx:.24,m:(W,H)=>[[W*.5,H*.42,W*.5,H*.58]]},
+ zeta:{n:'Zeta',w:1.6,h:1.6,sx:.26,d:[.52,.97],m:(W,H)=>[[0,WT,W*.46,H*.36],[W*.55,H*.62,W*.45,H*.38]]},
+ croce:{n:'Crocevia',w:1.7,h:1.5,d:[.27,.73],m:(W,H)=>[[0,WT,W*.25,H*.28],[W*.75,WT,W*.25,H*.28],[0,H*.68,W*.25,H*.32],[W*.75,H*.68,W*.25,H*.32]]},
+ anello:{n:'Anello',w:1.5,h:1.35,m:(W,H)=>[[W*.31,H*.32,W*.38,H*.36]]},
+ clessidra:{n:'Clessidra',w:1.35,h:1.5,m:(W,H)=>[[0,H*.38,W*.33,H*.24],[W*.67,H*.38,W*.33,H*.24]]},
+ gallerie:{n:'Gallerie',w:1.7,h:1.3,m:(W,H)=>[[W*.29,H*.2,W*.09,H*.22],[W*.29,H*.56,W*.09,H*.2],[W*.62,H*.2,W*.09,H*.22],[W*.62,H*.56,W*.09,H*.2]]},
+ serpente:{n:'Serpente',w:1.2,h:1.9,m:(W,H)=>[[0,H*.24,W*.68,38],[W*.32,H*.44,W*.68,38],[0,H*.64,W*.68,38]]},
+ ottagono:{n:'Ottagono',w:1.5,h:1.3,d:[.2,.8],m:(W,H)=>[[0,WT,64,110],[64,WT,34,56],[W-64,WT,64,110],[W-98,WT,34,56],[0,H-150,64,150],[64,H-100,34,100],[W-64,H-150,64,150],[W-98,H-100,34,100]]},
+ due:{n:'Due camere',w:1.4,h:1.6,m:(W,H)=>[[0,H*.45,W*.38,46],[W*.62,H*.45,W*.38,46]]},
+ caverna:{n:'Caverna',w:1.45,h:1.6,m:(W,H)=>{const o=[];for(let i=0;i<5;i++){const y=H*(.2+i*.13),a=W*(.06+Math.random()*.2),b=W*(.06+Math.random()*.2);o.push([0,y,a,H*.13],[W-b,y,b,H*.13])}return o}}
+};
+function dunShapeFor(D,n,kd){const K=Object.keys(DSH).filter(k=>k!=D.lsh&&k!=D.lsh2&&(kd!='orda'||/salone|piazza|anello|ottagono|croce/.test(k))),k=n==2&&D.lsh!='salone'&&D.lsh!='corridoio'?pick(['salone','corridoio']):pick(K);D.lsh2=D.lsh;D.lsh=k;return DSH[k]}
+/* costruisce la stanza e controlla che porte e centro siano raggiungibili: se no riprova */
+function dunBuild(D,n,sh,sx,kd){const H=D.H,ov=(a,b,g)=>a[0]-g<b[0]+b[2]&&a[0]+a[2]+g>b[0]&&a[1]-g<b[1]+b[3]&&a[1]+a[3]+g>b[1],y0=H-WB-26;D.rf=null;
+  for(let q=0;q<14;q++){D.gk=null;if(kd=='orda'){D.obs=[];D.pit=[];D.spk=[];D.tz=[]}else dunMap(D,n);const m=(sh.m?sh.m(DW,H):[]).map(b=>{const c=b.map(Math.round);if(c[0]<=0){c[2]+=c[0];c[0]=0}c.push(1);return c});
+    if(m.length||DW>VW)D.pit=D.pit.filter(b=>b[2]<DW-60);const st=[sx-40,y0-50,80,80],free=b=>!m.some(o=>ov(b,o,20))&&!ov(b,st,0);
+    D.obs=D.obs.filter(free).concat(m);D.pit=D.pit.filter(free);D.spk=D.spk.filter(s=>free(s.b));D.tz=D.tz.filter(t=>free([t.x-t.rx,t.y-t.ry,t.rx*2,t.ry*2]));for(const t of D.tz)if(t.to&&!D.tz.includes(t.to))t.dead=1;D.tz=D.tz.filter(t=>!t.dead);
+    if(D.pit.some(b=>b[2]>DW-60)){D.rf=null;return}
+    const f=dunFlow(D,sx,y0),ds=dunDX(3,sh);if(ds.every(x=>f.F[2*f.C+Math.floor(x/20)]>=0||f.F[3*f.C+Math.floor(x/20)]>=0)){D.rf=f;return}}
+  D.gk=null;D.obs=[];D.pit=[];D.spk=[];D.tz=[]}
+const dunDX=(c,sh)=>{const [a,b]=sh.d||[.04,.96];return Array.from({length:c},(_,i)=>Math.round(DW*(a+(b-a)*(c==1?.5:c==2?.25+i*.5:.17+i*.33))))};
+
+/* ---------- Mappa del piano: cinque file di stanze collegate, il boss in cima ---------- */
+function dunGen(f){const pr=pick([[1,3],[2]]),rows=[[{k:'lotta',to:[0,1,2]}]];
+  for(let r=1;r<4;r++){const u=[],pi=pr.includes(r)?Math.floor(Math.random()*3):-1;for(let i=0;i<3;i++){let k,g=0;do k=dunDoorK(null,i!=pi);while((u.includes(k)||i==pi&&!DPEACE[k])&&g++<60);u.push(k)}rows.push(u.map((k,i)=>({k,to:r==3?[0]:i==0?[0,1]:i==2?[1,2]:Math.random()<.5?[0,1,2]:pick([[0,2],[0,1],[1,2]])})))}
+  rows.push([{k:'boss',to:[0]}]);return {f,rows}}
+function dunDoors(D,n,kind,sh){const f=Math.floor((n-1)/5),r=(n-1)%5;if(!D.map||D.map.f!==f){D.map=dunGen(f);if(r==0)D.mi=0}const row=D.map.rows[r],me=row[Math.min(row.length-1,D.mi||0)];D.mi=row.indexOf(me);
+  if(r==4)return [{x:dunDX(1,sh)[0],k:'lotta',i:0}];const X=dunDX(me.to.length,sh);return me.to.map((i,j)=>{let k=D.map.rows[r+1][i].k;if(DPEACE[kind]&&DPEACE[k])k=D.map.rows[r+1][i].k='lotta';return {x:X[j],k,i}})}
+
+/* ---------- Grimorio: magie da sbloccare fondendo essenze ---------- */
+const dunCd=(P,x)=>{P.scd=Math.max(0,P.scd-x);P.sc2=Math.max(0,P.sc2-x)};
+const DEB=[['ombra','fuoco'],['gelo','fulmine'],['veleno','vento'],['fuoco','fulmine'],['ombra','vento']],DFC=4;
+function dunEss(D,x,y,c){D.es=D.es||{};for(let i=0;i<c;i++){const k=Math.random()<.6?pick(DEB[Math.floor((D.n-1)/5)%DEB.length]):pick(Object.keys(DEL));D.es[k]=(D.es[k]||0)+1;D.fx.push({k:'ess',x,y,vx:dR(-110,110),vy:dR(-170,-60),t:1.1,c:DEL[k].c})}}
+/* la terza magia: il primo incrocio di elementi diverso dalle due di partenza */
+function dunCombo(a,b){const A=a.split('+'),B=b.split('+');for(const p of [A[0],A[1]])for(const q of [B[1],B[0]]){const k=dunSK(p,q);if(k!=a&&k!=b)return k}return null}
+/* elementi in gioco: quello inciso sull'arma e quello della prima magia */
+function dunElOf(M,w,rel){const en=(M.en||{})[w]||(M.el||['fuoco','gelo'])[0];if(rel)return [en,rel[1]];if(M.s1){const a=M.s1.split('+');return [en,a.find(k=>k!=en)||a[0]]}return [en,(M.el||['fuoco','gelo'])[1]]}
+/* porta i vecchi salvataggi al grimorio: chi usava già un mix lo tiene */
+function dunMig(M){M.es=M.es||{};M.en=M.en||{};M.wt=M.wt||{};M.wr=M.wr||{};M.wc=M.wc||{};M.rn=M.rn||{};M.seen=M.seen||{};M.look=M.look||{};
+  if(!M.gr){M.gr={};for(const k in M.sx)if(DSP[k])M.gr[k]=1;M.gr[dunSK(M.el[0],M.el[1])]=1;M.s1=dunSK(M.el[0],M.el[1])}
+  for(const k in M.els)M.gr[k+'+'+k]=1;if(!M.gr[M.s1])M.s1=Object.keys(M.gr)[0];if(!M.s2||!M.gr[M.s2]||M.s2==M.s1)M.s2=Object.keys(M.gr).find(k=>k!=M.s1)||null}
+function dunFuse2(M,k){const [a,b]=k.split('+');if(M.gr[k]||!M.els[a]||!M.els[b]||(M.es[a]||0)<DFC||(M.es[b]||0)<DFC)return false;M.es[a]-=DFC;M.es[b]-=DFC;M.gr[k]=1;M.seen[k]=1;return true}
+
+/* ---------- Personalizzazione: origine dell'eroe, tempra e rune delle armi ---------- */
+const DOR={guerriero:['🛡️','Guerriero','+20 vita, +6% danni',P=>{P.max+=20;P.dm*=1.06}],mago:['🧙','Mago','+20% danni delle magie, ricarica +10%',P=>{P.mg*=1.2;P.cdr*=1.1}],ladro:['🗝️','Ladro','+8% critico, +25% monete',P=>{P.crit+=.08;P.coin+=.25}],ramingo:['🏹','Ramingo','+10% movimento, scatto più rapido',P=>{P.spd*=1.1;P.dmax*=.85}]};
+const DRU={ampia:['📏','Ampia','+20% raggio, in mischia e nelle esplosioni; +15% danni alle altre',(P,W)=>W.melee||W.lob?P.area*=1.2:P.dm*=1.15],rapida:['💨','Rapida','+18% velocità d\'attacco, −6% danni',P=>{P.as*=1.18;P.dm*=.94}],pesante:['⚓','Pesante','+25% danni e spinta, −12% velocità',P=>{P.dm*=1.25;P.as*=.88;P.kbm*=1.4}],sete:['🩸','Assetata','ogni colpo ti cura un po\'',P=>P.lst=.45],critica:['🎯','Affilata','+12% critico',P=>P.crit+=.12],arcana:['🔮','Arcana','ogni terzo colpo accorcia le magie di mezzo secondo',P=>P.rar=1]};
+const DRP=140,dunTP=u=>60+u*70;
+function dunCustom(P,M,w){const W=DWP[w],o=DOR[M.or||'guerriero'];if(M.lv)o[3](P);P.dm*=1+.06*((M.wt||{})[w]||0);P.kbm=P.kbm||1;const r=(M.wr||{})[w];if(r&&DRU[r])DRU[r][3](P,W);P.bt=(M.wc||{})[w]||null}

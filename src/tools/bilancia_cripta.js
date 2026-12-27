@@ -11,7 +11,7 @@ function jump(D){const P=D.p;
     if(P.dcd<=0&&!dunIn(lx,ly,D.pit,4)&&!dunIn(lx,ly,D.obs,10)&&lx>24&&lx<DW-24&&ly>WT+16&&ly<D.H-WB-16)dunDash(D);else{D.jx=D.jy=0;if(Math.random()<.25){const a=Math.random()*6.28;D._j=.35;D._jx=Math.cos(a);D._jy=Math.sin(a)}}}}}
 function bot(D,sk){const P=D.p,W=DWP[P.w];let vx=0,vy=0,thr=0;
   if(D.clear){const h=D.pk[0],it=D.it.find(i=>!i.used&&(i.k!='shop'||D.coins>=i.c&&(i.g!='cura'||P.hp<P.max*.7))),sc=k=>k=='prova'?-1:k=='boss'?9:k=='fonte'?(P.hp<P.max*.55?8:0):k=='elite'?(P.hp>P.max*.6?6:1):k=='bottega'?(D.coins>40?5:1):k=='tesoro'?4:3,dr=D.doors.slice().sort((a,b)=>sc(b.k)-sc(a.k))[0];
-    const tx=h?h.x:it?it.x:dr.x,ty=h?h.y:it?it.y:-20,d=Math.hypot(tx-P.x,ty-P.y)||1;D.jx=(tx-P.x)/d;D.jy=(ty-P.y)/d;if(D.obs.length+D.pit.length&&P.y>70){if(!D._f||D.t-D._ft>.5||D._fc!==D.n){D._f=dunFlow(D,tx,Math.max(44,ty));D._ft=D.t;D._fc=D.n}const w=dunWay(D._f,P.x,P.y);if(w){D.jx=w[0];D.jy=w[1]}}unstick(D);jump(D);D._c=(D._c||0)+.033;if(D._c>14){D.next=true;D.nk=dr.k;D._c=0}return}D._c=0;
+    const tx=h?h.x:it?it.x:dr.x,ty=h?h.y:it?it.y:-20,d=Math.hypot(tx-P.x,ty-P.y)||1;D.jx=(tx-P.x)/d;D.jy=(ty-P.y)/d;if(D.obs.length+D.pit.length&&P.y>70){if(!D._f||D.t-D._ft>.5||D._fc!==D.n){D._f=dunFlow(D,tx,Math.max(44,ty));D._ft=D.t;D._fc=D.n}const w=dunWay(D._f,P.x,P.y);if(w){D.jx=w[0];D.jy=w[1]}}unstick(D);jump(D);D._c=(D._c||0)+.033;if(D._c>14){D.next=true;D.nk=dr.k;D.mi=dr.i;D._c=0}return}D._c=0;
   for(const e of D.en){if(e.sp>0)continue;const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1,safe=(e.ai=='bomb'?e.st?95:W.melee?0:110:e.ai=='charge'&&e.st>0?150:W.melee?0:W.life&&W.life<1?60:95)+e.r;if(e.tel==2&&e.t<.6){const s=(dx*-e.cy+dy*e.cx)>=0?1:-1;if(Math.abs(dx*e.cy-dy*e.cx)<30){vx+=-e.cy*s*2.5;vy+=e.cx*s*2.5;thr+=1}}if(d<safe){const k=(safe-d)/safe*2;vx+=dx/d*k;vy+=dy/d*k;thr+=k}
     if(e.ai=='charge'&&e.st>=1||e.at=='charge'&&e.st>=1){const px=-e.cy,py=e.cx,s=(dx*px+dy*py)>0?1:-1;if(Math.abs(dx*px+dy*py)<40){vx+=px*s*2;vy+=py*s*2;thr+=1}}}
   for(const m of D.mt){const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy)||1;if(m.t<.7&&d<m.r+22){vx+=dx/d*2.5;vy+=dy/d*2.5;thr+=2}}
@@ -27,12 +27,12 @@ function bot(D,sk){const P=D.p,W=DWP[P.w];let vx=0,vy=0,thr=0;
   if(W.still&&P.acd<=0&&near>45&&D.en.some(e=>e.sp<=0&&Math.hypot(e.x-P.x,e.y-P.y)<270&&dunLos(P,e,D.obs))){D.jx=D.jy=0} // si ferma un attimo per tirare, come farebbe una persona
   unstick(D);
   if(near<26&&Math.random()<sk)dunDash(D);
-  const nl=D.en.filter(e=>e.sp<=0).length;if(P.ult>=1&&(nl>=3||D.boss)&&(!/m|g/.test(W.cls)||D.en.some(e=>Math.hypot(e.x-P.x,e.y-P.y)<95)))dunUlt(D);if(P.scd<=0&&(nl>=2||D.boss&&nl))dunSpell(D);
+  const nl=D.en.filter(e=>e.sp<=0).length;if(P.ult>=1&&(nl>=3||D.boss)&&(!/m|g/.test(W.cls)||D.en.some(e=>Math.hypot(e.x-P.x,e.y-P.y)<95)))dunUlt(D);if(nl>=2||D.boss&&nl){if(P.scd<=0)dunSpell(D);if(P.sc2<=0)dunSpell(D,1)}
   jump(D)}
 function game(w,sk,up){const M=Object.assign({wx:{}},up||{}),D=dunNew(M,{n:1,hp:null,w,lv:1,xp:0,pk:[]},600);let t=0,rt=0;const times=[];
   while(!D.dead&&t<3600&&D.n<80){bot(D,sk);dunStep(D,.033);t+=.033;rt+=.033;if(D.pick)while(D.pick){const f=D.pick.findIndex(k=>DPK[k][5]);if(f>=0)D.fus=(D.fus||0)+1;dunTake(D,f>=0?f:Math.floor(Math.random()*D.pick.length))};while(D.loot.length){const g=D.loot[0];dunLoot(D,g.ar?!M.arw:dunGV(g)>dunGV((M.gear||{})[g.s]))}if(D.next){times.push(rt);rt=0;D.n++;dunRoom(D)}if(rt>240){D.gaveup=1;break}}
   return {n:D.n-1,lv:D.p.lv,rx:D.st_rx||0,fu:D.fus||0,pf:D.perf||0,vo:D.falls||0,coins:D.coins,t,stall:!!D.gaveup,avg:times.length?times.reduce((a,b)=>a+b,0)/times.length:0}}
-this.ALL=Object.keys(DSP).map(k=>k.split('+'));this.game=game;this.WK=Object.keys(DWP);`,c);
+this.ALL=Object.keys(DSP).map(k=>k.split('+'));this.dbg=()=>DW;this.game=game;this.WK=Object.keys(DWP);`,c);
 c.beep=undefined;
 const med=a=>a.sort((x,y)=>x-y)[a.length>>1];
 const EL=c.ALL||[['fuoco','gelo'],['fuoco','fuoco'],['gelo','gelo'],['fulmine','fulmine'],['veleno','veleno'],['fulmine','fuoco'],['fuoco','veleno'],['fulmine','gelo'],['gelo','veleno'],['fulmine','veleno']];

@@ -15,6 +15,7 @@ Live: https://freesbeita.github.io/serata/
 - `js/cubetto.js` – 🧊 Cubetto: puzzle a livelli infiniti. Ogni livello è generato da un seme fisso (uguale su ogni telefono) e verificato con una ricerca in ampiezza che calcola le mosse minime per le 3 stelle. Un mondo nuovo ogni 8 livelli (limoni, buchi, birra, portali, frecce, poi tutto insieme). Progressi in `S.cub`.
 - `sw.js` – service worker per l'uso offline (cambiare `CACHE` a ogni rilascio)
 - `js/cripta-magie.js` – mappe a pezzi, terreni, 6 elementi e 21 magie, fusioni, artefatti, set; `js/cripta-effetti.js` ne è il disegno.
+- `js/cripta-persona.js` – grimorio, incantesimi e rune sulle armi, aspetto dell'eroe, mappa del piano. Le forme delle stanze (`DSH`) stanno in `cripta-magie.js`.
 - `js/cripta-nemici.js` – nemici e boss dei Sotterranei disegnati a mano (`DFX`, `DFB`). `js/cripta-disegno.js` – ambienti, luci, eroe ed effetti.
 - `js/cripta.js` – 🗡️ Sotterranei: azione in tempo reale. `dunStep` è logica pura (ondate, voragini, barili, abilità speciali).
 - `js/cripta-disegno.js` – il disegno su canvas in stile 2D con profondità: fondale per stanza, armi disegnate a mano, effetti. Progressi in `S.dun`. Equilibrio: `tools/bilancia_cripta.js`
