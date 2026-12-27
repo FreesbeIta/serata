@@ -9,7 +9,7 @@ const dCol=(h,k)=>{const n=parseInt(h.slice(1),16),f=c=>Math.max(0,Math.min(255,
 function dunRR(x,a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)}
 const dEl=(x,a,b,rx,ry)=>{x.beginPath();x.ellipse(a,b,Math.max(.1,rx),Math.max(.1,ry),0,0,7);x.fill()};
 const dCi=(x,a,b,r)=>{x.beginPath();x.arc(a,b,Math.max(.1,r),0,7);x.fill()};
-const dTorch=D=>{const L=[24,DW-24];for(let a=104;a<DW-70;a+=84)L.push(a);for(const d of D.doors)L.push(d.x-DG-22,d.x+DG+22);const o=[];for(const a of L)if(a>16&&a<DW-16&&D.doors.every(d=>Math.abs(d.x-a)>DG+16)&&!o.some(b=>Math.abs(b-a)<62)&&!D.obs.some(m=>m[4]&&m[1]<=WT+2&&a>m[0]-8&&a<m[0]+m[2]+8))o.push(a);return o};
+const dTorch=D=>{if(D.dark>.5||D.inc&&!D.inc.end)return [];const L=[24,DW-24];for(let a=104;a<DW-70;a+=84)L.push(a);for(const d of D.doors)L.push(d.x-DG-22,d.x+DG+22);const o=[];for(const a of L)if(a>16&&a<DW-16&&D.doors.every(d=>Math.abs(d.x-a)>DG+16)&&!o.some(b=>Math.abs(b-a)<62)&&!D.obs.some(m=>m[4]&&m[1]<=WT+2&&a>m[0]-8&&a<m[0]+m[2]+8))o.push(a);return o};
 const dBio=D=>DBIO[Math.floor((D.n-1)/5)%DBIO.length];
 
 /* Le armi, disegnate con l'impugnatura nell'origine e la punta verso destra */
@@ -157,9 +157,9 @@ function dunFoe(x,D,e){
 }
 /* Buio con le luci: si dipinge a un quarto della grandezza e si cancella dove c'è luce */
 function dunLight(x,D){if(typeof document=='undefined')return;const H=D.H,P=D.p,A=DAMB[dZi(D)],T=D.t;let c=D.lc;if(!c||c.height!==Math.ceil(H/4)||c.width!==DW/4){c=D.lc=document.createElement('canvas');c.width=DW/4;c.height=Math.ceil(H/4);D.lx=c.getContext('2d')}const l=D.lx;if(!l)return;
-  l.setTransform(.25,0,0,.25,0,0);l.globalCompositeOperation='source-over';l.clearRect(0,0,DW,H);l.fillStyle=`rgba(5,3,16,${A[0]-(D.clear?.12:0)})`;l.fillRect(0,0,DW,H);l.globalCompositeOperation='destination-out';
-  const L=(a,b,r,k)=>dLit(l,'#ffffff',a,b,r,k);L(P.x,P.y-6,190,1);L(P.x,P.y-6,95,.8);for(const t of dTorch(D))L(t,WT-6,92+Math.sin(T*5+t)*4,.95);
-  for(const s of D.sh)L(s.x,s.y,40,.7);for(const b of D.eb)L(b.x,b.y,34,.8);for(const z of D.zn)L(z.x,z.y,z.r*1.7,.9);for(const m of D.lob)L(m.tx,m.ty,m.r*1.3,.5);for(const m of D.mt)L(m.x,m.y,m.r*1.5,.7);for(const e of D.en)L(e.x,e.y,e.k=='boss'?120:42,e.sp>0?.3:.55);for(const it of D.it)if(!it.used)L(it.x,it.y,85,.9);for(const h of D.pk)L(h.x,h.y,44,.8);for(const q of D.pl)L(q.x,q.y,75,.6);for(const t of D.trp||[])if(t.on||t.k=='laser'||t.k=='sega')L(t.x+(t.k=='fiamma'?Math.cos(t.a)*50:0),t.y+(t.k=='fiamma'?Math.sin(t.a)*50:0),t.on?120:52,.75);for(const t of D.tz)if(t.k=='lava'||t.k=='portale'||t.ele>0)L(t.x,t.y,t.rx*2.4,.9);for(const q of D.tor)L(q.x,q.y-10,q.fire?130:95,.9);for(const q of D.bh)L(q.x,q.y,110,.7);for(const m of D.mg)if(m.k!='eclissi')L(m.x,m.y,m.v?110:190,.8);for(const q of D.cl)L(q.x,q.y,80,.7);for(const q of D.al)L(q.x,q.y,50,.8);if(D.aur)L(P.x,P.y,170,.8);for(const b of D.br)if(b.k!='cassa')L(b.x,b.y,42,.6);
+  l.setTransform(.25,0,0,.25,0,0);l.globalCompositeOperation='source-over';l.clearRect(0,0,DW,H);l.fillStyle=`rgba(5,3,16,${dDarkA(D,A[0])})`;l.fillRect(0,0,DW,H);l.globalCompositeOperation='destination-out';
+  const L=(a,b,r,k)=>dLit(l,'#ffffff',a,b,r,k);const dk=D.dark||0;L(P.x,P.y-6,190-82*dk,1);L(P.x,P.y-6,95-25*dk,.8);if(D.inc)for(const c of D.inc.L)if(c.on)L(c.x,c.y-10,150,1);for(const t of dTorch(D))L(t,WT-6,92+Math.sin(T*5+t)*4,.95);
+  for(const s of D.sh)L(s.x,s.y,40,.7);for(const b of D.eb)L(b.x,b.y,34,.8);for(const z of D.zn)L(z.x,z.y,z.r*1.7,.9);for(const m of D.lob)L(m.tx,m.ty,m.r*1.3,.5);for(const m of D.mt)L(m.x,m.y,m.r*1.5,.7);for(const e of D.en)L(e.x,e.y,e.k=='boss'?120:42,(e.sp>0?.3:.55)*(e.tel?1:1-.7*dk));for(const it of D.it)if(!it.used)L(it.x,it.y,85,.9);for(const h of D.pk)L(h.x,h.y,44,.8);for(const q of D.pl)L(q.x,q.y,75,.6);for(const t of D.trp||[])if(t.on||t.k=='laser'||t.k=='sega')L(t.x+(t.k=='fiamma'?Math.cos(t.a)*50:0),t.y+(t.k=='fiamma'?Math.sin(t.a)*50:0),t.on?120:52,.75);for(const t of D.tz)if(t.k=='lava'||t.k=='portale'||t.ele>0)L(t.x,t.y,t.rx*2.4,.9);for(const q of D.tor)L(q.x,q.y-10,q.fire?130:95,.9);for(const q of D.bh)L(q.x,q.y,110,.7);for(const m of D.mg)if(m.k!='eclissi')L(m.x,m.y,m.v?110:190,.8);for(const q of D.cl)L(q.x,q.y,80,.7);for(const q of D.al)L(q.x,q.y,50,.8);if(D.aur)L(P.x,P.y,170,.8);for(const b of D.br)if(b.k!='cassa')L(b.x,b.y,42,.6);
   if(D.door>0)for(const d of D.doors)L(d.x,WT+16,130,D.door);for(const f of D.fx)if(f.k=='bo'||f.k=='nv'||f.k=='lt')L(f.x,f.y,(f.r||60)*2.2,Math.min(1,f.t*4));
   x.imageSmoothingEnabled=true;x.drawImage(c,0,0,DW,H);
   x.globalCompositeOperation='lighter';for(const t of dTorch(D))dLit(x,A[1],t,WT-10,78+Math.sin(T*5+t)*4,.3);
@@ -193,7 +193,7 @@ function dunDraw(D){
     if(o<1){x.strokeStyle='#8a8fa3';x.lineWidth=3;x.beginPath();for(let i=0;i<5;i++){const bx=dx+8+i*(DG*2-16)/4;x.moveTo(bx,7);x.lineTo(bx,7+(WT-8)*(1-o))}x.stroke()}
   }
   for(const tx of dTorch(D)){const f=1+.18*Math.sin(T*17+tx);x.fillStyle='rgba(255,160,40,.16)';dCi(x,tx,WT-19,16*f);x.fillStyle='#ff9f1c';dEl(x,tx,WT-20,4*f,7.5*f);x.fillStyle='#ffe08a';dEl(x,tx,WT-18.5,2,4)}
-  dunLand(x,D);dunGround(x,D);dunTrapGround(x,D);dunScGround(x,D);
+  dunLand(x,D);dunGround(x,D);dunTrapGround(x,D);dunDread(x,D);dunScGround(x,D);
   /* luce morbida sotto eroe e nemici: si staccano dal pavimento */
   const hl=(u,v,r,c)=>{const g=x.createRadialGradient(u,v,2,u,v,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;dEl(x,u,v,r,r*.72)};if(!DLOW)for(const e of D.en)if(!(e.sp>0)&&e.x>cx0-60&&e.x<cx0+VW+60&&e.y>cy-60&&e.y<cy+V+60)hl(e.x,e.y+4,e.r*2.3,e.el?'rgba(255,214,110,.26)':'rgba(255,150,150,.2)');hl(P.x,P.y+5,46,'rgba(210,225,255,.3)');
   /* piattaforme sospese */
@@ -234,9 +234,10 @@ function dunDraw(D){
     x.fillStyle='rgba(0,0,0,.2)';for(let k=b[0]+10;k<b[0]+b[2]-4;k+=14)x.fillRect(k,b[1]+b[3]-hh+2,1.2,hh-4);x.fillStyle=B[2];dunRR(x,b[0],b[1]-hh,b[2],b[3],6);x.fill();x.fillStyle=dCol(B[2],.28);dunRR(x,b[0]+3,b[1]-hh+3,b[2]-6,5,3);x.fill();x.strokeStyle=dCol(B[2],-.3);x.lineWidth=1;dunRR(x,b[0]+.5,b[1]-hh+.5,b[2]-1,b[3]-1,6);x.stroke();dunSkin(x,b,B,dZi(D),T,D)}]);
   for(const b of D.br)L.push([b.y+9,()=>dunObj(x,b,T,()=>{if(b.k=='cassa'){dunRR(x,b.x-12,b.y-11,24,22,2);dFS(x,'#8a5c2e',1.6);x.fillStyle='#b07c44';x.fillRect(b.x-12,b.y-13,24,6);x.strokeStyle='#5a3a1a';x.lineWidth=2.4;x.beginPath();x.moveTo(b.x-10,b.y-5);x.lineTo(b.x+10,b.y+9);x.moveTo(b.x+10,b.y-5);x.lineTo(b.x-10,b.y+9);x.stroke();return}
     const c=b.k=='gelo'?['#3f7fa8','#bfeaff']:b.k=='veleno'?['#3f6a2a','#a6f05a']:['#8a3a1f','#ffb02e'],hot=.5+.5*Math.sin(T*4+b.x);dLit(x,c[1],b.x,b.y-4,25,.25+.15*hot);dunRR(x,b.x-10,b.y-15,20,25,5);dFS(x,c[0],1.6);x.fillStyle='rgba(0,0,0,.4)';x.fillRect(b.x-10,b.y-9,20,2.5);x.fillRect(b.x-10,b.y+3,20,2.5);x.fillStyle=dCol(c[0],.35);dEl(x,b.x,b.y-15,10,4);x.fillStyle=c[1];if(b.k=='gelo'){x.save();x.translate(b.x,b.y-2);dStar(x,6,5.5,2,0);x.fill();x.restore()}else if(b.k=='veleno'){dCi(x,b.x-2,b.y-2,3);dCi(x,b.x+3,b.y-4,2);dCi(x,b.x+2,b.y+1,1.6)}else{x.beginPath();x.moveTo(b.x,b.y-8);x.quadraticCurveTo(b.x+6,b.y-1,b.x,b.y+2);x.quadraticCurveTo(b.x-6,b.y-1,b.x,b.y-8);x.fill()}if(b.fuse>=0&&Math.sin(T*(b.fuse<.35?34:18))>0){x.fillStyle='rgba(255,255,255,.7)';dunRR(x,b.x-10,b.y-19,20,29,4);x.fill()}})]);
-  for(const it of D.it)L.push([it.y+10,()=>{const u=it.used;x.fillStyle='rgba(0,0,0,.35)';dEl(x,it.x,it.y+12,22,7);
+  if(D.inc)for(const c of D.inc.L)L.push([c.y+8,()=>dunCandle(x,c,T)]);
+  for(const it of D.it)if(!it.gone)L.push([it.y+10,()=>{if(it.k=='pag')return dunSheetDraw(x,it,T);const u=it.used;x.fillStyle='rgba(0,0,0,.35)';dEl(x,it.x,it.y+12,22,7);
     if(it.k=='chest'){x.fillStyle='#7a4f24';dunRR(x,it.x-17,it.y-8,34,20,3);x.fill();x.fillStyle='#ffc933';x.fillRect(it.x-17,it.y-1,34,3);x.fillRect(it.x-3,it.y-4,6,9);
-      x.save();x.translate(it.x,it.y-8);if(u){x.rotate(-.5);x.translate(-6,-4)}x.fillStyle='#9a6a35';dunRR(x,-18,-11,36,12,5);x.fill();x.fillStyle='#ffc933';x.fillRect(-18,-3,36,2.5);x.restore();if(!u){x.fillStyle=`rgba(255,201,51,${.25+.15*Math.sin(T*5)})`;dCi(x,it.x,it.y-6,28)}}
+      x.save();x.translate(it.x,it.y-8);if(u){x.rotate(-.5);x.translate(-6,-4)}x.fillStyle='#9a6a35';dunRR(x,-18,-11,36,12,5);x.fill();x.fillStyle='#ffc933';x.fillRect(-18,-3,36,2.5);x.restore();if(it.tee>0){x.fillStyle='#fff8e6';for(let i=0;i<6;i++){const q=it.x-14+i*5;x.beginPath();x.moveTo(q,it.y-7);x.lineTo(q+2.4,it.y-7+6*it.tee);x.lineTo(q+4.8,it.y-7);x.fill()}}if(!u){x.fillStyle=`rgba(255,201,51,${.25+.15*Math.sin(T*5)})`;dCi(x,it.x,it.y-6,28)}}
     else if(it.k=='orb')dunOrb(x,it,T);
     else if(it.k=='font'){x.fillStyle='#6f7388';dEl(x,it.x,it.y+2,24,11);x.fillStyle='#4a4e63';dEl(x,it.x,it.y+5,24,9);x.fillStyle=u?'#3a4a5a':'#4fc3f7';dEl(x,it.x,it.y,19,7.5);
       if(!u){x.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<3;i++){const a=T*2+i*2.1;dCi(x,it.x+Math.cos(a)*10,it.y+Math.sin(a)*3,1.6)}x.fillStyle='#8fe0ff';dEl(x,it.x,it.y-10-Math.abs(Math.sin(T*4))*4,3,6);x.fillStyle=`rgba(79,240,168,${.18+.1*Math.sin(T*4)})`;dCi(x,it.x,it.y-4,30)}}
@@ -263,7 +264,7 @@ function dunDraw(D){
   for(let i=0;i<P.orb;i++){const a=T*3.2+i*6.283/P.orb,ox=P.x+Math.cos(a)*42,oy=P.y+Math.sin(a)*42;L.push([oy+8,()=>{x.fillStyle='rgba(0,0,0,.3)';dEl(x,ox,oy+9,6,2.2);if(P.sun){dLit(x,'#ff8a2a',ox,oy-6,34,.8);x.save();x.translate(ox,oy-6);x.fillStyle='#ff9a2a';dStar(x,9,15,9,T*3);x.fill();x.restore();x.fillStyle='#ffe08a';dCi(x,ox,oy-6,8.5)}else{x.fillStyle='rgba(79,195,247,.35)';dCi(x,ox,oy-6,11);x.fillStyle='#8fe0ff';dCi(x,ox,oy-6,7)}x.fillStyle='#fff';dCi(x,ox-2,oy-8,2)}])}
   dunTall(x,D,L);dunTrapTall(x,D,L);if(P.ar)L.push([P.y+P.r+.5,()=>dunRelic(x,D)]);
   L.sort((a,b)=>a[0]-b[0]).forEach(o=>{if(o[0]>0&&o[0]<9000&&!o[2]&&(o[0]<cy-30||o[0]>cy+V+150))return;o[1]()});
-  dunLight(x,D);
+  dunLight(x,D);dunDarkFx(x,D);
   if(o>=1)for(const d of D.doors){const yy=WT+14+Math.sin(T*6)*2;x.font='19px serif';x.fillStyle='#fff';x.fillText(DDOOR[d.k][0],d.x,WT/2+3);x.font='700 13px system-ui';x.lineWidth=3;x.strokeStyle='rgba(0,0,0,.75)';x.strokeText('▲ '+DDOOR[d.k][1].split(':')[0],d.x,yy);x.fillStyle='#ffd24a';x.fillText('▲ '+DDOOR[d.k][1].split(':')[0],d.x,yy)}
   /* effetti sopra a tutto */
   for(const f of D.fx){if(f.k=='pz'){dunBit(x,f);continue}if(dunFxX(x,D,f))continue;
@@ -299,5 +300,6 @@ function dunDraw(D){
   dunMini(x,D,cx0,cy);dunIntro(x,D,V);
   if(D.dead){const k=Math.min(1,(D.dq||0)/1.2);x.fillStyle=`rgba(10,2,8,${.62*k})`;x.fillRect(0,0,VW,V);x.globalAlpha=k;x.fillStyle='#ff5a6a';x.font='700 40px Fredoka,system-ui';x.fillText('Sei caduto',VW/2,V*.34);x.globalAlpha=1}
   if(D.joy){x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=2;x.beginPath();x.arc(D.joy.ox,D.joy.oy,38,0,7);x.stroke();x.fillStyle='rgba(255,255,255,.3)';dCi(x,D.joy.x,D.joy.y,17)}
+  dunScareDraw(x,D,V);
   if(D.fade>0){x.fillStyle=`rgba(5,3,10,${D.fade})`;x.fillRect(0,0,VW,V)}
 }

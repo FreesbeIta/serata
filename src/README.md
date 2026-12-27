@@ -21,6 +21,7 @@ Live: https://freesbeita.github.io/serata/
 - `js/cripta-fisica.js` – fisica degli oggetti: spinte, lanci, urti, colonne che crollano, muri crepati, molle.
 - `js/cripta-scatti.js` – i cinque scatti, gradi, anteprima. `js/cripta-pausa.js` – menu durante la discesa, carte dei talenti, confronto del bottino. `js/cripta-ambienti.js` – elementi grandi di ogni ambiente e aspetto delle armi temprate.
 - `js/cripta-tatto.js` – suoni dei colpi, zoom della telecamera, danno da contatto.
+- `js/cripta-horror.js` – incubo, blackout, mimi, suoni. `js/cripta-storia.js` – trama: pagine, cose restituite, finale, Diario.
 - `js/cripta-veste.js` – equipaggiamento disegnato addosso all'eroe e nelle icone.
 - `sw.js` + `js/main.js` – aggiornamento automatico: a ogni rilascio alzare insieme `CACHE` e `APPV`.
 - `js/cripta-trappole.js` – trappole, mostri di ogni ambiente, arene dei boss. `js/cripta-mostri.js` – luce e volume dei mostri, disegno delle trappole, minimappa.
