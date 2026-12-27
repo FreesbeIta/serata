@@ -464,3 +464,13 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 @media (min-width:840px){#app:has(.dmw){max-width:1120px}.dmw{display:grid;grid-template-columns:minmax(360px,1fr) minmax(0,1.35fr);gap:22px;align-items:start}.dml{position:sticky;top:12px}.dnv{margin-top:0}.sk{width:80px}.hsl,.hsr{width:80px}.sk i{width:66px;height:66px;font-size:31px}.orb b{width:58px;height:58px}#app:has(.dmw) .foot{max-width:42%;width:calc(42.5% - 22px);margin:0;pointer-events:none;background:none}#app:has(.dmw) .foot>*{pointer-events:auto}}
 @media (max-width:350px){.sk i{width:44px;height:44px}.orb b{width:40px;height:40px;font-size:19px}.orb{font-size:10.5px}}
 .dmb{position:relative}.dmb i{position:absolute;right:-3px;bottom:-4px;min-width:20px;height:20px;border-radius:10px;background:#ffc933;color:#201600;font:700 12.5px/20px system-ui}.dmb.nil{opacity:.35}.dmb.mix{animation:dmix .5s infinite alternate}.dbar.man,.dbar.man>div{flex-direction:row-reverse}.top #dm{font-size:20px}
+
+/* ---------- v24: comandi con etichetta, meno rumore ---------- */
+.dhd{display:block;font-size:13px;font-weight:500;color:var(--mut);line-height:1.2}
+.dbar{height:92px;padding:0 4px 12px 8px}.dbar button{position:relative;overflow:visible}
+.dbar button::after{content:attr(data-l);position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);font:600 11px system-ui;color:#cfc7ea;white-space:nowrap;max-width:66px;overflow:hidden;text-overflow:ellipsis}
+.dbar.man button::after{bottom:-17px}
+#ds img,#d2 img{width:46px;height:46px;display:block;margin:0 auto;pointer-events:none}
+.dult.rdy{animation:none;box-shadow:0 0 0 2px var(--ac2)}.ddash.mix,.dmb.mix{animation:none;box-shadow:0 0 0 3px #ff9aec}
+.gic{width:100%;height:100%;object-fit:contain;display:block}.dgi .re .gic{width:46px;height:46px}
+.ver{opacity:.65}

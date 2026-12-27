@@ -151,7 +151,7 @@ function home(keep){
   <h2 class="sect">🎮 Da solo</h2>
   <div class="sgrid">${SOLO.map(g=>`<button class="sgame${g.feat?' feat':''}${g.k=='cubetto'?' cub':g.k=='gdr'?' gdr':g.k=='cripta'?' dun':''}" onclick="soloIntro('${g.k}')"><b>${g.e}</b><span>${g.t}</span><small>${g.k=='cripta'&&!bestOf('cripta')?'Azione dal vivo: muoviti e combatti':g.k=='gdr'?(S.rpg?esc(S.rpg.name)+' · Liv. '+S.rpg.lv+' · Piano '+S.rpg.max:'Cresci, armati, scendi: GDR'):g.k=='cubetto'?(S.cub?'Livello '+S.cub.max+' · ⭐ '+cubTotal():'Livelli infiniti, si salva da solo'):bestOf(g.k)!=null?'Record '+bestOf(g.k)+' '+g.u:'Da provare'}</small></button>`).join('')}</div>
   ${hasSt?`<h2 class="sect">Questa serata</h2><section class="card"><div class="ch"><h2>🍺 Chi ha bevuto di più</h2></div>${board(S.drinks,'🍺')}<button class="btn gold" style="margin-top:12px" onclick="awardsPage()">🏆 Vedi i premi della serata</button></section>`:''}
-  <button class="link" onclick="S.sound=!S.sound;save();home(1)">${S.sound?'🔊 Suoni attivi (tocca per spegnere)':'🔇 Suoni spenti (tocca per accendere)'}</button>`});
+  <button class="link" onclick="S.sound=!S.sound;save();home(1)">${S.sound?'🔊 Suoni attivi (tocca per spegnere)':'🔇 Suoni spenti (tocca per accendere)'}</button><button class="link sm ver" onclick="updManual()">Versione ${typeof APPV=='undefined'?'':APPV} · cerca aggiornamenti</button>`});
 }
 function setSpice(l){S.spice=l;save();home(1);toast(SPICE[l].e+' Livello '+SPICE[l].t)}
 function addP(e){e.preventDefault();const v=$('#pn').value.trim().slice(0,16);if(!v)return;

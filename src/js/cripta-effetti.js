@@ -53,11 +53,11 @@ function dunRelic(x,D){const P=D.p,T=D.t,A=P.ar;if(!A)return;if(A=='gemella'){co
   const a=T*.9,u=P.x+Math.cos(a)*23,v=P.y-25+Math.sin(T*2.2)*3+Math.sin(a)*4,rd=!(P.art>0);dLit(x,A=='drago'?'#ff6a2a':A=='lanterna'?'#8fe6ff':'#ffb52e',u,v,rd?17:11,.55);x.globalAlpha=rd||A!='specchio'?1:.45;x.font='14px serif';x.fillStyle='#fff';x.fillText(DAR[A][0],u,v+1);x.globalAlpha=1}
 /* cornice a schermo: barra bassa, frecce verso chi è fuori vista, tempo dell'orda, ambiente */
 function dunView(x,D,cy,cx){const V=D.V,H=D.H,B=dBio(D),T=D.t;
-  x.fillStyle=dCol(B[1],-.2);x.fillRect(0,V-WB,VW,WB);x.fillStyle=dCol(B[1],.3);x.fillRect(0,V-WB,VW,3);
-  if(D.tint){x.globalAlpha=D.tint.t*.7;x.fillStyle=D.tint.c;x.fillRect(0,0,VW,V-WB);x.globalAlpha=1}
+  x.fillStyle='#120d22';x.fillRect(0,V-WB,VW,WB);
+  if(D.tint){x.globalAlpha=D.tint.t*.3;x.fillStyle=D.tint.c;x.fillRect(0,0,VW,V-WB);x.globalAlpha=1}
   /* frecce verso chi è fuori schermo e, a stanza vuota, verso le porte */
-  if(H>V||DW>VW){const arr=(wx,wy,c)=>{const px=wx-cx,py=wy-cy,L=14,Tp=16,Bt=V-WB-14;if(px>4&&px<VW-4&&py>WT*.4&&py<V-WB+6)return 0;const ax=Math.max(L,Math.min(VW-L,px)),ay=Math.max(Tp,Math.min(Bt,py)),a=Math.atan2(py-ay,px-ax),k=Math.sin(T*7)*2;x.save();x.translate(ax,ay);x.rotate(a);x.beginPath();x.moveTo(9+k,0);x.lineTo(-5+k,-9);x.lineTo(-5+k,9);x.closePath();x.fillStyle=c;x.fill();x.strokeStyle=DINK;x.lineWidth=2;x.stroke();x.restore();return 1};let n=0;
-    if(!D.clear){for(const e of D.en)if(n<6)n+=arr(e.x,e.y,e.el?'#ffc933':'#ff4a5e')}else for(const d of D.doors)arr(d.x,WT,'#ffd24a')}
+  if(H>V||DW>VW){const arr=(wx,wy,c)=>{const px=wx-cx,py=wy-cy,L=14,Tp=16,Bt=V-WB-14;if(px>4&&px<VW-4&&py>WT*.4&&py<V-WB+6)return 0;const ax=Math.max(L,Math.min(VW-L,px)),ay=Math.max(Tp,Math.min(Bt,py)),a=Math.atan2(py-ay,px-ax),k=Math.sin(T*7)*2;x.save();x.translate(ax,ay);x.rotate(a);x.beginPath();x.moveTo(7+k,0);x.lineTo(-4+k,-7);x.lineTo(-4+k,7);x.closePath();x.fillStyle=c;x.fill();x.strokeStyle=DINK;x.lineWidth=2;x.stroke();x.restore();return 1};let n=0;
+    if(!D.clear){const L=D.en.length>4?D.en.filter(e=>e.aw).slice(0,3):D.en;for(const e of L)if(n<4)n+=arr(e.x,e.y,e.el?'#ffc933':'#ff4a5e')}else for(const d of D.doors)arr(d.x,WT,'#ffd24a')}
   if(D.kind=='orda'&&!D.clear&&D.ot>0){const s=Math.ceil(D.ot);x.font='800 26px system-ui';x.lineWidth=4;x.strokeStyle='rgba(0,0,0,.7)';x.strokeText('⏳ '+s,VW/2,WT+26);x.fillStyle=s<6?'#ff6a5a':'#ffd24a';x.fillText('⏳ '+s,VW/2,WT+26)}}
 /* totem e sfere dell'altare */
 DFX.totem=(x,e,T,C)=>{const g=e.tel?'#ff5a3a':'#ffb02e';dPg(x,[[-13,16],[13,16],[10,8],[-10,8]],C('#5d4a34'));dPg(x,[[-11,9],[11,9],[12,-4],[-12,-4]],C('#a88455'));dPg(x,[[-12,-4],[12,-4],[10,-20],[-10,-20]],C('#c9a36a'));dPg(x,[[-16,-14],[-10,-17],[-10,-9]],C('#c23a3a'),1.4);dPg(x,[[16,-14],[10,-17],[10,-9]],C('#c23a3a'),1.4);dPg(x,[[-8,-20],[0,-28],[8,-20]],C('#3f8a6a'),1.5);x.fillStyle=g;x.fillRect(-7,-14,5,3.4);x.fillRect(2,-14,5,3.4);x.fillStyle=DINK;x.fillRect(-6,-8,12,2.4);x.fillRect(-6,0,4,3);x.fillRect(2,0,4,3);x.fillRect(-5,5,10,2);if(e.tel){x.fillStyle='rgba(255,90,40,.35)';dCi(x,0,-8,24)}};
