@@ -59,7 +59,7 @@ function dunPhys(D,dt){const P=D.p,H=D.H;
   /* l'eroe: cammina e sposta, scatta e calcia */
   if(D.fall<=0)for(const b of D.br){if(b.dead||b.fl>0||b.top>0)continue;const K=DPH[b.k],dx=b.x-P.x,dy=b.y-P.y,d=Math.hypot(dx,dy)||1,o=b.r+P.r-2-d;if(o<=0)continue;const nx=dx/d,ny=dy/d;
     if(b.k=='molla'){b.sq=1;P.x-=nx*o;P.y-=ny*o;P.dash=0;P.jq=null;P.vx=-nx*620;P.vy=-ny*620;P.boing=.28;dunSfx('da');continue}
-    if(P.dash>0&&b.kd!==P.did){b.kd=P.did;dunKick(D,b,Math.atan2(P.fy+ny*.35,P.fx+nx*.35),540,1);D.shake=Math.max(D.shake,.12);if(typeof vib=='function'&&!DMUTE&&!dunOp('novib'))vib(12);continue}
+    if(P.dash>0&&b.kd!==P.did){b.kd=P.did;dunKick(D,b,Math.atan2(P.fy+ny*.35,P.fx+nx*.35),P.sc=='toro'?980:540,1);D.shake=Math.max(D.shake,.12);if(typeof vib=='function'&&!DMUTE&&!dunOp('novib'))vib(12);continue}
     if(P.dash>0)continue;const h=K.fix?0:b.k=='palla'?.45:.75;b.x+=nx*o*h;b.y+=ny*o*h;P.x-=nx*o*(1-h);P.y-=ny*o*(1-h);if(!K.fix){const w=P.vx*nx+P.vy*ny;if(w>0){const u=b.vx*nx+b.vy*ny,t=w*(b.k=='palla'?.9:.6);if(u<t){b.vx+=nx*(t-u);b.vy+=ny*(t-u)}}dunPush(b,D.obs);b.x=Math.max(WM+b.r,Math.min(DW-WM-b.r,b.x));b.y=Math.max(WT+b.r-2,Math.min(H-WB-b.r,b.y))}}
   dunPush(P,D.obs);P.x=Math.max(WM+P.r,Math.min(DW-WM-P.r,P.x));
   /* nemici: colonne e molle li fermano, e chi vola via travolge gli altri */

@@ -19,6 +19,7 @@ Live: https://freesbeita.github.io/serata/
 - `js/cripta-tris.js` / `cripta-tris-disegno.js` – le 20 fusioni a tre elementi. `js/cripta-menu.js` – il menu: caselle attorno all'eroe, altare, fucina, anteprima delle magie.
 - `js/cripta-vita.js` – animazioni: pose e morti dei nemici, pose dell'eroe, entrata dei boss, arredi vivi, pelle dei muri.
 - `js/cripta-fisica.js` – fisica degli oggetti: spinte, lanci, urti, colonne che crollano, muri crepati, molle.
+- `js/cripta-scatti.js` – i cinque scatti, gradi, anteprima. `js/cripta-pausa.js` – menu durante la discesa, carte dei talenti, confronto del bottino. `js/cripta-ambienti.js` – elementi grandi di ogni ambiente e aspetto delle armi temprate.
 - `js/cripta-veste.js` – equipaggiamento disegnato addosso all'eroe e nelle icone.
 - `sw.js` + `js/main.js` – aggiornamento automatico: a ogni rilascio alzare insieme `CACHE` e `APPV`.
 - `js/cripta-trappole.js` – trappole, mostri di ogni ambiente, arene dei boss. `js/cripta-mostri.js` – luce e volume dei mostri, disegno delle trappole, minimappa.
