@@ -56,7 +56,7 @@ function dunView(x,D,cy,cx){const V=D.V,H=D.H,B=dBio(D),T=D.t;
   x.fillStyle='#120d22';x.fillRect(0,V-WB,VW,WB);
   if(D.tint){x.globalAlpha=D.tint.t*.3;x.fillStyle=D.tint.c;x.fillRect(0,0,VW,V-WB);x.globalAlpha=1}
   /* frecce verso chi è fuori schermo e, a stanza vuota, verso le porte */
-  if(H>V||DW>VW){const arr=(wx,wy,c)=>{const px=wx-cx,py=wy-cy,L=14,Tp=16,Bt=V-WB-14;if(px>4&&px<VW-4&&py>WT*.4&&py<V-WB+6)return 0;const ax=Math.max(L,Math.min(VW-L,px)),ay=Math.max(Tp,Math.min(Bt,py)),a=Math.atan2(py-ay,px-ax),k=Math.sin(T*7)*2;x.save();x.translate(ax,ay);x.rotate(a);x.beginPath();x.moveTo(7+k,0);x.lineTo(-4+k,-7);x.lineTo(-4+k,7);x.closePath();x.fillStyle=c;x.fill();x.strokeStyle=DINK;x.lineWidth=2;x.stroke();x.restore();return 1};let n=0;
+  if(H>V||DW>VW){const arr=(wx,wy,c)=>{const px=(wx-cx)*D.Z,py=(wy-cy)*D.Z,L=14,Tp=16,Bt=V-WB-14;if(px>4&&px<VW-4&&py>WT*.4&&py<V-WB+6)return 0;const ax=Math.max(L,Math.min(VW-L,px)),ay=Math.max(Tp,Math.min(Bt,py)),a=Math.atan2(py-ay,px-ax),k=Math.sin(T*7)*2;x.save();x.translate(ax,ay);x.rotate(a);x.beginPath();x.moveTo(7+k,0);x.lineTo(-4+k,-7);x.lineTo(-4+k,7);x.closePath();x.fillStyle=c;x.fill();x.strokeStyle=DINK;x.lineWidth=2;x.stroke();x.restore();return 1};let n=0;
     if(!D.clear){const L=D.en.length>4?D.en.filter(e=>e.aw).slice(0,3):D.en;for(const e of L)if(n<4)n+=arr(e.x,e.y,e.el?'#ffc933':'#ff4a5e')}else for(const d of D.doors)arr(d.x,WT,'#ffd24a')}
   if(D.kind=='orda'&&!D.clear&&D.ot>0){const s=Math.ceil(D.ot);x.font='800 26px system-ui';x.lineWidth=4;x.strokeStyle='rgba(0,0,0,.7)';x.strokeText('⏳ '+s,VW/2,WT+26);x.fillStyle=s<6?'#ff6a5a':'#ffd24a';x.fillText('⏳ '+s,VW/2,WT+26)}}
 /* totem e sfere dell'altare */

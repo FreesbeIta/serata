@@ -158,11 +158,11 @@ function dunFoe(x,D,e){
 /* Buio con le luci: si dipinge a un quarto della grandezza e si cancella dove c'è luce */
 function dunLight(x,D){if(typeof document=='undefined')return;const H=D.H,P=D.p,A=DAMB[dZi(D)],T=D.t;let c=D.lc;if(!c||c.height!==Math.ceil(H/4)||c.width!==DW/4){c=D.lc=document.createElement('canvas');c.width=DW/4;c.height=Math.ceil(H/4);D.lx=c.getContext('2d')}const l=D.lx;if(!l)return;
   l.setTransform(.25,0,0,.25,0,0);l.globalCompositeOperation='source-over';l.clearRect(0,0,DW,H);l.fillStyle=`rgba(5,3,16,${A[0]-(D.clear?.12:0)})`;l.fillRect(0,0,DW,H);l.globalCompositeOperation='destination-out';
-  const L=(a,b,r,k)=>dLit(l,'#ffffff',a,b,r,k);L(P.x,P.y-6,190,1);L(P.x,P.y-6,95,.8);for(const t of dTorch(D))L(t,WT-6,92+Math.sin(T*13+t)*5,.95);
+  const L=(a,b,r,k)=>dLit(l,'#ffffff',a,b,r,k);L(P.x,P.y-6,190,1);L(P.x,P.y-6,95,.8);for(const t of dTorch(D))L(t,WT-6,92+Math.sin(T*5+t)*4,.95);
   for(const s of D.sh)L(s.x,s.y,40,.7);for(const b of D.eb)L(b.x,b.y,34,.8);for(const z of D.zn)L(z.x,z.y,z.r*1.7,.9);for(const m of D.lob)L(m.tx,m.ty,m.r*1.3,.5);for(const m of D.mt)L(m.x,m.y,m.r*1.5,.7);for(const e of D.en)L(e.x,e.y,e.k=='boss'?120:42,e.sp>0?.3:.55);for(const it of D.it)if(!it.used)L(it.x,it.y,85,.9);for(const h of D.pk)L(h.x,h.y,44,.8);for(const q of D.pl)L(q.x,q.y,75,.6);for(const t of D.trp||[])if(t.on||t.k=='laser'||t.k=='sega')L(t.x+(t.k=='fiamma'?Math.cos(t.a)*50:0),t.y+(t.k=='fiamma'?Math.sin(t.a)*50:0),t.on?120:52,.75);for(const t of D.tz)if(t.k=='lava'||t.k=='portale'||t.ele>0)L(t.x,t.y,t.rx*2.4,.9);for(const q of D.tor)L(q.x,q.y-10,q.fire?130:95,.9);for(const q of D.bh)L(q.x,q.y,110,.7);for(const m of D.mg)if(m.k!='eclissi')L(m.x,m.y,m.v?110:190,.8);for(const q of D.cl)L(q.x,q.y,80,.7);for(const q of D.al)L(q.x,q.y,50,.8);if(D.aur)L(P.x,P.y,170,.8);for(const b of D.br)if(b.k!='cassa')L(b.x,b.y,42,.6);
   if(D.door>0)for(const d of D.doors)L(d.x,WT+16,130,D.door);for(const f of D.fx)if(f.k=='bo'||f.k=='nv'||f.k=='lt')L(f.x,f.y,(f.r||60)*2.2,Math.min(1,f.t*4));
   x.imageSmoothingEnabled=true;x.drawImage(c,0,0,DW,H);
-  x.globalCompositeOperation='lighter';for(const t of dTorch(D))dLit(x,A[1],t,WT-10,78+Math.sin(T*15+t)*5,.3);
+  x.globalCompositeOperation='lighter';for(const t of dTorch(D))dLit(x,A[1],t,WT-10,78+Math.sin(T*5+t)*4,.3);
   for(const s of D.sh)if(!s.boom)dLit(x,s.w=='tomo'?'#e06ad0':({scheggia:'#7fd8ff',spora:'#8be04e',teschio:'#ff8a2a',lama:'#9fc8ff',anima:'#8fe6ff',sputo:'#ff9a3a',scintilla:'#ffd24a',spina:'#ffd24a',ombra:'#b06cff'})[s.w]||DEL[P.el[0]].c,s.x,s.y-8,s.fin?30:20,.45);for(const b of D.eb)dLit(x,'#ff3d68',b.x,b.y-7,20,.55);for(const z of D.zn)dLit(x,z.k=='veleno'?'#7ae04a':'#ff7a2a',z.x,z.y,z.r*1.3,.3);for(const f of D.fx)if(f.k=='bo')dLit(x,f.c=='vap'?'#9fd8ff':f.c=='tox'?'#a0f050':'#ff8a2a',f.x,f.y-6,f.r*2,Math.min(.8,f.t*2.2));
   for(const t of D.tz)if(t.k=='lava')dLit(x,'#ff6a1f',t.x,t.y,t.rx*1.9,.4+.08*Math.sin(T*3+t.s));else if(t.ele>0)dLit(x,'#ffe45a',t.x,t.y,t.rx*1.6,.35);else if(t.k=='portale')dLit(x,'#b06cff',t.x,t.y,46,.4);for(const q of D.tor)if(q.fire)dLit(x,'#ff7a2a',q.x,q.y-16,90,.5);for(const q of D.bh)dLit(x,'#8a3fe0',q.x,q.y,110,.5);
   if(D.fall<=0)dLit(x,DEL[P.el[0]].c,P.x,P.y-4,44+P.rc*16,.13+P.rc*.2);x.globalCompositeOperation='source-over';
@@ -175,11 +175,15 @@ function dunDraw(D){
   /* macchie e bruciature restano sul pavimento della stanza */
   if(D.bgx&&D.dc.length){const b=D.bgx;b.save();b.beginPath();b.rect(WM,WT,DW-2*WM,H-WB-WT);for(const q of D.pit)b.rect(q[0],q[1],q[2],q[3]);b.clip('evenodd');for(const d of D.dc.splice(0)){if(d.c=='crepa'){b.strokeStyle='rgba(0,0,0,.5)';b.lineWidth=1.6;for(let i=0;i<7;i++){let a=i*.9+dR(0,.4),u=d.x,v=d.y;b.beginPath();b.moveTo(u,v);for(let k=0;k<3;k++){a+=dR(-.5,.5);u+=Math.cos(a)*d.r/3;v+=Math.sin(a)*d.r/3;b.lineTo(u,v)}b.stroke()}continue}
     const dk=d.c=='#05030a';b.fillStyle=dk?d.c:dCol(d.c[0]=='#'&&d.c.length==7?d.c:'#777777',-.45);b.globalAlpha=dk?.3:.34;dEl(b,d.x,d.y,d.r,d.r*.55);for(let i=0;i<6;i++){const a=dR(0,6.3),r=d.r*dR(.8,1.5);dEl(b,d.x+Math.cos(a)*r,d.y+Math.sin(a)*r*.6,dR(1.5,d.r*.26+1.6),dR(1,d.r*.16+1.2))}b.globalAlpha=1}b.restore()}
-  const V=D.V,tcy=Math.max(0,Math.min(H-V,(D.foc?D.foc.y:P.y+(D.ly||0)*26)-V*.56));D.cy=D.cy==null?tcy:D.cy+(tcy-D.cy)*.13;const cy=D.cy,tcx=Math.max(0,Math.min(DW-VW,(D.foc?D.foc.x:P.x+(D.lx0||0)*26)-VW/2));D.cx0=D.cx0==null?tcx:D.cx0+(tcx-D.cx0)*.13;const cx0=D.cx0;
-  x.setTransform(D.s,0,0,D.s,0,0);x.save();x.translate(-cx0,-cy);
+  const V=D.V,cdt=Math.max(.001,Math.min(.05,T-(D._ct==null?T:D._ct)));D._ct=T;
+  /* zoom sull'eroe: la vista segue in modo costante a qualunque velocità dello schermo e si sporge verso i nemici vicini */
+  const tz=dunZoom(D);D.Z=D.Z==null||D.n!==D._zn?tz:D.Z+(tz-D.Z)*Math.min(1,cdt*3);D._zn=D.n;const Z=D.Z,vw=D.vw=VW/Z,vh=D.vh=(V-WB)/Z;let ax=0,ay=0,an=0;if(!D.clear&&!D.foc)for(const e of D.en){if(e.sp>0||!e.aw)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<260){const w=1-d/300;ax+=(e.x-P.x)*w;ay+=(e.y-P.y)*w;an+=w}}
+  const ks=1-Math.exp(-cdt*2.6);D.bx=(D.bx||0)+((an?Math.max(-46,Math.min(46,ax/an*.3)):0)+(P.svx||0)*.16-(D.bx||0))*ks;D.by=(D.by||0)+((an?Math.max(-56,Math.min(56,ay/an*.3)):0)+(P.svy||0)*.16-(D.by||0))*ks;
+  const kc=1-Math.exp(-cdt*(D.foc?6:11)),tcy=Math.max(0,Math.min(Math.max(0,H-WB-vh),(D.foc?D.foc.y:P.y+D.by)-vh*.52)),tcx=Math.max(0,Math.min(Math.max(0,DW-vw),(D.foc?D.foc.x:P.x+D.bx)-vw/2));D.cy=D.cy==null?tcy:D.cy+(tcy-D.cy)*kc;D.cx0=D.cx0==null?tcx:D.cx0+(tcx-D.cx0)*kc;const cy=D.cy,cx0=D.cx0;
+  x.setTransform(D.s,0,0,D.s,0,0);x.save();x.scale(Z,Z);x.translate(-cx0,-cy);
   /* telecamera: si stringe sul boss, sulla schivata perfetta e sull'ultimo colpo */
   const zt=D.foc?D.foc.z:D.slo>0?1.05:1;D.zm=(D.zm||1)+(zt-(D.zm||1))*.12;if(D.foc){D.zx=D.foc.x;D.zy=D.foc.y}else if(zt>1){D.zx=P.x;D.zy=P.y}if(D.zm>1.004){const cx=D.zx==null?P.x:D.zx,cy=D.zy==null?P.y:D.zy;x.translate(cx,cy);x.scale(D.zm,D.zm);x.translate(-cx,-cy)}
-  if(D.shake>0&&!dunOp('noshk'))x.translate(Math.sin(D.t*71)*D.shake*4.5,Math.cos(D.t*83)*D.shake*4.5);
+  if(D.shake>0&&!dunOp('noshk'))x.translate(Math.sin(D.t*47)*D.shake*3,Math.cos(D.t*53)*D.shake*3);
   x.fillStyle='#07050f';x.fillRect(-20,-20,DW+40,H+40);if(D.bg)x.drawImage(D.bg,0,0,DW,H);x.textAlign='center';x.textBaseline='middle';x.lineCap='round';x.lineJoin='round';
   /* porta, luce e torce */
   const o=D.door;

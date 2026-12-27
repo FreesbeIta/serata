@@ -12,7 +12,7 @@ const DSC={
 const DSCN=[0,20,80,180,320,500];
 const dScG=(M,k)=>{const n=(M.scx||{})[k]||0;let g=0;while(g<5&&n>=DSCN[g+1])g++;return g};
 DPK.slancio=['👟','Doppio scatto','Puoi scattare due volte di fila',P=>{P.dxm=1;P.dxc=1},P=>!P.dxm];
-const dScHit=(D,e,m,a,kb)=>dunHit(D,e,dunAD(D.p,m*(1+.15*(D.p.scg||0))),a,0,kb);
+const dScHit=(D,e,m,a,kb)=>dunHit(D,e,dunAD(D.p,m*.75*(1+.15*(D.p.scg||0))),a,0,kb);
 /* all'inizio dello scatto */
 function dunScGo(D){const P=D.p,M=D.meta;if(M){M.scx=M.scx||{};M.scx[P.sc]=(M.scx[P.sc]||0)+1}const c=(DSC[P.sc]||DSC.ombra)[3];D.fx.push({k:'rg',x:P.x,y:P.y+4,r:24,t:.22,c});P.sx1=P.x;P.sy1=P.y;P.sct=null;
   if(P.sc=='ombra')D.omb={x:P.x,y:P.y,fx:P.fx,t:1.7+.15*P.scg,T:2};
