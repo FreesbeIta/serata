@@ -523,3 +523,12 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 #da{position:absolute;right:10px;bottom:50px;width:86px;height:86px;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:rgba(255,77,94,.62);font-size:36px;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #da.sx{right:auto;left:10px}#da.on{transform:scale(.92);background:rgba(255,120,60,.85);border-color:#ffd24a}#da.tip{box-shadow:0 0 0 5px #ffc933,0 0 26px #ffc933}
 .dpick{z-index:2}
+
+/* ---------- v33: borgo, reliquie, creature ---------- */
+.dnv{grid-template-columns:repeat(6,1fr)}.dnv button{font-size:12px;padding-left:0;padding-right:0}
+.bos{width:100%;display:block;border-radius:16px;margin:4px 0 8px}
+.bob{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line)}.bob>b{font-size:25px;width:32px;text-align:center}.bob>div{flex:1;min-width:0}.bob strong{display:block;font-size:16px}.bob small{display:block;color:#bdb3dc;font-size:13.5px;line-height:1.35}.bob .nx{color:#8ff0ff}.bob.lk{opacity:.62}.bob button{border:0;border-radius:14px;background:#2f8f9d;color:#fff;font:700 15px Fredoka,system-ui;padding:11px 12px;min-height:44px;white-space:nowrap}.bob button:disabled{background:#2a2347;color:#8d83b3}.bob em{font-style:normal;font-size:13px;color:#8ff0ff}
+.bcr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bcr button{border:2px solid var(--line);background:#1b1430;border-radius:16px;color:inherit;font:inherit;padding:8px 4px}.bcr .on{border-color:#8ff0ff;background:#1b2c40}.bcr img,.fer img{width:62px;height:62px}.bcr span{display:block;font-weight:600;font-size:14.5px}.bcr small{color:#bdb3dc;font-size:12.5px}
+.fer{text-align:center}.fer img{width:96px;height:96px}.exq{text-align:center;margin:2px 0 12px}.exq b{display:block;font-size:38px;color:#8ff0ff}.exq small{color:#cfc7ea;font-size:14.5px}
+.dpick .btn small{display:block;font-size:13px;font-weight:500;opacity:.85;margin-top:2px}.btn.mal{border-color:#b04fd0}.rrb{margin-top:12px}
+.dstage:has(.dpick:not([hidden])) #da{visibility:hidden}

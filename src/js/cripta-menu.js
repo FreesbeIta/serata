@@ -4,7 +4,7 @@
    Su schermi larghi l'eroe resta a sinistra e le schede vanno a destra.
    ===================================================================== */
 let DTAB=0,DSLOT=0,DWS=0,DAL=['fuoco'],DFL='tutte',DST0=0,DGK=false,DLKN=0,DPVN=0;
-const DTN=['Eroe','Zaino','Armi','Magie','Diario'],dunUq=k=>[...new Set(k.split('+'))];
+const DTN=['Eroe','Zaino','Armi','Magie','Diario','Borgo'],dunUq=k=>[...new Set(k.split('+'))];
 const dunGrad=k=>{const E=k.split('+');return `--c1:${DEL[E[0]].c};--c2:${DEL[E[1]].c};--c3:${DEL[E[2]||E[1]].c}`};
 const dunKE=k=>dunUq(k).map(q=>DEL[q].e).join('');
 /* ---------- Icone disegnate: armi e sigilli delle magie, in memoria una volta fatte ---------- */
@@ -26,18 +26,18 @@ function dunSocks(M){const W=DWP[M.w],s=(c,f,ic,lb,rc)=>`<button class="sk ${c}"
 function dunMenu(keep){
   stopAll();CUR=null;INGAME=false;SER=null;closeSheets();DN=null;const M=dunMeta();if(!M.own[M.w])M.w='spada';if(dunAcCheck(M).length)save();if(typeof dunView!='function')return;
   DAL=DAL.filter(k=>DEL[k]);const pts=dunPts(M),[L,G]=dunSocks(M),mf=Math.max(0,Math.floor(M.best/5)-1);DST0=Math.min(DST0,mf);
-  const dot=[pts>0,M.bag.some(g=>dunGV(g)>dunGV(M.gear[g.s])),0,Object.keys(DSP).some(k=>!M.gr[k]&&dunUq(k).every(q=>M.els[q]&&(M.es[q]||0)>=dunNeed3(k))),0],T=[dunTHero,dunTBag,dunTArm,dunTMag,dunTAch];
+  const dot=[pts>0,M.bag.some(g=>dunGV(g)>dunGV(M.gear[g.s])),0,Object.keys(DSP).some(k=>!M.gr[k]&&dunUq(k).every(q=>M.els[q]&&(M.es[q]||0)>=dunNeed3(k))),0],T=[dunTHero,dunTBag,dunTArm,dunTMag,dunTAch,dunTBo];dot[5]=Object.keys(DBO).some(k=>dBoL(M,k)<DBO[k][2]&&(!DBO[k][4]||(M.ge||{})[DBO[k][4]])&&(M.rq||0)>=dBoC(k,dBoL(M,k)));
   screen({keep,top:{title:'Sotterranei'},body:`<div class="dmw"><div class="dml">
     <div class="hs"><canvas id="dlk" width="720" height="620"></canvas><div class="hsl">${L}</div><div class="hsr">${G}</div>
-     <div class="hst"><span>🏁 ${M.best}</span><span>🪙 ${Math.floor(M.coins)}</span></div>
+     <div class="hst"><span>🏁 ${M.best}</span><span>🪙 ${Math.floor(M.coins)}${M.rq?' · 💠 '+M.rq:''}</span></div>
      <div class="hsp"><small>Livello ${M.lv}</small><b>${dunPow(M)}</b><small>potere</small></div><div class="hsx"><i style="width:${Math.min(100,M.xp/dunHN(M.lv)*100)}%"></i></div></div></div>
    <div class="dmr"><nav class="dnv">${DTN.map((t,i)=>`<button class="${i==DTAB?'on':''}" onclick="dunTab(${i})">${dunNavI(i)}<span>${t}</span>${dot[i]?'<i></i>':''}</button>`).join('')}</nav>
     ${M.rf?'<section class="pn"><b>Novità</b><p>Le vecchie migliorie sono diventate statistiche: ti ho restituito le monete spese.</p></section>':''}
     ${T.map((f,i)=>`<div class="dtp" ${i==DTAB?'':'hidden'}>${f(M)}</div>`).join('')}</div></div>`,
-   foot:`${mf&&!M.run?`<div class="dfl"><span>Parti dal piano</span>${Array.from({length:Math.min(mf+1,40)},(_,i)=>`<button class="${i==DST0?'on':''}" onclick="DST0=${i};dunMenu(1)">${i+1}</button>`).join('')}</div>`:''}${M.run?`<button class="btn big" onclick="dunPlay(1)">▶️ Riprendi dalla stanza ${M.run.n}</button><button class="btn sec" onclick="S.dun.run=null;dunMenu(1)">Abbandona e ricomincia</button>`:`<div class="dgo"><button class="btn big" onclick="dunPlay(0,${DST0})">⚔️ Scendi${DST0?' dal piano '+(DST0+1):''}</button><button class="btn sec" onclick="dunDayUI()" aria-label="Sfida del giorno">🗓️<small>${dunDayM(M).r?dunDayM(M).r+'/4':'Del giorno'}</small></button></div>`}`});
+   foot:`${mf&&!M.run?`<div class="dfl"><span>Parti dal piano</span>${Array.from({length:Math.min(mf+1,40)},(_,i)=>`<button class="${i==DST0?'on':''}" onclick="DST0=${i};dunMenu(1)">${i+1}</button>`).join('')}</div>`:''}${M.run?`<button class="btn big" onclick="dunPlay(1)">▶️ Riprendi dalla stanza ${M.run.n}</button><button class="btn sec" onclick="dunAbb()">Abbandona e ricomincia</button>`:`<div class="dgo"><button class="btn big" onclick="dunPlay(0,${DST0})">⚔️ Scendi${DST0?' dal piano '+(DST0+1):''}</button><button class="btn sec" onclick="dunDayUI()" aria-label="Sfida del giorno">🗓️<small>${dunDayM(M).r?dunDayM(M).r+'/4':'Del giorno'}</small></button></div>`}`});
   M.rf=0;const f=document.querySelector('.dfl .on');if(f&&f.scrollIntoView&&DST0>4)f.scrollIntoView({inline:'center',block:'nearest'});dunStage();if(DTAB==3)dunPreview();if(DTAB==0)dunScPrev()}
 function dunTab(i){DTAB=i;beep(700,.03,.05,'triangle');dunMenu(1)}
-const dunNavI=i=>`<svg viewBox="0 0 24 24" aria-hidden="true">${['<circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c.6-5 3.4-7.5 7.5-7.5s6.9 2.5 7.500 7.500z"/>','<path d="M5 9h14v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8.500 9V7a3.500 3.500 0 0 1 7 0v2M9 14h6" fill="none"/>','<path d="M20.500 3.500l-1.500 5L10 17.500 6.500 14l9-9z"/><path d="M4 13l7 7M7 17l-3.500 3.500" fill="none"/>','<path d="M12 2.500l2.400 6.700 7.100.3-5.600 4.400 2 6.900-5.900-4-5.900 4 2-6.900-5.600-4.400 7.100-.3z"/>','<circle cx="12" cy="15" r="6"/><path d="M8.500 9.500L6 3h4l2 4 2-4h4l-2.500 6.500" fill="none"/>'][i]}</svg>`;
+const dunNavI=i=>`<svg viewBox="0 0 24 24" aria-hidden="true">${['<circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c.6-5 3.4-7.5 7.5-7.5s6.9 2.5 7.500 7.500z"/>','<path d="M5 9h14v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8.500 9V7a3.500 3.500 0 0 1 7 0v2M9 14h6" fill="none"/>','<path d="M20.500 3.500l-1.500 5L10 17.500 6.500 14l9-9z"/><path d="M4 13l7 7M7 17l-3.500 3.500" fill="none"/>','<path d="M12 2.500l2.400 6.700 7.100.3-5.600 4.400 2 6.900-5.900-4-5.900 4 2-6.900-5.600-4.400 7.100-.3z"/>','<circle cx="12" cy="15" r="6"/><path d="M8.500 9.500L6 3h4l2 4 2-4h4l-2.500 6.500" fill="none"/>','<path d="M3 21V11l6-5 6 5v10z"/><path d="M15 21v-7h6v7M12 6V3" fill="none"/>'][i]}</svg>`;
 /* ---------- Eroe ---------- */
 function dunTHero(M){M.scat=M.scat||'ombra';const P=dunP(M,M.w,[]),pts=dunPts(M),pc=x=>Math.round(x*100)+'%',L=M.look,o=M.or||'guerriero',col=(f,A)=>`<div class="dcl">${A.map((q,i)=>`<button class="${(L[f]||0)==i?'on':''} ${q?'':'au'}" style="--ec:${q||'#888'}" onclick="dunLk('${f}',${i})" aria-label="${f} ${i+1}">${q?'':'A'}</button>`).join('')}</div>`,opt=(f,A)=>`<div class="dop">${A.map((q,i)=>`<button class="${(L[f]||0)==i?'on':''}" onclick="dunLk('${f}',${i})">${q}</button>`).join('')}</div>`,mx=Math.max(10,...Object.values(M.sp),1);
   return `${dunTScat(M)}<section class="pn"><div class="ph"><h3>Statistiche</h3>${pts?`<em>${pts} punti</em>`:''}</div>
