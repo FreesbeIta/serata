@@ -15,12 +15,12 @@ const dR=(a,b)=>a+Math.random()*(b-a);
 /* Armi. k = tipo di attacco: arc (fendente), thrust (affondo), slam (schianto), shot (proiettili).
    cls decide l'abilità speciale: m mischia, r tiro, g magia, t lancio. */
 const DWP={
- spada:{e:'⚔️',t:'Spada',d:'Fendente ad arco su chi ti sta vicino.',cd:.42,dmg:1.7,k:'arc',melee:1,rng:64,half:1.25,kb:130,col:'#7c5cff',cls:'m',price:0},
+ spada:{e:'⚔️',t:'Spada',d:'Fendente ad arco su chi ti sta vicino.',cd:.4,dmg:1.95,k:'arc',melee:1,rng:72,half:1.25,kb:130,col:'#7c5cff',cls:'m',price:0},
  lancia:{e:'🔱',t:'Lancia',d:'Affondo lungo e sottile: trapassa tutti quelli in fila.',cd:.5,dmg:1.25,k:'thrust',melee:1,rng:104,kb:170,col:'#2f8fd0',cls:'m',price:120},
  martello:{e:'🔨',t:'Martello',d:'Lento ma devastante: uno schianto ad area che stordisce.',cd:1,dmg:2.3,k:'slam',melee:1,rng:78,kb:330,col:'#b0562f',cls:'m',price:160},
  frusta:{e:'➰',t:'Frusta',d:'Lunghissima e veloce: danni bassi, ma rallenta chi tocca.',cd:.36,dmg:.7,k:'arc',melee:1,rng:104,half:.75,slow:1,kb:60,col:'#c9963a',cls:'m',price:280},
  falce:{e:'🌙',t:'Falce',d:'Mieti tutto intorno a te e rubi vita a ogni colpo.',cd:.8,dmg:1.95,k:'arc',melee:1,rng:72,half:3.2,leech:.6,kb:130,col:'#8e3fb0',cls:'m',price:500},
- arco:{e:'🏹',t:'Arco',d:'Frecce veloci e lontane. Tira solo quando ti fermi.',cd:.48,dmg:.95,k:'shot',sp:430,still:1,kb:110,col:'#2f9d6c',cls:'r',price:0},
+ arco:{e:'🏹',t:'Arco',d:'Frecce veloci e lontane. Tira solo quando ti fermi.',cd:.48,dmg:.86,k:'shot',sp:430,still:1,kb:110,col:'#2f9d6c',cls:'r',price:0},
  pugnali:{e:'🗡️',t:'Pugnali',d:'Tre lame a ventaglio, velocissime ma a corto raggio. Critici +10%.',cd:.3,dmg:.36,k:'shot',sp:420,n:3,spread:.2,life:.42,crit:.1,pr:4,kb:40,col:'#3aa7a0',cls:'r',price:80},
  balestra:{e:'🎯',t:'Balestra',d:'Dardi pesanti che trapassano tre nemici. Lenta, solo da fermo.',cd:.95,dmg:1.85,k:'shot',sp:540,still:1,pierce:2,pr:6,kb:200,col:'#5d6b8a',cls:'r',price:200},
  bastone:{e:'🪄',t:'Bastone',d:'Sfere lente che attraversano tutti i nemici.',cd:.85,dmg:.98,k:'shot',sp:210,pierce:99,pr:9,kb:60,col:'#3a7bd5',cls:'g',price:240,unl:8},
@@ -154,7 +154,7 @@ function dunP(meta,w,pk,rel){
 }
 /* tre talenti a caso; se una fusione è pronta la trovi sempre tra le scelte */
 function dunPerks(P){const L=shuf(Object.keys(DPK).filter(k=>!DPK[k][4]||DPK[k][4](P))),f=L.find(k=>DPK[k][5]);return (f?[f]:[]).concat(L.filter(k=>!DPK[k][5])).slice(0,P.dub?2:3)}
-function dunMk(D,k,x,y,el){const T=DEN[k],hp=Math.round(T.hp*dunHpS(D.n)*(el?2.3:1)*(dGi(D,'carne')?1.3:1));return {k,ai:T.ai,e:T.e,el,x,y,r:T.r*(el?1.25:1),hp,max:hp,spd:T.spd*(1+Math.min(.7,.025*(D.n-1)))*(dGi(D,'passi')?1.15:1)*(D.p&&D.p.fre?1.2:1),dmg:T.dmg*dunDmS(D.n)*(el?1.2:1),t:dR(.9,2.2),st:0,sp:.7,fl:0,slow:0,burn:0,ph:Math.random()*6,fly:T.fly,kx:0,ky:0,kt:0,stn:0,rx:0,brk:0,fa:1.57}}
+function dunMk(D,k,x,y,el){const T=DEN[k],hp=Math.round(T.hp*dunHpS(D.n)*(el?2.3:1)*(dGi(D,'carne')?1.3:1));return dunAff(D,{k,ai:T.ai,e:T.e,el,x,y,r:T.r*(el?1.25:1),hp,max:hp,spd:T.spd*(1+Math.min(.7,.025*(D.n-1)))*(dGi(D,'passi')?1.15:1)*(D.p&&D.p.fre?1.2:1),dmg:T.dmg*dunDmS(D.n)*(el?1.2:1),t:dR(.9,2.2),st:0,sp:.7,fl:0,slow:0,burn:0,ph:Math.random()*6,fly:T.fly,kx:0,ky:0,kt:0,stn:0,rx:0,brk:0,fa:1.57})}
 const dunIn=(x,y,obs,pad)=>obs.some(b=>x>b[0]-pad&&x<b[0]+b[2]+pad&&y>b[1]-pad&&y<b[1]+b[3]+pad);
 function dunPush(o,obs){let hit=null;for(const b of obs){const cx=Math.max(b[0],Math.min(o.x,b[0]+b[2])),cy=Math.max(b[1],Math.min(o.y,b[1]+b[3])),dx=o.x-cx,dy=o.y-cy,d=Math.hypot(dx,dy);
   if(d<o.r){if(d>.01){o.x=cx+dx/d*o.r;o.y=cy+dy/d*o.r}else o.y=b[1]-o.r;hit=b}}return hit}
@@ -169,9 +169,8 @@ function dunRoom(D){
   const kind=boss?'boss':D.nk||'lotta';D.kind=kind;D.nk=null;D.it=[];
   D.doors=dunDoors(D,n,kind,sh);
   if(kind=='prova'){ // traversata: piattaforme mobili sospese sul vuoto, il premio è dall'altra parte
-    const y1=WT+92,y2=H-WB-78,L=y2-y1,m=Math.ceil(L/64),w=80;D.obs=[];D.clear=true;D.pit=[[WM,y1,DW-2*WM,L]];
-    D.pl=Array.from({length:m},(_,i)=>({y:y1+(i+.5)*L/m,w,h:36,x:DW/2,ax:78,sp:(.95+Math.min(.5,n*.015))*(i%2?1:-1)*dR(.85,1.15),ph:i*1.3,vx:0}));
-    D.it=[{k:'chest',rare:1,x:DW/2,y:WT+56}];D.ban={t:3.2,txt:'🌉 Salta con lo scatto 💨'};P.y=H-WB-24;return}
+    const y1=WT+92,y2=H-WB-78,L=y2-y1,m=Math.ceil(L/64);D.obs=[];D.clear=true;D.pit=[[WM,y1,DW-2*WM,L]];
+    D.it=[{k:'chest',rare:1,x:DW/2,y:WT+56}];dunCross(D,L,y1,m,n);P.y=H-WB-24;return}
   if(DPEACE[kind]){D.obs=[];D.pit=[];D.clear=true;const y=Math.round(H*.4);
     if(kind=='altare'){const o=shuf(Object.keys(DEL).filter(k=>k!=P.el[1])).slice(0,3);D.it=o.map((k,i)=>({k:'orb',el:k,x:DW*(.22+.28*i),y}));D.ban={t:3,txt:'🔯 Scegli il secondo elemento'}}
     else if(kind=='tesoro'){D.it=[{k:'chest',x:DW/2,y}];D.ban={t:2.2,txt:'🎁 Stanza del tesoro'}}
@@ -204,7 +203,7 @@ function dunUse(D,it){if(it.k=='pag')return dunPageGet(D,it);if(it.k=='patto')re
   else{if(it.cd>0)return;if(D.coins<it.c){it.cd=1.2;say('Servono '+it.c+' 🪙','#ff8fa6');return}D.coins-=it.c;it.used=1;dunPart(D,it.x,it.y-10,'#ffc933',12,150);dunSfx('lv');
     if(it.g=='cura'){P.hp=Math.min(P.max,P.hp+P.max*.35);say('+35% ❤️','#4ff0a8')}else if(it.g=='vita'){DPK.cuore[3](P);P.pk.push('cuore');say('+25 vita')}else{D.pend++;say('Talento!')}}}
 function dunSpawn(D,k,el,ymax,nr){let x=DW/2,y=Math.min(D.H*.2,D.p.y);for(let i=0;i<40;i++){x=dR(30,DW-30);y=dR(WT+22,ymax);if(nr){const a=Math.random()*6.28,r=dR(140,290);x=Math.max(30,Math.min(DW-30,D.p.x+Math.cos(a)*r));y=Math.max(WT+22,Math.min(D.H-WB-24,D.p.y+Math.sin(a)*r))}if(!dunIn(x,y,D.obs,16)&&!dunIn(x,y,D.pit,14)&&!dunIn(x,y,D.spk.map(q=>q.b),8)&&!(D.tz.length&&dunOn(D,x,y,'lava'))&&Math.hypot(x-D.p.x,y-D.p.y)>120&&(!D.rf||D.rf.F[Math.floor(y/20)*D.rf.C+Math.floor(x/20)]>=0))break}const m=dunMk(D,k,x,y,el);if(nr)m.aw=1;D.en.push(m)}
-function dunNew(meta,run,H){const D={gi:run.gi||[],n:run.n,H,t:0,jx:0,jy:0,joy:null,coins:0,banked:0,kills:0,shake:0,hurt:0,hs:0,cmb:0,ct:0,cp:0,best:0,pend:0,pick:null,pause:false,dead:false,cx:null,s:1,p:dunP(meta,run.w,run.pk,run.el),rel:run.el||null,map:run.map||null,mi:run.mi||0,es:{},nk:run.k||null,ek:0,bk:0,meta,w:run.w,fen:run.fen||0,fk:(run.gi||[]).includes('arsura')?0:run.fk==null?2:run.fk};
+function dunNew(meta,run,H){const D={gi:run.gi||[],day:run.day,n:run.n,H,t:0,jx:0,jy:0,joy:null,coins:0,banked:0,kills:0,shake:0,hurt:0,hs:0,cmb:0,ct:0,cp:0,best:0,pend:0,pick:null,pause:false,dead:false,cx:null,s:1,p:dunP(meta,run.w,run.pk,run.el),rel:run.el||null,map:run.map||null,mi:run.mi||0,es:{},nk:run.k||null,ek:0,bk:0,meta,w:run.w,fen:run.fen||0,fk:(run.gi||[]).includes('arsura')?0:run.fk==null?2:run.fk};
   const P=D.p;P.lv=run.lv||1;P.xp=run.xp||0;if(run.hp!=null)P.hp=Math.min(P.max,run.hp);dunRoom(D);return D}
 
 /* ---------- Effetti di gioco ---------- */
@@ -233,7 +232,7 @@ function dunHit(D,e,dmg,a,src,kb){
   if(src&&e.ai=='guard'&&e.brk<=0){let da=a+Math.PI-e.fa;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)<1.15){if(fin){e.brk=2.4;e.stn=.8;dunSay(D,e.x,e.y-e.r-10,'Guardia rotta!','#ffd24a');dunPart(D,e.x,e.y,'#cfd6e6',12,180);dunSfx('boom')}else{blk=1;c=false;dmg*=.15;dunSfx('sh2')}}}
   if(src&&!blk&&!(e.rx>0)){const r=dunRx(D,e);if(r){e.rx=P.alch?1.2:3;dmg*=r[2]*(P.riso?1.5:1);if(P.riso)dunCd(P,.8);if(P.alch)for(const o of dunNear(D,e.x,e.y,56))if(o!==e)dunHit(D,o,dunAD(P,.8),0);dunSay(D,e.x,e.y-e.r-12,r[0],r[1]);D.st_rx=(D.st_rx||0)+1}}
   if(P.dice=='critici'&&Math.random()<.2+.05*P.arl)c=!blk;if(P.vslow&&e.slow>0)dmg*=P.vslow;
-  dmg=Math.max(1,Math.round(dmg*(c?2:1)*dR(.92,1.08)));e.hp-=dmg;e.fl=blk?.04:.12;
+  dmg=dunAffDmg(D,e,dmg,src);dmg=Math.max(1,Math.round(dmg*(c?2:1)*dR(.92,1.08)));e.hp-=dmg;e.fl=blk?.04:.12;
   if(kb&&e.k!='boss'){const v=kb*P.kbm*(e.tz=='ghiaccio'?1.6:1)*(blk?.4:1)*(e.el?.55:1)*Math.min(1.3,12/e.r)*(e.spd?1:.35);e.kx+=Math.cos(a)*v;e.ky+=Math.sin(a)*v;const m=Math.hypot(e.kx,e.ky);if(m>620){e.kx*=620/m;e.ky*=620/m}e.kt=.45;if(fin&&e.st!=2)e.stn=Math.max(e.stn,.22)}
   if(src&&P.lst&&!blk)P.hp=Math.min(P.max,P.hp+P.lst);if(fin&&P.rar&&D.rarT!==D.t){D.rarT=D.t;dunCd(P,.5)}
   if(src&&P.shad&&!blk)P.hp=Math.min(P.max,P.hp+.35);if(src&&D.tz.length)dunTerr(D,e.x,e.y,4,P.dual?P.el:[P.el[0]]);if(c&&src&&P.cbo&&!(e.cb>0)){e.cb=.5;D.sq.push({t:.05,f:()=>dunBoom(D,e.x,e.y,44,dunAD(P,.9),0)})}
@@ -253,7 +252,7 @@ function dunBoom(D,x,y,r,de,dp){
   if(dp&&P.inv<=0&&Math.hypot(P.x-x,P.y-y)<r+P.r)dunHurt(D,dp);else if(dp&&P.dw>0&&Math.hypot(P.x-x,P.y-y)<r+P.r)dunPerf(D);D._bd--;
 }
 function dunKill(D,e){
-  if(e.dead)return;e.dead=1;const P=D.p,T=e.k=='boss'?{xp:40,c:25,col:'#ff7a45'}:DEN[e.k],m=e.el?3:1;D.kills++;if(e.el)D.ek++;if(e.k=='boss')D.bk++;D.cmb++;D.ct=2.6;D.cp=.25;D.best=Math.max(D.best,D.cmb);
+  if(e.dead)return;e.dead=1;if(e.af&&!e.fallen)dunAffDie(D,e);const P=D.p,T=e.k=='boss'?{xp:40,c:25,col:'#ff7a45'}:DEN[e.k],m=e.el?3:1;D.kills++;if(e.el)D.ek++;if(e.k=='boss')D.bk++;D.cmb++;D.ct=2.6;D.cp=.25;D.best=Math.max(D.best,D.cmb);
   D.hx=(D.hx||0)+T.xp*m;const coins=T.c*P.coin*(e.el?4:1)*(1+Math.min(1,.05*D.cmb));D.coins+=coins;P.xp+=T.xp*m;P.ult=Math.min(1,P.ult+.035*P.ug*m);while(P.xp>=dunNeed(P.lv)){P.xp-=dunNeed(P.lv);P.lv++;D.pend++}
   if(P.vamp)P.hp=Math.min(P.max,P.hp+P.vamp);dunPart(D,e.x,e.y,T.col||'#fff',e.k=='boss'?40:12,e.k=='boss'?260:150);D.fx.push({k:'rg',x:e.x,y:e.y,r:e.r*2.4,t:.3,c:T.col||'#fff'});
   for(let i=0;i<Math.min(5,Math.ceil(coins));i++)D.fx.push({k:'c',x:e.x,y:e.y,vx:dR(-120,120),vy:dR(-160,-40),t:1});D.fx.push({k:'dd',e,x:e.x,y:e.y,vx:(e.kx||0)*.5,vy:(e.ky||0)*.5,t:e.k=='boss'?1.5:e.fallen?.34:.62,T:e.k=='boss'?1.5:e.fallen?.34:.62,f:e.fallen});if(!e.fallen&&D.dc.length<30)D.dc.push({x:e.x,y:e.y+e.r*.6,r:e.r*1.1,c:T.col||'#a03030'});if(P.pw.ladro)dunCd(P,.5);if(e.k=='boss'){D.loot.push(dunGear(D.n,1));if(!Object.keys((D.meta||{}).ar||{}).length||Math.random()<.55)D.loot.push(dunArt())}else if(e.el&&Math.random()<.35)D.loot.push(dunGear(D.n,0));dunSfx('die');D.hs=Math.max(D.hs,e.k=='boss'?.22:e.el?.06:.025);
@@ -273,7 +272,7 @@ function dunHurt(D,dmg,by){const P=D.p;if(by&&P.pw.spine&&!by.dead)dunHit(D,by,d
   if(P.sh>0){P.sh--;P.sht=P.fort?5:9;if(P.fort){D.fx.push({k:'nv',x:P.x,y:P.y,r:120,t:.4,c:'#8fe0ff'});for(const e of dunNear(D,P.x,P.y,115))dunHit(D,e,dunAD(P,2.5),Math.atan2(e.y-P.y,e.x-P.x),0,480)}P.inv=.5;D.fx.push({k:'rg',x:P.x,y:P.y,r:34,t:.3,c:'#8fe0ff'});dunSfx('sh2');return}
   P.hp-=dmg*(1-P.arm)*(D.dfm||1)*(dGi(D,'lame')?1.25:1);P.inv=.75;D.shake=.4;D.hurt=.3;D.hs=Math.max(D.hs,.06);D.cmb=0;dunPart(D,P.x,P.y,'#ff3d68',8,140);dunSfx('hurt');if(P.hp<=0){if(P.pw.fenice&&!D.fen){D.fen=1;P.hp=P.max*.5;P.inv=2;D.eb=[];D.fx.push({k:'nv',x:P.x,y:P.y,r:190,t:.6,c:'#ffb347'});dunPart(D,P.x,P.y,'#ffb02e',30,240);dunSay(D,P.x,P.y-34,'Fenice!','#ffb347');for(const e of dunNear(D,P.x,P.y,170))dunHit(D,e,dunAD(P,5),Math.atan2(e.y-P.y,e.x-P.x),0,420);return}P.hp=0;D.dead=true}}
 function dunDash(D){const P=D.p,xt=P.dcd>0;if(xt&&!(P.dxc>0&&!(P.dash>0))||D.pause||D.dead)return false;const m=Math.hypot(D.jx,D.jy);if(m>.2){P.fx=D.jx/m;P.fy=D.jy/m}P.dash=P.dT=.17;P.jq=null;
-  if(D.pl.length){let b=null,bd=122;for(const q of D.pl){if(q===P.spl)continue;const dx=q.x-P.x,dy=q.y-P.y,d=Math.hypot(dx,dy);if(d>14&&d<bd&&(dx*P.fx+dy*P.fy)/d>.6){bd=d;b=q}}if(b){P.jq=b;P.dash=P.dT=.27}} // nelle traversate il salto mira alla piattaforma verso cui vai
+  if(D.pl.length){let b=null,bd=122;for(const q of D.pl){if(q===P.spl||q.off>0)continue;const dx=q.x-P.x,dy=q.y-P.y,d=Math.hypot(dx,dy);if(d>14&&d<bd&&(dx*P.fx+dy*P.fy)/d>.6){bd=d;b=q}}if(b){P.jq=b;P.dash=P.dT=.27}} // nelle traversate il salto mira alla piattaforma verso cui vai
   P.dw=.27;P.did++;P.inv=Math.max(P.inv,.32);if(xt){P.dxc=0;P.dxt=P.dmax*1.5}else P.dcd=D.kind=='prova'?.4:P.dmax;dunPart(D,P.x,P.y+8,'rgba(255,255,255,.5)',6,60);dunSfx('da');dunScGo(D);return true}
 /* Abilità speciale: una per arma, si carica col tempo e con le uccisioni */
 function dunUlt(D){
@@ -325,12 +324,12 @@ const DAI={
  boss(D,e,ux,uy,d,sf,dt){
    const rg=e.p2?.72:1;if(!e.p2&&e.hp<e.max/2){e.p2=1;e.st=0;e.t=1;e.tel=0;D.eb=[];D.shake=.6;D.hs=.12;D.ban={t:1.5,txt:'😡 '+e.nm+' è furioso!'};D.fx.push({k:'nv',x:e.x,y:e.y,r:150,t:.5,c:'#ff5a3a'});D.wv.push({x:e.x,y:e.y,r:20,dmg:e.dmg});dunSfx('boom');return}
    if(e.st==0){const bs=e.spd*(d>240?2.6:d>150?1.5:1);e.x+=ux*bs*sf;e.y+=uy*bs*sf;if(e.t<=0){e.at=e.pat[e.pi++%e.pat.length];e.st=1;e.t=.7*rg;e.tel=1;e.cx=ux;e.cy=uy}}
-   else if(e.st==1){if(e.t<=0){e.tel=0;e.st=2;e.k2=0;e.r2=0;e.t=e.at=='spiral'?2.2:e.at=='charge'?.6:e.at=='aim3'?1:.1;
+   else if(e.st==1){if(e.t<=0){e.tel=0;e.st=2;e.k2=0;e.r2=0;if(dunBossGo(D,e,ux,uy))return;e.t=e.at=='spiral'?2.2:e.at=='charge'?.6:e.at=='aim3'?1:.1;
      if(e.at=='ring')for(let i=0;i<14;i++)dunEb(D,e,i*.449+e.pi,125);
      if(e.at=='onda'){D.shake=.5;dunSfx('boom');D.wv.push({x:e.x,y:e.y,r:20,dmg:e.dmg});if(e.p2)D.sq.push({t:.55,f:()=>{if(!e.dead)D.wv.push({x:e.x,y:e.y,r:20,dmg:e.dmg})}})}
      if(e.at=='pioggia')for(let i=0;i<(e.p2?9:6);i++){const P=D.p,t=.75+i*.17;D.mt.push({x:Math.max(30,Math.min(DW-30,P.x+(i?dR(-95,95):0))),y:Math.max(WT+20,Math.min(D.H-WB-20,P.y+(i?dR(-95,95):0))),t,T:t,r:36,dmg:e.dmg})}
      if(e.at=='spawn')for(let i=0;i<3;i++){const m=dunMk(D,D.n>12?'pipi':'ratto',e.x+dR(-40,40),e.y+dR(-40,40));m.sp=.5;D.en.push(m)}}}
-   else{
+   else{if(e.at in DBA)return dunBossDo(D,e,ux,uy,d,dt);
      if(e.at=='spiral'){e.k2-=dt;if(e.k2<=0){e.k2=.1;dunEb(D,e,D.t*3.3,135)}}
      if(e.at=='aim3'){e.k2-=dt;if(e.k2<=0){e.k2=.34;const a=Math.atan2(uy,ux);[-.22,0,.22].forEach(o=>dunEb(D,e,a+o,175))}}
      if(e.at=='charge'){e.x+=e.cx*360*sf;e.y+=e.cy*360*sf}
@@ -343,7 +342,7 @@ function dunStep(D,dt){
   if(D.sm>0){D.sm-=dt;dt*=.35}if(D.foc&&(D.foc.t-=dt)<=0)D.foc=null;D.rt+=dt;const rage=1+Math.min(.9,Math.max(0,D.rt-(D.boss?60:D.kind=='orda'?99:24*D.H/D.V*Math.max(1,DW/VW)+(D.kind=='totem'?14:0)))/35);if(rage>1&&!D.rg&&!D.clear&&!D.inc){D.rg=1;D.ban={t:1.4,txt:'💢 I nemici si infuriano'}}if(rage==1)D.rg=0;const ek=(D.slo>0?.3:1)*rage;D.slo=Math.max(0,D.slo-dt);P.foc=Math.max(0,P.foc-dt);P.dw=Math.max(0,P.dw-dt);P.cst=Math.max(0,(P.cst||0)-dt);if(D.tint&&(D.tint.t-=dt)<=0)D.tint=null;D.t+=dt;D.shake=Math.max(0,D.shake-dt*3);D.hurt=Math.max(0,D.hurt-dt);D.cp=Math.max(0,D.cp-dt);if(D.ban&&(D.ban.t-=dt)<=0)D.ban=null;if(D.ct>0&&(D.ct-=dt)<=0)D.cmb=0;
   if(D.bd>0){D.bd-=dt;if(dunDash(D))D.bd=0}if(D.bs>0){D.bs-=dt;if(dunSpell(D,D.bsi))D.bs=0}if(D.lk&&(D.lk.dead||Math.hypot(D.lk.x-P.x,D.lk.y-P.y)>430))D.lk=null;
   P.ult=Math.min(1,P.ult+dt/11*P.ug);P.rc=Math.max(0,P.rc-dt*6);P.hpv+=(P.hp-P.hpv)*Math.min(1,dt*(P.hp<P.hpv?3:12));if(P.sh<P.shm&&(P.sht-=dt)<=0){P.sh++;P.sht=9;D.fx.push({k:'rg',x:P.x,y:P.y,r:26,t:.3,c:'#8fe0ff'})}if(D.clear)D.door=Math.min(1,D.door+dt*3);
-  for(const q of D.pl){const nx=DW/2+Math.sin(D.t*q.sp+q.ph)*q.ax;q.vx=(nx-q.x)/dt;q.x=nx}
+  for(const q of D.pl)dunPlat(D,q,dt);
   if(D.fall>0&&(D.fall-=dt)<=0){P.x=P.spl?P.spl.x:P.sx;P.y=P.spl?P.spl.y:P.sy;P.vx=P.vy=0;P.hp=Math.max(1,P.hp-P.max*.1);P.inv=1;D.hurt=.25;D.cmb=0;dunPart(D,P.x,P.y,'#fff',10,120)}
   const gobs=D.pit.length?obs.concat(D.pit):obs;let mx=D.fall>0?0:D.jx,my=D.fall>0?0:D.jy,mg=Math.hypot(mx,my);if(mg>1){mx/=mg;my/=mg;mg=1}const mov=mg>.2;
   if(P.dash>0){const lf=P.dash;P.dash-=dt;if(P.jq){const k=Math.min(1,dt/lf);P.x+=(P.jq.x-P.x)*k;P.y+=(P.jq.y-P.y)*k}else{const v=(P.dT>.1?300+320*Math.max(0,P.dash)/P.dT:460);P.x+=P.fx*v*dt;P.y+=P.fy*v*dt}D.fx.push({k:'gh',x:P.x,y:P.y,t:.2});
@@ -353,9 +352,9 @@ function dunStep(D,dt){
   if(dr){if(P.y<WT-8){D.next=true;D.nk=dr.k;D.mi=dr.i;return}}else P.y=Math.max(WT+P.r-4,P.y);
   P.y=Math.min(H-WB-P.r,P.y);
   if(D.hole&&D.fall<=0&&P.dash<=0){D.fall=.55;P.inv=Math.max(P.inv,.6);D.hole=null;dunSfx('da')}
-  if(D.fall<=0&&P.dash<=0){const on=g=>D.pl.find(q=>Math.abs(P.x-q.x)<q.w/2+g&&Math.abs(P.y-q.y)<q.h/2+g);let q=on(4);
+  if(D.fall<=0&&P.dash<=0){const on=g=>D.pl.find(q=>!(q.off>0)&&Math.abs(P.x-q.x)<q.w/2+g&&Math.abs(P.y-q.y)<q.h/2+g);let q=on(4);
     if(dunIn(P.x,P.y,D.pit,-5)){if(!q&&P.wd>0&&(q=on(20))){P.x=Math.max(q.x-q.w/2+4,Math.min(q.x+q.w/2-4,P.x));P.y=Math.max(q.y-q.h/2+4,Math.min(q.y+q.h/2-4,P.y))} // aiuto all'atterraggio
-      if(q){P.x+=q.vx*dt;P.spl=q;P.coy=0}else if((P.coy=(P.coy||0)+dt)>.09){P.coy=0;D.fall=.55;P.inv=Math.max(P.inv,.6);dunSfx('da')}}
+      if(q){P.x+=q.vx*dt;P.y+=(q.vy||0)*dt;P.spl=q;P.coy=0}else if((P.coy=(P.coy||0)+dt)>.09){P.coy=0;D.fall=.55;P.inv=Math.max(P.inv,.6);dunSfx('da')}}
     else{P.spl=null;P.coy=0;if((D.sft=(D.sft||0)+dt)>.12&&!D.trp.some(t=>t.k=='crollo'&&Math.abs(P.x-t.x)<t.w/2+8&&Math.abs(P.y-t.y)<t.h/2+8)){D.sft=0;P.sx=P.x;P.sy=P.y}}P.wd=0}else if(P.dash>0)P.wd=1;
   for(const q of D.spk){const c=(D.t+q.o)%2.8;q.up=c>2?1:0;q.wr=c>1.45&&c<=2;if(q.up){if(P.inv<=0&&D.fall<=0&&dunIn(P.x,P.y+6,[q.b],2))dunHurt(D,9*dunDmS(D.n));for(const e of D.en)if(!e.fly&&!e.dead&&e.sp<=0&&!(e.sk>0)&&dunIn(e.x,e.y,[q.b],2)){e.sk=1;dunHit(D,e,14*dunHpS(D.n),0)}}}
   /* attacco automatico */
@@ -404,6 +403,7 @@ function dunStep(D,dt){
   D.tok=0;for(const e of D.en)if(e.tel==1&&e.ai!='boss')D.tok++;
   for(const e of D.en){
     if(e.dead)continue;if(e.sp>0){e.sp-=dt;continue}
+    if(e.vul>0)e.vul-=dt;if(e.vt>0)e.vt-=dt;else if(e.af=='vampiro'&&e.hp<e.max)e.hp=Math.min(e.max,e.hp+e.max*.05*dt);
     e.fl=Math.max(0,e.fl-dt);if(e.rx>0)e.rx-=dt;if(e.sk>0)e.sk-=dt;if(e.shk>0)e.shk-=dt;
     if(e.kt>0){e.kt-=dt;const v=Math.hypot(e.kx,e.ky);e.x+=e.kx*dt;e.y+=e.ky*dt; // spinta: contro i muri fa male, nel vuoto è fatale
       const wall=e.x<WM+e.r||e.x>DW-WM-e.r||e.y<WT+e.r-4||e.y>H-WB-e.r||!e.fly&&dunIn(e.x,e.y,obs,e.r*.6);
@@ -495,12 +495,12 @@ const dunAHtml=(k,l)=>`<b class="re">${DAR[k][0]}</b><span><strong style="color:
 function dunLootUI(D){const el=$('#dp'),it=D.loot[0];if(!el||!it)return;if(it.ar){dunSfx('lv');D.joy=null;D.jx=D.jy=0;const M=D.meta,l=(M.ar||{})[it.ar]||0,c=M.arw;el.innerHTML=`<h2>🏺 ${l?'Artefatto potenziato':'Artefatto!'}</h2><div class="dgi" style="--rc:#ffb52e">${dunAHtml(it.ar,Math.min(5,l+1))}</div>${c&&c!=it.ar?`<p class="muted">Ora porti</p><div class="dgi old" style="--rc:#ffb52e">${dunAHtml(c,M.ar[c])}</div>`:''}<button class="btn" onclick="dunLootDo(1)">${c==it.ar?'Continua':'Porta con te'}</button>${c&&c!=it.ar?'<button class="btn sec" onclick="dunLootDo(0)">Tieni quello che hai</button>':''}`;el.hidden=false;return}const cur=(D.meta.gear||{})[it.s],up=dunGV(it)>dunGV(cur);dunSfx('lv');D.joy=null;D.jx=D.jy=0;
   el._t=Date.now();if(!it.sn){it.sn=1;if(!DMUTE&&typeof tune=='function')tune([392,494,587,784,988,1175].slice(0,it.q+3));if(it.q==3)vib([40,40,120])}el.innerHTML=`<div class="lrv q${it.q}" style="--rc:${DGQ[it.q][1]}"><i></i><b>${dunGIco(it)}</b>${D.tris?'<em>Tris!</em>':''}</div><h2>${it.q==3?'🌟 Leggendario!':'Hai trovato '+(it.s=='corazza'?'una corazza':it.s=='elmo'?'un elmo':it.s=='anello'?'un anello':'un amuleto')}</h2>${dunLootCard(D,it)}<button class="btn ${up?'':'sec'}" onclick="dunLootDo(1)">Indossa</button><button class="btn ${up?'sec':''}" onclick="dunLootDo(0)">Metti in borsa</button>`;el.hidden=false}
 function dunLootDo(w){const D=DN;if(!D||!D.loot.length||Date.now()-($('#dp')._t||0)<650)return;dunLoot(D,!!w);const M=dunMeta();if(M.run){M.run.k='lotta';M.run.hp=D.p.hp}save();$('#dp').hidden=true;if(D.loot.length)dunLootUI(D);else if(D.pick)dunPickUI(D)}
-function dunAdvance(D){const M=dunMeta(),P=D.p,b0=M.best;dunBank(D);M.best=Math.max(M.best,D.n);soloRecord('cripta',D.n);if(!DPEACE[D.kind])M.wx[P.w]=(M.wx[P.w]||0)+1;const ac=dunStats(D);D.n++;M.run={gi:D.gi,fk:D.fk,map:D.map,mi:D.mi,el:D.rel||undefined,fen:D.fen,n:D.n,hp:P.hp,w:P.w,lv:P.lv,xp:P.xp,pk:P.pk.slice(),k:D.nk};save();if(ac.length&&typeof toast=='function')toast('🏅 Impresa: '+ac.map(a=>a[2]).join(', ')+' · +'+ac.reduce((t,a)=>t+a[4],0)+' 🪙');
+function dunAdvance(D){const M=dunMeta(),P=D.p,b0=M.best;dunBank(D);M.best=Math.max(M.best,D.n);dunDayHit(D,D.n);soloRecord('cripta',D.n);if(!DPEACE[D.kind])M.wx[P.w]=(M.wx[P.w]||0)+1;const ac=dunStats(D);D.n++;M.run={gi:D.gi,day:D.day,fk:D.fk,map:D.map,mi:D.mi,el:D.rel||undefined,fen:D.fen,n:D.n,hp:P.hp,w:P.w,lv:P.lv,xp:P.xp,pk:P.pk.slice(),k:D.nk};save();if(ac.length&&typeof toast=='function')toast('🏅 Impresa: '+ac.map(a=>a[2]).join(', ')+' · +'+ac.reduce((t,a)=>t+a[4],0)+' 🪙');
   const nw=Object.keys(DWP).find(k=>DWP[k].unl&&!M.own[k]&&DWP[k].unl<=M.best);if(nw){M.own[nw]=1;save();if(typeof toast=='function')toast('Arma in regalo: '+DWP[nw].e+' '+DWP[nw].t)}if(D.lvup){if(typeof toast=='function')toast('⬆️ Eroe al livello '+M.lv+': punti statistica da assegnare');D.lvup=0}dunRoom(D);M.run.map=D.map;M.run.mi=D.mi;save();if(D.n%5==1&&typeof dunMapUI=='function')dunMapUI(D,1)}
 function dunOver(D){
-  stopAll();const M=dunMeta(),n=D.n-1,tano=dunTano(M,D);{const g=(D.gi||[]).length;if(g){M.gir=M.gir||{};M.gir[g]=Math.max(M.gir[g]||0,D.n)}}dunBank(D);M.best=Math.max(M.best,n);const ac=dunStats(D);M.run=null;save();DN=null;
+  stopAll();const M=dunMeta(),n=D.n-1,tano=dunTano(M,D);{const g=(D.gi||[]).length;if(g){M.gir=M.gir||{};M.gir[g]=Math.max(M.gir[g]||0,D.n)}}dunBank(D);M.best=Math.max(M.best,n);const ac=dunStats(D);M.run=null;save();DN=null;const sum=dunSumH(M,D);
   tune([392,330,262]);vib([80,50,120]);
   screen({top:{title:'🗡️ Sotterranei'},body:`<div class="center"><div class="logo">🪦</div><h1>Sei caduto alla stanza <span>${D.n}</span></h1><div class="bigscore">${n}<small>stanze superate</small></div>
-    <p class="sub">Livello ${D.p.lv} · ${D.kills} nemici · combo migliore ×${D.best} · 🪙 ${Math.floor(D.coins)} monete</p><p class="muted">Record: ${M.best} stanze. Eroe al livello ${M.lv}${dunPts(M)?': hai '+dunPts(M)+' punti da assegnare':''}.</p><p class="becco">${tano}</p></div>${ac.map(a=>`<section class="card"><b>🏅 Impresa: ${a[2]}</b><p class="muted" style="margin:4px 0 0">+${a[4]} 🪙</p></section>`).join('')}`,
-   foot:`<button class="btn big" onclick="dunPlay()">🔁 Riprova</button><button class="btn sec" onclick="dunMenu()">Eroe, armi e magie</button>`});RBACK=dunMenu;
+    <p class="sub">Livello ${D.p.lv} · ${D.kills} nemici · combo migliore ×${D.best} · 🪙 ${Math.floor(D.coins)} monete</p><p class="muted">Record: ${M.best} stanze. Eroe al livello ${M.lv}${dunPts(M)?': hai '+dunPts(M)+' punti da assegnare':''}.</p><p class="becco">${tano}</p></div>${sum}${ac.map(a=>`<section class="card"><b>🏅 Impresa: ${a[2]}</b><p class="muted" style="margin:4px 0 0">+${a[4]} 🪙</p></section>`).join('')}`,
+   foot:`<button class="btn big" onclick="${D.day==dDay()?'dunDayGo()':'dunPlay()'}">🔁 Riprova${D.day?' la sfida':''}</button><button class="btn sec" onclick="dunMenu()">Eroe, armi e magie</button>`});RBACK=dunMenu;
 }

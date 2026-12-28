@@ -23,6 +23,7 @@ Live: https://freesbeita.github.io/serata/
 - `js/cripta-tatto.js` – suoni dei colpi, zoom della telecamera, danno da contatto.
 - `js/cripta-horror.js` – incubo, blackout, mimi, suoni. `js/cripta-storia.js` – trama: pagine, cose restituite, finale, Diario.
 - `js/cripta-musica.js` – musica generata (calma, lotta, boss, incubo). `js/cripta-patti.js` – rarità dei talenti, forme finali delle armi, patti, giuramenti, commenti di Tano.
+- `js/cripta-sfide.js` – mosse uniche dei guardiani, caratteri delle élite, traversate, sfida del giorno, riepilogo dopo la caduta.
 - `js/cripta-veste.js` – equipaggiamento disegnato addosso all'eroe e nelle icone.
 - `sw.js` + `js/main.js` – aggiornamento automatico: a ogni rilascio alzare insieme `CACHE` e `APPV`.
 - `js/cripta-trappole.js` – trappole, mostri di ogni ambiente, arene dei boss. `js/cripta-mostri.js` – luce e volume dei mostri, disegno delle trappole, minimappa.

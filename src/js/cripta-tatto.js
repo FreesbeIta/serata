@@ -22,5 +22,5 @@ function dunTouch(k){const P=(DN&&DN.p)||{},n=typeof performance!='undefined'?pe
 const DZM=[1.42,1.24,1];
 function dunZoom(D){if(D.s0==null&&D.s==2)return 1;const o=dunOp('zoom')||0,z=DZM[o]||DZM[0];return D.boss?1+(z-1)*.45:D.kind=='orda'?1+(z-1)*.65:z}
 /* Contatto: un nemico che cammina ti fa male solo se resta addosso; se carica o salta, subito */
-function dunContact(D,e,dt){const P=D.p,on=Math.hypot(P.x-e.x,P.y-e.y)<e.r+P.r-2;if(!on||e.stn>0||e.kt>0){e.ct=Math.max(0,(e.ct||0)-dt*2);return false}
+function dunContact(D,e,dt){if(e.lz>16)return false;const P=D.p,on=Math.hypot(P.x-e.x,P.y-e.y)<e.r+P.r-2;if(!on||e.stn>0||e.kt>0){e.ct=Math.max(0,(e.ct||0)-dt*2);return false}
   if(e.k=='boss'||e.st==2||!e.spd)return true;e.ct=(e.ct||0)+dt;return e.ct>.2}
