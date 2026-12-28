@@ -515,3 +515,6 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 .tls.sm{justify-content:center;margin:4px 0 14px}.tls.sm span{position:relative;width:38px;height:38px;border-radius:12px;border:2px solid var(--rc);display:flex;align-items:center;justify-content:center;font-size:19px}
 .nxt p{display:flex;gap:10px;align-items:center;margin:8px 0 0;font-size:15.5px}.nxt i{font-style:normal;font-size:22px;width:28px;text-align:center}
 .dgo{display:grid;grid-template-columns:1fr 92px;gap:9px}.dgo .btn{margin:0}.dgo .sec{font-size:22px;line-height:1.1;padding:4px}.dgo small{display:block;font-size:12.5px;font-weight:600}
+
+/* ---------- v30: primi passi ---------- */
+.dbar button.tip{box-shadow:0 0 0 4px #ffc933,0 0 22px #ffc933aa;transform:scale(1.08)}

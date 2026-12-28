@@ -33,7 +33,7 @@ const DINTRO=['Fossabianca','Ti svegli con la terra in bocca. Un vecchio con la 
 const dLo=M=>{const L=M.lore=M.lore||{};L.p=L.p||{};L.b=L.b||{};return L};
 const dLoN=M=>Object.keys(dLo(M).p).length;
 /* a inizio stanza: una pagina per piano, finché l'ambiente ne ha di nuove */
-function dunPage(D){const M=D.meta;if(!M||!D.p)return;const f=Math.floor((D.n-1)/5),r=(D.n-1)%5,Z=f%5,L=dLo(M),i=DLORE[Z].findIndex((_,i)=>!L.p[Z+'-'+i]);if(i<0||D.pgf===f||r==4||/prova|incubo/.test(D.kind)||Math.random()>(r==3||!dLoN(M)?1:.4))return;
+function dunPage(D){const M=D.meta;if(!M||!D.p)return;const f=Math.floor((D.n-1)/5),r=(D.n-1)%5,Z=f%5,L=dLo(M),i=DLORE[Z].findIndex((_,i)=>!L.p[Z+'-'+i]);if(i<0||D.n<2||D.pgf===f||r==4||/prova|incubo/.test(D.kind)||Math.random()>(r==3||!dLoN(M)?1:.4))return;
   const P=D.p,{F}=dunFlow(D,P.x,Math.min(P.y,D.H-WB-70)),C=Math.ceil(DW/20);for(let j=0;j<80;j++){const a=Math.random()*6.28,q=dR(100,300),x=P.x+Math.cos(a)*q,y=P.y+Math.sin(a)*q;if(x<36||x>DW-36||y<WT+44||y>D.H-WB-40||dunIn(x,y,D.obs,20)||dunIn(x,y,D.pit,18)||dunOn(D,x,y)||!(F[Math.floor(y/20)*C+Math.floor(x/20)]>=0)||D.it.some(o=>Math.hypot(o.x-x,o.y-y)<50))continue;D.pgf=f;D.it.push({k:'pag',id:Z+'-'+i,x,y});return}}
 function dunTell(D,c){(D.sto=D.sto||[]).push(c)}
 function dunPageGet(D,it){it.used=1;it.gone=1;const [z,i]=it.id.split('-').map(Number),L=dLo(D.meta);L.p[it.id]=1;const p=DLORE[z][i];dunTell(D,{e:'📜',t:p[0],b:p[1],s:`Pagina ${dLoN(D.meta)} di 15 · la ritrovi nel Diario`,pg:1});if(!DMUTE&&typeof ac=='function')dunNoise(.22,2200,4200,.1,1.5)}

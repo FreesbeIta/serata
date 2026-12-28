@@ -172,7 +172,7 @@ const DSH={
  due:{n:'Due camere',w:1.9,h:2.3,m:(W,H)=>[[0,H*.45,W*.38,46],[W*.62,H*.45,W*.38,46]]},
  caverna:{n:'Caverna',w:2,h:2.3,m:(W,H)=>{const o=[];for(let i=0;i<5;i++){const y=H*(.2+i*.13),a=W*(.06+Math.random()*.2),b=W*(.06+Math.random()*.2);o.push([0,y,a,H*.13],[W-b,y,b,H*.13])}return o}}
 };
-function dunShapeFor(D,n,kd){const K=Object.keys(DSH).filter(k=>k!=D.lsh&&k!=D.lsh2&&(kd!='orda'||/salone|piazza|anello|ottagono|croce/.test(k))),k=n==2&&D.lsh!='salone'&&D.lsh!='corridoio'?pick(['salone','corridoio']):pick(K);D.lsh2=D.lsh;D.lsh=k;const f=n<3?.62:n<5?.82:1,S=DSH[k];return f==1?S:Object.assign({},S,{w:Math.max(1,S.w*f),h:Math.max(1,S.h*f)})} // i primi piani sono più raccolti
+function dunShapeFor(D,n,kd){const K=Object.keys(DSH).filter(k=>k!=D.lsh&&k!=D.lsh2&&(kd!='orda'||/salone|piazza|anello|ottagono|croce/.test(k))),k=n==2&&D.lsh!='salone'&&D.lsh!='corridoio'?pick(['salone','corridoio']):pick(K);D.lsh2=D.lsh;D.lsh=k;const f=n<3?.55:n<5?.68:n<11?.8:.9,S=DSH[k];return f==1?S:Object.assign({},S,{w:Math.max(1,S.w*f),h:Math.max(1,S.h*f)})} // i primi piani sono più raccolti
 /* costruisce la stanza e controlla che porte e centro siano raggiungibili: se no riprova */
 function dunBuild(D,n,sh,sx,kd){const H=D.H,ov=(a,b,g)=>a[0]-g<b[0]+b[2]&&a[0]+a[2]+g>b[0]&&a[1]-g<b[1]+b[3]&&a[1]+a[3]+g>b[1],y0=H-WB-26;D.rf=null;
   for(let q=0;q<26;q++){D.gk=null;if(kd=='orda'){D.obs=[];D.pit=[];D.spk=[];D.tz=[]}else dunMap(D,n);const m=(sh.m?sh.m(DW,H):[]).map(b=>{const c=b.map(Math.round);if(c[0]<=0){c[2]+=c[0];c[0]=0}c.push(1);return c});
