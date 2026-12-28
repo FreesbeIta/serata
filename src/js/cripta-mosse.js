@@ -2,6 +2,10 @@
    🗡️ SOTTERRANEI — mosse: serie di colpi, attacco in corsa, nemici che
    volano, passi e pose. Le pose sono solo disegno e non toccano i comandi.
    ===================================================================== */
+/* fendente: parte di scatto e rallenta in fondo */
+const dSwE=u=>1-Math.pow(1-Math.max(0,Math.min(1,u*1.12)),2.5);
+/* l'arma non salta da una posa all'altra: dopo il colpo torna indietro con calma */
+function dWpn(P,T,to,sw){const dt=Math.max(0,Math.min(.05,T-(P._wt==null?T:P._wt)));P._wt=T;if(P._wr==null||!isFinite(P._wr))P._wr=to;let d=to-P._wr;d=Math.atan2(Math.sin(d),Math.cos(d));P._wr+=d*Math.min(1,dt*(sw?75:P.mv?5:13));return P._wr}
 const DMVT={a1:.22,a2:.22,fin:.34,spin:.36,slam:.32,thrust:.24,rec:.16,corsa:.3,giro:.4,salto:.42};
 function dunMv(P,k,a){P.mv={k,t:DMVT[k],T:DMVT[k],a:a==null?P.aa:a,d:P.sd||1}}
 const dunMvK=(P,W)=>P.cn==3?(W.k=='slam'?'slam':P.w=='falce'?'spin':W.k=='thrust'?'thrust':W.melee?'fin':'rec'):W.k=='thrust'?'thrust':W.k=='slam'?'slam':W.melee?'a'+(P.cn||1):'rec';
@@ -17,7 +21,7 @@ function dunDashAtk(D){const P=D.p,W=DWP[P.w],L=dunFree(D);let a=Math.atan2(P.fy
 function dunLaunch(D,e,v){if(e.k=='boss'||!e.spd||e.fly||e.dead||e.k=='totem'||e.k=='golem')return;e.avz=Math.max(e.avz||0,v*(e.el?.6:1)*Math.min(1.15,13/e.r));if(!(e.az>0))e.az=.1;if(e.tel){e.tel=0;e.st=0;e.t=.8}e.stn=Math.max(e.stn,.45)}
 function dunAirDmg(D,e,dmg,src){if(src&&D.an=='luna'&&!(e.az>0)&&Math.random()<.35)dunLaunch(D,e,150);if(!src||!(e.az>4))return dmg;e.avz=Math.max(e.avz,85);if(!e.jg){e.jg=1;D.jgl=(D.jgl||0)+1;dunSay(D,e.x,e.y-e.az-e.r-12,'Al volo!','#ffd24a')}return dmg*1.25}
 function dunAir(D,dt){for(const e of D.en){if(!(e.az>0))continue;e.avz-=(D.an=='luna'?300:640)*dt;e.az+=e.avz*dt;e.stn=Math.max(e.stn,.08);if(e.az<=0){e.az=0;e.avz=0;e.jg=0;e.lnd=D.t;dunPart(D,e.x,e.y+e.r*.6,'#cdbfa8',6,90);D.fx.push({k:'rg',x:e.x,y:e.y+e.r*.6,r:e.r*2,t:.22,c:'#d9c2a0'});for(const o of D.en)if(o!==e&&!o.dead&&!(o.sp>0)&&!(o.az>0)&&Math.hypot(o.x-e.x,o.y-e.y)<e.r+o.r+8&&(o.bwl||0)<D.t){o.bwl=D.t+.6;dunHit(D,o,dunAD(D.p,.5),Math.atan2(o.y-e.y,o.x-e.x),0,170)}}}}
-function dunMosse(D,dt){const P=D.p;if(P.mv&&(P.mv.t-=dt)<=0)P.mv=null;if(P.dat>0)P.dat-=dt;dunAir(D,dt);
+function dunMosse(D,dt){const P=D.p;if(P.mv&&/corsa|giro|salto|fin|spin/.test(P.mv.k)&&!(P.dash>0)&&(P.ght=(P.ght||0)-dt)<=0){P.ght=.045;const s=Math.sin((1-P.mv.t/P.mv.T)*Math.PI);D.fx.push({k:'gh',x:P.x+Math.cos(P.mv.a)*10*s,y:P.y+Math.sin(P.mv.a)*7*s-(/fin|salto/.test(P.mv.k)?14*s:0),t:.16})}if(P.mv&&(P.mv.t-=dt)<=0)P.mv=null;if(P.dat>0)P.dat-=dt;dunAir(D,dt);
   /* passi: polvere in corsa e frenata quando inverti */
   const v=Math.hypot(P.vx||0,P.vy||0);if(v>90&&!(P.dash>0)&&D.fall<=0&&!D.pause){P.stp=(P.stp||0)+dt*v/150;const j=D.jx*P.vx+D.jy*P.vy;if(j<-v*.35&&!(P.skd>D.t)){P.skd=D.t+.35;for(let i=0;i<5;i++)D.fx.push({k:'p',x:P.x+dR(-5,5),y:P.y+12,vx:P.vx*.5+dR(-25,25),vy:P.vy*.35-dR(5,30),t:dR(.25,.4),c:'#cdbfa8',s:dR(3,5)})}else if(P.stp>.34){P.stp=0;if(D.fx.length<110)D.fx.push({k:'p',x:P.x-P.vx*.04,y:P.y+13,vx:-P.vx*.12,vy:-14,t:.3,c:'rgba(205,191,168,.75)',s:3.2})}}
   /* la telecamera accompagna il colpo per un istante */
@@ -26,9 +30,9 @@ function dunKickCam(D,a,p){if(dunOp('noshk'))return;D.kx0=Math.cos(a)*p||.01;D.k
 /* posa dell'eroe: spostamenti morbidi, sempre a zero all'inizio e alla fine */
 function dunMvPose(x,P){const m=P.mv;if(!m)return;const p=1-m.t/m.T,s=Math.sin(p*Math.PI),e=1-(1-p)*(1-p),cx=Math.cos(m.a),cy=Math.sin(m.a),sg=cx<0?-1:1,st=(k,q)=>{x.rotate(m.a);x.scale(1+k,1-q);x.rotate(-m.a)};
   switch(m.k){
-    case 'a1':case 'a2':x.translate(cx*7*s,cy*5*s);x.rotate(m.d*.2*Math.sin(p*Math.PI*2)+sg*.1*s);x.scale(1+.05*s,1-.04*s);break;
-    case 'thrust':x.translate(cx*11*s,cy*8*s);x.rotate(sg*.16*s);st(.1*s,.07*s);break;
-    case 'fin':x.translate(cx*10*s,cy*7*s-15*s);x.rotate(sg*(-.32*Math.sin(p*Math.PI*2)));x.scale(1-.06*s,1+.09*s);break;
+    case 'a1':case 'a2':x.translate(cx*10*s,cy*7*s);x.rotate(m.d*.24*Math.sin(p*Math.PI*2)+sg*.17*s);st(.1*s,.07*s);break;
+    case 'thrust':x.translate(cx*15*s,cy*11*s);x.rotate(sg*.2*s);st(.16*s,.1*s);break;
+    case 'fin':x.translate(cx*14*s,cy*10*s-18*s);x.rotate(sg*(-.32*Math.sin(p*Math.PI*2)));x.scale(1-.06*s,1+.09*s);break;
     case 'slam':x.translate(cx*8*s,cy*6*s-20*Math.sin(Math.min(1,p*1.5)*Math.PI));if(p>.62){const q=Math.sin((p-.62)/.38*Math.PI);x.scale(1+.16*q,1-.16*q)}break;
     case 'spin':case 'giro':{const c=Math.cos(e*Math.PI*2);x.translate(0,-5*s);x.scale((c<0?-1:1)*Math.max(.22,Math.abs(c)),1+.05*s);break}
     case 'corsa':x.translate(cx*15*s,cy*11*s);x.rotate(sg*.3*s);st(.17*s,.12*s);break;

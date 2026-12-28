@@ -9,10 +9,11 @@ const DHV={
  maglio:['🔨','Maglio','Spacchi il pavimento: chi è vicino resta stordito'],
  richiamo:['🧲','Richiamo','Trascini a te i nemici e li fai scontrare'],
  eco:['🔮','Eco','Lanci gratis la tua prima magia']};
-const DCHT=.6,DCH0=.16;
+const DCHT=.9,DCH0=.24;
 /* vuole colpire adesso? in automatico appena può, col tasto solo quando premi */
-function dunWant(D,W,mov,live){const P=D.p;if(!D.man)return live.length>0&&(!W.still||!mov);if(!(P.q>0))return false;P.q=0;if(P.dat>0){dunDashAtk(D);return false}
-  const rg=W.melee?W.rng*P.area:W.lob?235:275;if(live.some(e=>Math.hypot(e.x-P.x,e.y-P.y)-(W.melee?e.r:0)<rg))return true;
+function dunWant(D,W,mov,live){const P=D.p;if(!D.man)return live.length>0&&(!W.still||!mov);const hold=D.hd&&D.ch>.12&&!(P.q>0);if(!(P.q>0)&&!hold)return false;P.q=0;if(P.dat>0){dunDashAtk(D);return false}
+  const rg=W.melee?W.rng*P.area:W.lob?235:275;if(live.some(e=>Math.hypot(e.x-P.x,e.y-P.y)-(W.melee?e.r:0)<rg))return true;if(hold)return false; // tenendo premuto si colpisce solo chi è a tiro
+ 
   const m=Math.hypot(D.jx,D.jy),a=m>.2?Math.atan2(D.jy,D.jx):Math.atan2(P.fy||-1,P.fx||0);P.aa=a;P.acd=W.cd/P.as*.8;dunMv(P,W.k=='thrust'?'thrust':W.k=='slam'?'slam':W.melee?(P.sd>0?'a1':'a2'):'rec',a);dunSfx(W.melee?'sw':'sh'); // a vuoto: rompe casse e tira dritto
   if(W.melee){D.fx.push(W.k=='thrust'?{k:'th',a,r:rg,t:.16}:{k:'sl',a,h:W.half||1,r:rg,t:.2,d:(P.sd=-(P.sd||1))});dunHitObj(D,P.x+Math.cos(a)*rg*.6,P.y+Math.sin(a)*rg*.6,rg*.5,a)}
   else if(W.lob)D.lob.push({x:P.x,y:P.y,tx:P.x+Math.cos(a)*150,ty:P.y+Math.sin(a)*150,t:.5,T:.5,r:54*P.area,dmg:dunAD(P,W.dmg),k:'bomb'});
@@ -33,7 +34,7 @@ function dunHeavy(D){const P=D.p,L=dunFree(D);if(D.fall>0||!(D.hv||[]).length)re
 /* scelta del colpo caricato: tre carte */
 function dunHvOpts(D){return shuf(Object.keys(DHV).filter(k=>!D.hv.includes(k)&&(k!='eco'||D.p.sp[0]))).slice(0,3)}
 function dunHvUI(D){const el=$('#dp');if(!el)return;const o=D.hvo=dunHvOpts(D);if(!o.length){D.hvq=0;return}D.pause=true;D.joy=null;D.jx=D.jy=0;D.hd=0;D.ch=0;dunSfx('lv');
-  el.innerHTML=`<h2>${D.hv.length?'Unisci un altro colpo':'Il tuo colpo caricato'}</h2><p class="muted">${D.hv.length?'Partirà insieme a: '+D.hv.map(k=>DHV[k][0]+' '+DHV[k][1]).join(', '):'Tieni premuto ⚔️ e poi lascia'}</p><div class="tcs n${o.length}">${o.map((k,i)=>`<button class="tcd" style="--rc:#ffc933;--i:${i}" onclick="dunHvTake(${i})"><em>Caricato</em><i>${DHV[k][0]}</i><strong>${DHV[k][1]}</strong><small>${DHV[k][2]}</small></button>`).join('')}</div>`;el._t=Date.now();el.hidden=false}
+  el.innerHTML=`<h2>${D.hv.length?'Unisci un altro colpo':'Il tuo colpo caricato'}</h2><p class="muted">${D.hv.length?'Partirà insieme a: '+D.hv.map(k=>DHV[k][0]+' '+DHV[k][1]).join(', '):'Tieni premuto ⚔️ e lascia quando il cerchio è pieno'}</p><div class="tcs n${o.length}">${o.map((k,i)=>`<button class="tcd" style="--rc:#ffc933;--i:${i}" onclick="dunHvTake(${i})"><em>Caricato</em><i>${DHV[k][0]}</i><strong>${DHV[k][1]}</strong><small>${DHV[k][2]}</small></button>`).join('')}</div>`;el._t=Date.now();el.hidden=false}
 function dunHvTake(i,f){const D=DN;if(!D||!D.hvo||!f&&Date.now()-($('#dp')._t||0)<380)return;D.hv.push(D.hvo[i]);D.hvo=null;D.hvq=0;const M=dunMeta();if(M.run)M.run.hv=D.hv.slice();save();$('#dp').hidden=true;if(!D.pick&&!D.loot.length)D.pause=false}
 
 /* ---------- Missioni: cinque stanze che non si vincono ammazzando tutti ---------- */
@@ -76,7 +77,7 @@ DAI.ladro=(D,e,ux,uy,d,sf)=>{const P=D.p;if(e.st==1){if(e.t<=0)e.st=0;return}e.r
 /* il doppio combatte come te: gira, para la distanza, affonda, schiva i colpi caricati; dopo la serie resta scoperto */
 DAI.doppio=(D,e,ux,uy,d,sf)=>{const sd=Math.sin(D.t*.7+e.ph)>0?1:-1;e.dg=(e.dg||0)-sf;const aim=()=>{e.cx=ux;e.cy=uy};
   if(e.st==0){const m=d>125?1:d<80?-.7:0;e.x+=(ux*m-uy*sd*.7)*e.spd*sf;e.y+=(uy*m+ux*sd*.7)*e.spd*sf;
-    if(e.dg<=0&&(D.ch>.35&&d<150||D.sh.some(s=>Math.hypot(s.x-e.x,s.y-e.y)<62))){e.dg=2.8;e.st=5;e.t=.17;e.cx=-uy*sd;e.cy=ux*sd;D.fx.push({k:'rg',x:e.x,y:e.y,r:26,t:.25,c:'#b06cff'});return}
+    if(e.dg<=0&&(D.ch>DCHT*.85&&d<150||D.sh.some(s=>Math.hypot(s.x-e.x,s.y-e.y)<62))){e.dg=2.8;e.st=5;e.t=.17;e.cx=-uy*sd;e.cy=ux*sd;D.fx.push({k:'rg',x:e.x,y:e.y,r:26,t:.25,c:'#b06cff'});return}
     if(e.t<=0&&d<175){e.st=1;e.t=.46;e.tel=1;aim()}}
   else if(e.st==1){if(e.t<=0){e.st=2;e.t=.25;e.tel=0;dunSfx('sw')}}
   else if(e.st==2){e.x+=e.cx*430*sf;e.y+=e.cy*430*sf;if(e.t<=0){if(e.cn>0){e.cn--;e.st=1;e.t=.3;e.tel=1;aim()}else{e.st=3;e.t=1;e.vul=1;dunSay(D,e.x,e.y-28,'Scoperto!','#8fe0ff')}}}

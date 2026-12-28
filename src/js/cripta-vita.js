@@ -10,6 +10,7 @@ function dunPose(x,D,e,T){if(!e.hp||e.dd)return;
   /* ferita: scarto e rotazione che si smorzano */
   if(e._h!=null&&e.hp<e._h-.5&&e.fl>0){e._ht=T;e._hd=(e.kx||0)<0?-1:1}e._h=e.hp;const h=e._ht!=null?1-(T-e._ht)/.26:0;
   if(h>0&&h<=1){const f=(D.p.x<e.x?-1:1)*(e.k=='boss'?.25:1);x.translate(-h*4*Math.abs(f),0);x.rotate(-.42*h*Math.abs(f));x.scale(1+.16*h,1-.13*h)}
+  {const q=e.ht!=null&&e.k!='totem'?1-(T-e.ht)/.17:0;if(q>0&&q<=1){const b=e.k=='boss'?.35:1,s=Math.sin(q*Math.PI*.5);x.translate(Math.cos(e.ha)*7*s*b,Math.sin(e.ha)*5*s*b);x.rotate(e.ha);x.scale(1-.2*s*b,1+.14*s*b);x.rotate(-e.ha)}}
   if(e.az>0){const q=e.az/34;x.rotate(-.9*Math.min(1,q));x.scale(1-.06*q,1+.08*q);return}{const q=e.lnd!=null?1-(T-e.lnd)/.18:0;if(q>0&&q<=1)x.scale(1+.26*q,1-.24*q)}
   if(e.frz>0||e.stn>0){if(e.stn>0&&!(e.frz>0))x.rotate(Math.sin(T*9)*.13);return}
   const w=e.tel?Math.max(0,Math.min(1,1-e.t/(DWU[e.ai]||.6))):0;if(e._w>.5&&!w)e._sh=T;e._w=w;const r=e._sh!=null?1-(T-e._sh)/.24:0,s=r>0&&r<=1?r:0,c=e.ph||0;
@@ -69,7 +70,7 @@ const dunBody0a=(x,D,e,sc,al)=>{const o=dunBodyPre;dunBodyPre=null;dunBody0(x,D,
 let dunHero0=dunHero;
 dunHero=function(x,D){const P=D.p,T=D.t,by=P.y+12;if(D.dead||P.sp==null&&D.s==2&&!D.V)return D.dead?dunFallen(x,D):dunHero0(x,D);
   /* valori ammorbiditi: l'eroe non scatta più da una posa all'altra */
-  const sm=Math.min(1,Math.max(.01,T-(P._t||T))*11);P._t=T;P.svx=(P.svx||0)+((P.vx||0)-(P.svx||0))*sm;P.svy=(P.svy||0)+((P.vy||0)-(P.svy||0))*sm;P.sfx=(P.sfx||0)+(P.fx-(P.sfx||0))*sm;P.sfy=(P.sfy||0)+(P.fy-(P.sfy||0))*sm;D.lx0=(D.lx0||0)+(P.fx-(D.lx0||0))*sm*.16;D.ly=(D.ly||0)+(P.fy-(D.ly||0))*sm*.16;
+  const sm=Math.min(1,Math.max(.01,T-(P._t||T))*11);P._t=T;P.svx=(P.svx||0)+((P.vx||0)-(P.svx||0))*sm;P.svy=(P.svy||0)+((P.vy||0)-(P.svy||0))*sm;{const m=P.mv&&!(P.dash>0)?P.mv:null,q=m?Math.min(1,sm*2.2):sm;P.sfx=(P.sfx||0)+((m?Math.cos(m.a):P.fx)-(P.sfx||0))*q;P.sfy=(P.sfy||0)+((m?Math.sin(m.a):P.fy)-(P.sfy||0))*q}D.lx0=(D.lx0||0)+(P.fx-(D.lx0||0))*sm*.16;D.ly=(D.ly||0)+(P.fy-(D.ly||0))*sm*.16;
   if(P.saa==null)P.saa=P.aa;let da=P.aa-P.saa;da=Math.atan2(Math.sin(da),Math.cos(da));P.saa+=da*Math.min(1,sm*2.4);const sa=Math.sin(P.saa);if(sa<-.45)P.abk=true;else if(sa>-.15)P.abk=false;if(D.ul)P.abk=false;if(P.sfy<-.7)P.fbk=true;else if(P.sfy>-.4)P.fbk=false;
   if(P._hp!=null&&P.hp<P._hp-1&&D.hurt>0&&!(T-P._ht<.4))P._ht=T;P._hp=P.hp;const h=P._ht!=null?1-(T-P._ht)/.3:0,c=P.cst>0?P.cst/.35:0,a0=P.aa,mv=Math.hypot(D.jx,D.jy)>.2;
   if(D.clear&&D.kind&&!DPEACE[D.kind]&&D.kind!='fuga'){if(P._cl!==D.n){P._cl=D.n;P._vt=T}}const v=P._vt!=null?1-(T-P._vt)/1.15:0,win=v>0&&v<=1&&!mv&&P.dash<=0;
