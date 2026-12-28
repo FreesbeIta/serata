@@ -518,3 +518,8 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 
 /* ---------- v30: primi passi ---------- */
 .dbar button.tip{box-shadow:0 0 0 4px #ffc933,0 0 22px #ffc933aa;transform:scale(1.08)}
+
+/* ---------- v31: tasto d'attacco ---------- */
+#da{position:absolute;right:10px;bottom:50px;width:86px;height:86px;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:rgba(255,77,94,.62);font-size:36px;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#da.sx{right:auto;left:10px}#da.on{transform:scale(.92);background:rgba(255,120,60,.85);border-color:#ffd24a}#da.tip{box-shadow:0 0 0 5px #ffc933,0 0 26px #ffc933}
+.dpick{z-index:2}

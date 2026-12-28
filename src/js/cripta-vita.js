@@ -71,7 +71,7 @@ dunHero=function(x,D){const P=D.p,T=D.t,by=P.y+12;if(D.dead||P.sp==null&&D.s==2&
   const sm=Math.min(1,Math.max(.01,T-(P._t||T))*11);P._t=T;P.svx=(P.svx||0)+((P.vx||0)-(P.svx||0))*sm;P.svy=(P.svy||0)+((P.vy||0)-(P.svy||0))*sm;P.sfx=(P.sfx||0)+(P.fx-(P.sfx||0))*sm;P.sfy=(P.sfy||0)+(P.fy-(P.sfy||0))*sm;D.lx0=(D.lx0||0)+(P.fx-(D.lx0||0))*sm*.16;D.ly=(D.ly||0)+(P.fy-(D.ly||0))*sm*.16;
   if(P.saa==null)P.saa=P.aa;let da=P.aa-P.saa;da=Math.atan2(Math.sin(da),Math.cos(da));P.saa+=da*Math.min(1,sm*2.4);const sa=Math.sin(P.saa);if(sa<-.45)P.abk=true;else if(sa>-.15)P.abk=false;if(D.ul)P.abk=false;if(P.sfy<-.7)P.fbk=true;else if(P.sfy>-.4)P.fbk=false;
   if(P._hp!=null&&P.hp<P._hp-1&&D.hurt>0&&!(T-P._ht<.4))P._ht=T;P._hp=P.hp;const h=P._ht!=null?1-(T-P._ht)/.3:0,c=P.cst>0?P.cst/.35:0,a0=P.aa,mv=Math.hypot(D.jx,D.jy)>.2;
-  if(D.clear&&D.kind&&!DPEACE[D.kind]){if(P._cl!==D.n){P._cl=D.n;P._vt=T}}const v=P._vt!=null?1-(T-P._vt)/1.15:0,win=v>0&&v<=1&&!mv&&P.dash<=0;
+  if(D.clear&&D.kind&&!DPEACE[D.kind]&&D.kind!='fuga'){if(P._cl!==D.n){P._cl=D.n;P._vt=T}}const v=P._vt!=null?1-(T-P._vt)/1.15:0,win=v>0&&v<=1&&!mv&&P.dash<=0;
   const fin=D.fx.find(f=>(f.k=='sl'||f.k=='th')&&f.fin),ps=fin?Math.sin(Math.min(1,1-fin.t/.2)*Math.PI):0,ld=P._dz&&P.dash<=0;if(ld)P._lt=T;P._dz=P.dash>0;const l=P._lt!=null?1-(T-P._lt)/.16:0;
   if(!D.ul)P.aa=P.saa;x.save();x.translate(P.x,by);
   if(h>0&&h<=1){x.translate(-(P.sfx||0)*5*h,0);x.rotate(-.18*h*((P.sfx||0)<0?-1:1))}

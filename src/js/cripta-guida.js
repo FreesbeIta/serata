@@ -1,16 +1,17 @@
 /* =====================================================================
    🗡️ SOTTERRANEI — primi passi e aiuti al movimento
-   M.tut: 0 muoversi, 1 colpire, 2 magia, 3 scatto, 4 abilità, 5 finito
+   M.tt: 0 muoversi, 1 colpire, 2 caricato, 3 magia, 4 scatto, 5 abilità, 6 finito
    ===================================================================== */
-const dTutOn=D=>!!D.meta&&D.meta.tut!=null&&D.meta.tut<5;
-function dunTut(D,dt){const M=D.meta,P=D.p;if(!M||DMUTE)return;if(M.tut==null)M.tut=(M.best||0)>=3?5:0;if(M.tut>=5)return;const s=M.tut,near=r=>D.en.some(e=>!e.dead&&e.sp<=0&&Math.hypot(e.x-P.x,e.y-P.y)<r),next=()=>{M.tut++;D.tu=null;D.tip=null;dunSfx('co')};
-  const u=D.tu||(D.tu={x:P.x,y:P.y,m:0,k:D.kills,did:P.did,sc:P.scd,w:0});u.w+=dt;D.tip=null;
+const dTutOn=D=>!!D.meta&&D.meta.tt!=null&&D.meta.tt<6;
+function dunTut(D,dt){const M=D.meta,P=D.p;if(!M||DMUTE)return;if(M.tt==null)M.tt=(M.best||0)>=3?D.man?1:6:0;if(M.tt>=6)return;const s=M.tt,near=r=>D.en.some(e=>!e.dead&&e.sp<=0&&Math.hypot(e.x-P.x,e.y-P.y)<r),next=()=>{M.tt=s==2&&(M.best||0)>=3?6:s+1;D.tu=null;D.tip=null;dunSfx('co')};
+  const u=D.tu||(D.tu={x:P.x,y:P.y,m:0,k:D.kills,did:P.did,sc:P.scd,w:0,nh:D.nh||0});u.w+=dt;D.tip=null;
   if(s==0){u.m+=Math.hypot(P.x-u.x,P.y-u.y);u.x=P.x;u.y=P.y;D.tip=['Trascina il dito sullo schermo per muoverti'];if(u.m>70)next()}
-  else if(s==1){D.tip=[DWP[P.w].melee?'Vai vicino al nemico: colpisci da solo':DWP[P.w].still?'Fermati: tiri da solo al più vicino':'Tiri da solo al nemico più vicino'];if(D.kills>u.k)next()}
-  else if(s==2){if(!P.sp[0])return next();if(P.scd>u.sc+.5)return next();u.sc=P.scd;if(P.scd<=0&&near(230))D.tip=['La magia è pronta: tocca il tasto',DSP[P.sp[0]][0],'ds']}
-  else if(s==3){if(P.did>u.did)return next();if(near(190)||u.w>25)D.tip=['Per schivare tocca',(DSC[P.sc]||DSC.ombra)[1],'dd']}
-  else if(s==4){if(P.ult<.3&&u.ok)return next();if(P.ult>=1){u.ok=1;if(near(300))D.tip=['Colpo speciale carico: tocca','Abilità','du']}}}
-function dunTipDraw(x,D,V){const t=D.tip,b=t?t[2]||'':'';if(D.tipb!==b&&typeof document!='undefined'){D.tipb=b;for(const i of ['ds','dd','du']){const q=document.getElementById(i);if(q)q.classList.toggle('tip',i==b)}}if(!t||D.dead||D.foc)return;const s=t[0]+(t[1]?' '+t[1]:'');x.textAlign='center';x.textBaseline='middle';x.font='700 15px Fredoka,system-ui';const w=Math.min(VW-16,x.measureText(s).width+30),y=b?V-WB-30:V*.27;x.fillStyle='rgba(255,201,51,.96)';dunRR(x,VW/2-w/2,y-17,w,34,17);x.fill();if(b){const u={ds:.48,dd:.92,du:.78}[b]*VW;x.beginPath();x.moveTo(Math.min(VW/2+w/2-22,u)-8,y+16);x.lineTo(Math.min(VW/2+w/2-22,u)+8,y+16);x.lineTo(Math.min(VW/2+w/2-22,u),y+26);x.fill()}x.fillStyle='#201600';x.fillText(s,VW/2,y+1,w-18)}
+  else if(s==1){D.tip=D.man?['Avvicinati e tocca','⚔️ per colpire','da']:['Vai vicino: colpisci da solo'];if(D.kills>u.k)next()}
+  else if(s==2){if(!D.man||!(D.hv||[]).length||(D.nh||0)>u.nh)return next();if(near(260))D.tip=['Tieni premuto ⚔️,','poi lascia: colpo caricato','da']}
+  else if(s==3){if(!P.sp[0])return next();if(P.scd>u.sc+.5)return next();u.sc=P.scd;if(P.scd<=0&&near(230))D.tip=['La magia è pronta: tocca',DSP[P.sp[0]][0],'ds']}
+  else if(s==4){if(P.did>u.did)return next();if(near(190)||u.w>25)D.tip=['Per schivare tocca',(DSC[P.sc]||DSC.ombra)[1],'dd']}
+  else if(s==5){if(P.ult<.3&&u.ok)return next();if(P.ult>=1){u.ok=1;if(near(300))D.tip=['Colpo speciale carico: tocca','Abilità','du']}}}
+function dunTipDraw(x,D,V){const t=D.tip,b=t?t[2]||'':'';if(D.tipb!==b&&typeof document!='undefined'){D.tipb=b;for(const i of ['ds','dd','du','da']){const q=document.getElementById(i);if(q)q.classList.toggle('tip',i==b)}}if(!t||D.dead||D.foc)return;const s=t[0]+(t[1]?' '+t[1]:'');x.textAlign='center';x.textBaseline='middle';x.font='700 15px Fredoka,system-ui';const w=Math.min(VW-16,x.measureText(s).width+30),y=V*.27;x.fillStyle='rgba(255,201,51,.96)';dunRR(x,VW/2-w/2,y-17,w,34,17);x.fill();x.fillStyle='#201600';x.fillText(s,VW/2,y+1,w-18)}
 /* spigoli: se spingi dritto contro un muro vicino al suo bordo, l'eroe ci gira intorno */
 function dunCorner(D,b,mx,my,dt){const P=D.p;if(!b||P.dash>0||D.fall>0)return;const v=P.spd*.8*dt,R=62,m=P.r+5,ok=(x,y)=>x>WM+P.r&&x<DW-WM-P.r&&y>WT+P.r-4&&y<D.H-WB-P.r&&!dunIn(x,y,D.obs,P.r-1);
   if(Math.abs(my)>.55&&Math.abs(mx)<.6&&P.x>b[0]-P.r&&P.x<b[0]+b[2]+P.r&&(my<0?P.y>b[1]+b[3]-2:P.y<b[1]+2)){const l=P.x-(b[0]-m),r=b[0]+b[2]+m-P.x,yy=P.y+Math.sign(my)*10,L=l<R&&ok(b[0]-m,yy),Q=r<R&&ok(b[0]+b[2]+m,yy);if(L||Q)P.x+=(L&&Q?(mx?Math.sign(mx):l<r?-1:1):L?-1:1)*v}
