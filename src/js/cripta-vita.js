@@ -10,6 +10,7 @@ function dunPose(x,D,e,T){if(!e.hp||e.dd)return;
   /* ferita: scarto e rotazione che si smorzano */
   if(e._h!=null&&e.hp<e._h-.5&&e.fl>0){e._ht=T;e._hd=(e.kx||0)<0?-1:1}e._h=e.hp;const h=e._ht!=null?1-(T-e._ht)/.26:0;
   if(h>0&&h<=1){const f=(D.p.x<e.x?-1:1)*(e.k=='boss'?.25:1);x.translate(-h*4*Math.abs(f),0);x.rotate(-.42*h*Math.abs(f));x.scale(1+.16*h,1-.13*h)}
+  if(e.az>0){const q=e.az/34;x.rotate(-.9*Math.min(1,q));x.scale(1-.06*q,1+.08*q);return}{const q=e.lnd!=null?1-(T-e.lnd)/.18:0;if(q>0&&q<=1)x.scale(1+.26*q,1-.24*q)}
   if(e.frz>0||e.stn>0){if(e.stn>0&&!(e.frz>0))x.rotate(Math.sin(T*9)*.13);return}
   const w=e.tel?Math.max(0,Math.min(1,1-e.t/(DWU[e.ai]||.6))):0;if(e._w>.5&&!w)e._sh=T;e._w=w;const r=e._sh!=null?1-(T-e._sh)/.24:0,s=r>0&&r<=1?r:0,c=e.ph||0;
   switch(e.k){
@@ -77,7 +78,7 @@ dunHero=function(x,D){const P=D.p,T=D.t,by=P.y+12;if(D.dead||P.sp==null&&D.s==2&
   if(h>0&&h<=1){x.translate(-(P.sfx||0)*5*h,0);x.rotate(-.18*h*((P.sfx||0)<0?-1:1))}
   if(c){const s=Math.sin(c*Math.PI);x.translate(0,-5*s);P.aa=-1.45}
   if(win){const b=Math.abs(Math.sin((1-v)*Math.PI*3));x.translate(0,-10*b);x.scale(1+.06*(1-b),1-.07*(1-b));P.aa=-1.5+Math.sin(T*14)*.1}
-  if(l>0&&l<=1)x.scale(1+.1*l,1-.1*l);
+  if(l>0&&l<=1)x.scale(1+.1*l,1-.1*l);if(!c&&!win&&!(P.dash>0))dunMvPose(x,P);
   x.translate(-P.x,-by);dunHero0(x,D);x.restore();P.aa=a0;
   if(P.inv>.05&&!(P.dash>0)&&P._ht!=null&&T-P._ht<1.1){const k=Math.min(1,P.inv*2);x.strokeStyle=`rgba(255,255,255,${.55*k})`;x.lineWidth=2;x.beginPath();x.ellipse(P.x,P.y-3,19,23,0,0,7);x.stroke()} // appena ferito: un alone fisso, non un lampeggio
   if(c&&P.sp){const E=[...new Set((P.sp[0]||'fuoco+gelo').split('+'))];for(let i=0;i<3;i++){const a=T*7+i*2.094,r=20+8*(1-c);dLit(x,DEL[E[i%E.length]].c,P.x+Math.cos(a)*r,P.y-10+Math.sin(a)*r*.5-(1-c)*20,9,c)}}};

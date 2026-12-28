@@ -3,7 +3,7 @@
    M.tt: 0 muoversi, 1 colpire, 2 caricato, 3 magia, 4 scatto, 5 abilità, 6 finito
    ===================================================================== */
 const dTutOn=D=>!!D.meta&&D.meta.tt!=null&&D.meta.tt<6;
-function dunTut(D,dt){const M=D.meta,P=D.p;if(!M||DMUTE)return;if(M.tt==null)M.tt=(M.best||0)>=3?D.man?1:6:0;if(M.tt>=6)return;const s=M.tt,near=r=>D.en.some(e=>!e.dead&&e.sp<=0&&Math.hypot(e.x-P.x,e.y-P.y)<r),next=()=>{M.tt=s==2&&(M.best||0)>=3?6:s+1;D.tu=null;D.tip=null;dunSfx('co')};
+function dunTut(D,dt){const M=D.meta,P=D.p;if(!M||DMUTE)return;if(M.tt==null)M.tt=(M.best||0)>=3?D.man?1:6:0;if(M.tt>=6){if(D.man&&!M.tdx){if(D.nda>0){M.tdx=1;D.tip=null;dunSfx('co')}else{D.tip=null;if(D.en.some(e=>!e.dead&&!(e.sp>0)&&Math.hypot(e.x-P.x,e.y-P.y)<240)&&(D.tdt=(D.tdt||0)+dt)<14)D.tip=['Scatta e subito ⚔️:','attacco in corsa','dd'];else if(D.tdt>=14)M.tdx=1}}return}const s=M.tt,near=r=>D.en.some(e=>!e.dead&&e.sp<=0&&Math.hypot(e.x-P.x,e.y-P.y)<r),next=()=>{M.tt=s==2&&(M.best||0)>=3?6:s+1;D.tu=null;D.tip=null;dunSfx('co')};
   const u=D.tu||(D.tu={x:P.x,y:P.y,m:0,k:D.kills,did:P.did,sc:P.scd,w:0,nh:D.nh||0});u.w+=dt;D.tip=null;
   if(s==0){u.m+=Math.hypot(P.x-u.x,P.y-u.y);u.x=P.x;u.y=P.y;D.tip=['Trascina il dito sullo schermo per muoverti'];if(u.m>70)next()}
   else if(s==1){D.tip=D.man?['Avvicinati e tocca','⚔️ per colpire','da']:['Vai vicino: colpisci da solo'];if(D.kills>u.k)next()}
