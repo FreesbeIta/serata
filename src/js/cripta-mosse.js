@@ -6,7 +6,7 @@ const DMVT={a1:.22,a2:.22,fin:.34,spin:.36,slam:.32,thrust:.24,rec:.16,corsa:.3,
 function dunMv(P,k,a){P.mv={k,t:DMVT[k],T:DMVT[k],a:a==null?P.aa:a,d:P.sd||1}}
 const dunMvK=(P,W)=>P.cn==3?(W.k=='slam'?'slam':P.w=='falce'?'spin':W.k=='thrust'?'thrust':W.melee?'fin':'rec'):W.k=='thrust'?'thrust':W.k=='slam'?'slam':W.melee?'a'+(P.cn||1):'rec';
 /* più a lungo tieni viva la combo, più sei veloce (fino a +30%) */
-const dunFl=D=>(D.man?1.2:1)+Math.min(.3,(D.cmb||0)*.025);
+const dunFl=D=>(D.man?1.2:1)*(D.an=='frenesia'?1.25:1)+Math.min(.3,(D.cmb||0)*.025);
 /* attacco in corsa: premi ⚔️ durante lo scatto o subito dopo */
 function dunDashAtk(D){const P=D.p,W=DWP[P.w],L=dunFree(D);let a=Math.atan2(P.fy,P.fx),bd=1e9;for(const e of L){const d=Math.hypot(e.x-P.x,e.y-P.y),b=Math.atan2(e.y-P.y,e.x-P.x);let q=b-Math.atan2(P.fy,P.fx);q=Math.abs(Math.atan2(Math.sin(q),Math.cos(q)));if(d<(W.melee?150:275)&&q<1.5&&d<bd){bd=d;a=b}}
   P.dat=0;P.aa=a;P.acd=W.cd/P.as*.8;P.cn=0;D.nda=(D.nda||0)+1;const cx=Math.cos(a),cy=Math.sin(a);dunSfx('sw');dunMv(P,'corsa',a);D.shake=Math.max(D.shake,.16);
@@ -15,8 +15,8 @@ function dunDashAtk(D){const P=D.p,W=DWP[P.w],L=dunFree(D);let a=Math.atan2(P.fy
   else for(let i=-2;i<3;i++){const b=a+i*.16;D.sh.push({x:P.x,y:P.y,vx:Math.cos(b)*W.sp*1.15,vy:Math.sin(b)*W.sp*1.15,fin:i==0,r:W.pr||5,dmg:dunAD(P,W.dmg*.7),pierce:(W.pierce||0)+P.pierce+1,bnc:P.bnc,life:W.boom?.5:W.life||1.4,hit:[],boom:W.boom?1:0,home:W.home,a:b,w:P.w})}}
 /* il terzo colpo e i caricati fanno volare: in aria si prende il 25% in più, e chi atterra travolge i vicini */
 function dunLaunch(D,e,v){if(e.k=='boss'||!e.spd||e.fly||e.dead||e.k=='totem'||e.k=='golem')return;e.avz=Math.max(e.avz||0,v*(e.el?.6:1)*Math.min(1.15,13/e.r));if(!(e.az>0))e.az=.1;if(e.tel){e.tel=0;e.st=0;e.t=.8}e.stn=Math.max(e.stn,.45)}
-function dunAirDmg(D,e,dmg,src){if(!src||!(e.az>4))return dmg;e.avz=Math.max(e.avz,85);if(!e.jg){e.jg=1;D.jgl=(D.jgl||0)+1;dunSay(D,e.x,e.y-e.az-e.r-12,'Al volo!','#ffd24a')}return dmg*1.25}
-function dunAir(D,dt){for(const e of D.en){if(!(e.az>0))continue;e.avz-=640*dt;e.az+=e.avz*dt;e.stn=Math.max(e.stn,.08);if(e.az<=0){e.az=0;e.avz=0;e.jg=0;e.lnd=D.t;dunPart(D,e.x,e.y+e.r*.6,'#cdbfa8',6,90);D.fx.push({k:'rg',x:e.x,y:e.y+e.r*.6,r:e.r*2,t:.22,c:'#d9c2a0'});for(const o of D.en)if(o!==e&&!o.dead&&!(o.sp>0)&&!(o.az>0)&&Math.hypot(o.x-e.x,o.y-e.y)<e.r+o.r+8&&(o.bwl||0)<D.t){o.bwl=D.t+.6;dunHit(D,o,dunAD(D.p,.5),Math.atan2(o.y-e.y,o.x-e.x),0,170)}}}}
+function dunAirDmg(D,e,dmg,src){if(src&&D.an=='luna'&&!(e.az>0)&&Math.random()<.35)dunLaunch(D,e,150);if(!src||!(e.az>4))return dmg;e.avz=Math.max(e.avz,85);if(!e.jg){e.jg=1;D.jgl=(D.jgl||0)+1;dunSay(D,e.x,e.y-e.az-e.r-12,'Al volo!','#ffd24a')}return dmg*1.25}
+function dunAir(D,dt){for(const e of D.en){if(!(e.az>0))continue;e.avz-=(D.an=='luna'?300:640)*dt;e.az+=e.avz*dt;e.stn=Math.max(e.stn,.08);if(e.az<=0){e.az=0;e.avz=0;e.jg=0;e.lnd=D.t;dunPart(D,e.x,e.y+e.r*.6,'#cdbfa8',6,90);D.fx.push({k:'rg',x:e.x,y:e.y+e.r*.6,r:e.r*2,t:.22,c:'#d9c2a0'});for(const o of D.en)if(o!==e&&!o.dead&&!(o.sp>0)&&!(o.az>0)&&Math.hypot(o.x-e.x,o.y-e.y)<e.r+o.r+8&&(o.bwl||0)<D.t){o.bwl=D.t+.6;dunHit(D,o,dunAD(D.p,.5),Math.atan2(o.y-e.y,o.x-e.x),0,170)}}}}
 function dunMosse(D,dt){const P=D.p;if(P.mv&&(P.mv.t-=dt)<=0)P.mv=null;if(P.dat>0)P.dat-=dt;dunAir(D,dt);
   /* passi: polvere in corsa e frenata quando inverti */
   const v=Math.hypot(P.vx||0,P.vy||0);if(v>90&&!(P.dash>0)&&D.fall<=0&&!D.pause){P.stp=(P.stp||0)+dt*v/150;const j=D.jx*P.vx+D.jy*P.vy;if(j<-v*.35&&!(P.skd>D.t)){P.skd=D.t+.35;for(let i=0;i<5;i++)D.fx.push({k:'p',x:P.x+dR(-5,5),y:P.y+12,vx:P.vx*.5+dR(-25,25),vy:P.vy*.35-dR(5,30),t:dR(.25,.4),c:'#cdbfa8',s:dR(3,5)})}else if(P.stp>.34){P.stp=0;if(D.fx.length<110)D.fx.push({k:'p',x:P.x-P.vx*.04,y:P.y+13,vx:-P.vx*.12,vy:-14,t:.3,c:'rgba(205,191,168,.75)',s:3.2})}}
