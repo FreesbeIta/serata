@@ -36,7 +36,7 @@ function dunHorror(D,dt){const no=dunOp('nohor');if(D.hrn!==D.n){D.hrn=D.n;D.sca
   if(D.scare>0)D.scare-=dt;let T=0;if(D.inc&&!D.inc.end&&D.kind=='incubo'){T=1;dunNightStep(D,dt)}
   else if(D.blk>0&&!D.clear){if((D.blk-=dt)<=0){D.blt=9;dunMoan();if(!dHush())dunNoise(.5,1800,160,.25,.8);D.ban={t:1.8,txt:'Si è spento tutto'}}}
   if(D.blt>0&&!D.clear){D.blt-=dt;T=.86;if((D.bht=(D.bht||0)-dt)<=0){D.bht=1;dunBeat(.5)}}
-  D.dark=(D.dark||0)+(T-(D.dark||0))*Math.min(1,dt*(T?3:2));if(D.dark<.01)D.dark=0}
+  if(D.p.bui)T=Math.max(T,.5);D.dark=(D.dark||0)+(T-(D.dark||0))*Math.min(1,dt*(T?3:2));if(D.dark<.01)D.dark=0}
 /* forziere che morde */
 function dunMimic(D,it){if(!it.mim)return false;it.used=1;it.gone=1;const e=dunMk(D,'mimo',it.x,it.y);e.sp=0;e.aw=1;e.t=.5;D.en.push(e);D.shake=Math.max(D.shake,.35);dunSay(D,it.x,it.y-34,'Un mimo!','#ff8fa6');dunScreech();dunPart(D,it.x,it.y,'#a9743a',12,170);return true}
 /* ---------- Disegno ---------- */

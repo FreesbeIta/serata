@@ -1,6 +1,6 @@
 /* Party 18+ — service worker: app giocabile senza internet e sempre aggiornata.
    Con la rete mostra subito la versione nuova; senza rete (o se è lentissima) usa la copia salvata. */
-const CACHE='party18-v27';
+const CACHE='party18-v28';
 const FILES=['./','./index.html','./manifest.webmanifest','./apple-touch-icon.png','./icon-512.png'];
 const fresca=u=>new Request(u,{cache:'reload'}); // salta la memoria del browser: mai salvare una copia vecchia
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(fresca))).then(()=>self.skipWaiting()))});

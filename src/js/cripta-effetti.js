@@ -28,7 +28,7 @@ function dunTall(x,D,L){const T=D.t,P=D.p;dunMgDraw(x,D,L);
 }
 const dBlade=x=>{x.beginPath();x.moveTo(-13,0);x.quadraticCurveTo(0,-8,15,0);x.quadraticCurveTo(0,3,-13,0);x.closePath();x.fillStyle='rgba(190,215,255,.95)';x.fill();x.strokeStyle='#fff';x.lineWidth=1.2;x.stroke();x.fillStyle='#b06cff';dCi(x,-9,-.6,2)};
 /* proiettili nuovi: restituisce vero se l'ha disegnato */
-function dunShotX(x,s,T,dir){switch(s.w){
+function dunShotX(x,s,T,dir){if(s.w=='luna'){x.restore();x.save();dunLuna(x,s);return true}switch(s.w){
   case 'spora':{const q=1+Math.sin(T*12+s.a)*.15;x.fillStyle='rgba(139,224,78,.35)';dCi(x,0,0,11*q);x.fillStyle='#7ed04a';dCi(x,0,0,5.5*q);for(let i=0;i<5;i++){const a=i*1.257+T*4;x.fillStyle='#d6f59a';dCi(x,Math.cos(a)*6,Math.sin(a)*6,1.5)}return true}
   case 'teschio':{x.fillStyle='rgba(255,120,30,.4)';for(let i=0;i<4;i++){const q=(T*3+i*.25)%1;x.globalAlpha=1-q;dCi(x,-Math.cos(dir)*q*22,-Math.sin(dir)*q*22,9*(1-q)+2)}x.globalAlpha=1;if(Math.cos(dir)<0)x.scale(-1,1);x.beginPath();x.arc(0,-1,8.5,2.6,6.9);x.lineTo(4,7);x.lineTo(-3,7);x.closePath();dFS(x,'#3a2450',1.5);x.fillStyle='#ffb02e';dEl(x,-1.5,-1,2.2,2.6);dEl(x,4.4,-1,2.2,2.6);x.fillStyle='#ffe9a0';x.fillRect(-1,4,1.4,3);x.fillRect(2,4,1.4,3);return true}
   case 'lama':x.rotate(dir);dBlade(x);return true;

@@ -514,6 +514,14 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 .dpg{background:#e9d9ae;color:#33230f;border-radius:9px;padding:11px 13px;margin:8px 0!important;font-size:15px;line-height:1.45;font-weight:400!important}.dpg>b:first-child{display:block;color:#6a1420;margin-bottom:3px}.dpg.no{background:none;border:1.5px dashed #4a3f7a;color:var(--mut)}.dpg.bk{background:#d8cfe6}.pn details+details{margin-top:12px}.pn summary small{color:var(--mut);font-weight:400}
 .becco{font-style:italic;color:#d9c291;margin-top:14px;font-size:15.5px}
 
+/* ---------- v28: rarità, patti, giuramenti, forziere ---------- */
+.tcd.rq1{box-shadow:0 0 20px #4fa8ff88}.tcd.rq2{box-shadow:0 0 30px #ffb52eaa;border-width:3px}
+.ptc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #8a1a30;border-radius:18px;padding:12px;margin:0 0 10px;color:#fff;background:linear-gradient(160deg,#3a0f1c,#160a18)}.ptc i{font-style:normal;font-size:34px}.ptc strong{display:block;font-size:17px;margin-bottom:3px}.ptc small{display:block;font-size:14px;line-height:1.35}.ptc .su{color:#7df5bd}.ptc .giu{color:#ff9aa8}.ptc:active{transform:scale(.98)}
+.gis button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid #3a3060;border-radius:14px;padding:9px 11px;margin-top:7px;background:#140e28;color:inherit;min-height:50px}.gis b{font-size:24px}.gis strong{display:block;font-size:15.5px}.gis small{color:var(--mut);font-size:13.5px}.gis .on{border-color:#ffc933;background:#2e2410}
+.lrv{position:relative;height:104px;margin:0 0 2px;display:flex;align-items:center;justify-content:center;overflow:hidden}.lrv i{position:absolute;width:230px;height:230px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--rc) 60%,transparent) 0 9deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(#000 12%,transparent 62%);mask:radial-gradient(#000 12%,transparent 62%);animation:lrr 14s linear infinite,lri .7s ease-out}.lrv b{position:relative;width:84px;height:84px;animation:lrp .75s cubic-bezier(.2,1.5,.4,1) both}.lrv em{position:absolute;top:6px;right:22%;font-style:normal;font-weight:700;color:#201600;background:#ffd24a;border-radius:12px;padding:2px 10px;transform:rotate(8deg)}
+@keyframes lrr{to{transform:rotate(360deg)}}@keyframes lri{from{opacity:0}}@keyframes lrp{0%{transform:scale(.1) rotate(-25deg);opacity:0}55%{transform:scale(1.25) rotate(6deg);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.lrv i,.lrv b{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2467,11 +2475,11 @@ function dunP(meta,w,pk,rel){
   if(meta.arw&&meta.ar&&meta.ar[meta.arw]){P.ar=meta.arw;P.arl=meta.ar[meta.arw]}
   if(dunWL(meta,w)>=5){DEVO[w][2](P);P.evo=1}
   P.sc=meta.scat&&DSC[meta.scat]?meta.scat:'ombra';P.scg=dScG(meta,P.sc);P.wt=(meta.wt||{})[w]||0;if(P.scg>=3){P.dxm=1;P.dxc=1}
-  P.hp=P.max;P.hpv=P.max;(pk||[]).forEach(k=>{if(DPK[k]){DPK[k][3](P);P.pk.push(k)}});return P;
+  {const G=(meta.run&&meta.run.gi)||[];P.coin*=1+.2*G.length;P.dub=G.includes('dubbio')}P.hp=P.max;P.hpv=P.max;(pk||[]).forEach(k=>{if(DPK[k]){DPK[k][3](P);P.pk.push(k)}});return P;
 }
 /* tre talenti a caso; se una fusione è pronta la trovi sempre tra le scelte */
-function dunPerks(P){const L=shuf(Object.keys(DPK).filter(k=>!DPK[k][4]||DPK[k][4](P))),f=L.find(k=>DPK[k][5]);return (f?[f]:[]).concat(L.filter(k=>!DPK[k][5])).slice(0,3)}
-function dunMk(D,k,x,y,el){const T=DEN[k],hp=Math.round(T.hp*dunHpS(D.n)*(el?2.3:1));return {k,ai:T.ai,e:T.e,el,x,y,r:T.r*(el?1.25:1),hp,max:hp,spd:T.spd*(1+Math.min(.7,.025*(D.n-1))),dmg:T.dmg*dunDmS(D.n)*(el?1.2:1),t:dR(.9,2.2),st:0,sp:.7,fl:0,slow:0,burn:0,ph:Math.random()*6,fly:T.fly,kx:0,ky:0,kt:0,stn:0,rx:0,brk:0,fa:1.57}}
+function dunPerks(P){const L=shuf(Object.keys(DPK).filter(k=>!DPK[k][4]||DPK[k][4](P))),f=L.find(k=>DPK[k][5]);return (f?[f]:[]).concat(L.filter(k=>!DPK[k][5])).slice(0,P.dub?2:3)}
+function dunMk(D,k,x,y,el){const T=DEN[k],hp=Math.round(T.hp*dunHpS(D.n)*(el?2.3:1)*(dGi(D,'carne')?1.3:1));return {k,ai:T.ai,e:T.e,el,x,y,r:T.r*(el?1.25:1),hp,max:hp,spd:T.spd*(1+Math.min(.7,.025*(D.n-1)))*(dGi(D,'passi')?1.15:1)*(D.p&&D.p.fre?1.2:1),dmg:T.dmg*dunDmS(D.n)*(el?1.2:1),t:dR(.9,2.2),st:0,sp:.7,fl:0,slow:0,burn:0,ph:Math.random()*6,fly:T.fly,kx:0,ky:0,kt:0,stn:0,rx:0,brk:0,fa:1.57}}
 const dunIn=(x,y,obs,pad)=>obs.some(b=>x>b[0]-pad&&x<b[0]+b[2]+pad&&y>b[1]-pad&&y<b[1]+b[3]+pad);
 function dunPush(o,obs){let hit=null;for(const b of obs){const cx=Math.max(b[0],Math.min(o.x,b[0]+b[2])),cy=Math.max(b[1],Math.min(o.y,b[1]+b[3])),dx=o.x-cx,dy=o.y-cy,d=Math.hypot(dx,dy);
   if(d<o.r){if(d>.01){o.x=cx+dx/d*o.r;o.y=cy+dy/d*o.r}else o.y=b[1]-o.r;hit=b}}return hit}
@@ -2514,14 +2522,14 @@ function dunRoom(D){
 /* Porte: dopo ogni stanza scegli tu dove andare. Mai due stanze tranquille di fila, e almeno una porta è di lotta. */
 const DPEACE={tesoro:1,fonte:1,bottega:1,prova:1,altare:1},DDOOR={lotta:['⚔️','Lotta'],elite:['👑','Élite: talento'],tesoro:['🎁','Tesoro'],fonte:['⛲','Fonte'],bottega:['🛒','Bottega'],prova:['🌉','Traversata'],altare:['🔯','Altare'],incubo:['🕯️','Incubo: bottino raro'],orda:['⏳','Orda: bottino'],totem:['🗿','Totem: bottino'],boss:['💀','Boss']};
 function dunDoorK(ex,fight){const W=fight?[['lotta',46],['elite',26],['orda',14],['totem',14]]:[['lotta',30],['elite',18],['orda',10],['totem',10],['tesoro',10],['fonte',9],['bottega',9],['prova',11],['altare',9]],o=W.filter(w=>w[0]!=ex);let x=Math.random()*o.reduce((s,w)=>s+w[1],0);for(const w of o)if((x-=w[1])<0)return w[0];return 'lotta'}
-function dunUse(D,it){if(it.k=='pag')return dunPageGet(D,it);if(dunMimic(D,it))return;if(it.mini){it.used=1;const P=D.p,c=Math.round((8+D.n)*P.coin);D.coins+=c;for(let i=0;i<6;i++)D.fx.push({k:'c',x:it.x,y:it.y-10,vx:dR(-130,130),vy:dR(-180,-60),t:1.1});dunPart(D,it.x,it.y-8,'#ffc933',12,150);dunSay(D,it.x,it.y-28,'+'+c+' 🪙','#ffc933');dunEss(D,it.x,it.y-16,3);if(Math.random()<.5)D.pk.push({x:it.x,y:it.y+30});dunSfx('clr');return}const P=D.p,say=(t,c)=>D.fx.push({k:'n',x:it.x,y:it.y-30,txt:t,t:1.1,c:c||'#ffc933',big:1});
-  if(it.k=='chest'){it.used=1;const c=Math.round((12+D.n*2)*P.coin);D.coins+=c;D.pk.push({x:it.x,y:it.y+36});for(let i=0;i<8;i++)D.fx.push({k:'c',x:it.x,y:it.y-10,vx:dR(-150,150),vy:dR(-200,-60),t:1.1});dunPart(D,it.x,it.y-8,'#ffc933',14,170);say('+'+c+' 🪙');dunSfx('clr');dunEss(D,it.x,it.y-20,it.rare?4:2);D.loot.push(/prova|incubo/.test(D.kind)&&Math.random()<.3?dunArt():dunGear(D.n+(it.rare?4:0),it.rare?1:0))}
+function dunUse(D,it){if(it.k=='pag')return dunPageGet(D,it);if(it.k=='patto')return dunPactUse(D,it);if(dunMimic(D,it))return;if(it.mini){it.used=1;const P=D.p,c=Math.round((8+D.n)*P.coin);D.coins+=c;for(let i=0;i<6;i++)D.fx.push({k:'c',x:it.x,y:it.y-10,vx:dR(-130,130),vy:dR(-180,-60),t:1.1});dunPart(D,it.x,it.y-8,'#ffc933',12,150);dunSay(D,it.x,it.y-28,'+'+c+' 🪙','#ffc933');dunEss(D,it.x,it.y-16,3);if(Math.random()<.5)D.pk.push({x:it.x,y:it.y+30});dunSfx('clr');return}const P=D.p,say=(t,c)=>D.fx.push({k:'n',x:it.x,y:it.y-30,txt:t,t:1.1,c:c||'#ffc933',big:1});
+  if(it.k=='chest'){it.used=1;const c=Math.round((12+D.n*2)*P.coin);D.coins+=c;D.pk.push({x:it.x,y:it.y+36});for(let i=0;i<8;i++)D.fx.push({k:'c',x:it.x,y:it.y-10,vx:dR(-150,150),vy:dR(-200,-60),t:1.1});dunPart(D,it.x,it.y-8,'#ffc933',14,170);say('+'+c+' 🪙');dunSfx('clr');dunEss(D,it.x,it.y-20,it.rare?4:2);D.loot.push(/prova|incubo/.test(D.kind)&&Math.random()<.3?dunArt():dunGear(D.n+(it.rare?4:0),it.rare?1:0));if(Math.random()<.07+.02*(D.gi||[]).length){D.loot.push(dunGear(D.n+3,1),dunGear(D.n+3,1));D.tris=1;say('Tris!','#ffd24a')}}
   else if(it.k=='orb'){D.it.forEach(o=>o.used=1);P.el=[P.el[0],it.el];D.rel=P.el;if(P.dual)dunInf(P,it.el);P.sp[1]=dunSK(P.el[0],it.el);P.sc2=0;D.fx.push({k:'nv',x:P.x,y:P.y,r:120,t:.5,c:DEL[it.el].c});say(DSP[P.sp[1]][0]+'!',DEL[it.el].c);dunSfx('lv')}
-  else if(it.k=='font'){it.used=1;P.hp=Math.min(P.max,P.hp+P.max*.4);dunPart(D,P.x,P.y,'#4ff0a8',16,120);D.fx.push({k:'rg',x:P.x,y:P.y,r:50,t:.4,c:'#4ff0a8'});say('+40% ❤️','#4ff0a8');dunSfx('lv')}
+  else if(it.k=='font'){it.used=1;P.hp=Math.min(P.max,P.hp+P.max*.4*(P.hl||1));dunPart(D,P.x,P.y,'#4ff0a8',16,120);D.fx.push({k:'rg',x:P.x,y:P.y,r:50,t:.4,c:'#4ff0a8'});say('+'+40*(P.hl||1)+'% ❤️','#4ff0a8');dunSfx('lv')}
   else{if(it.cd>0)return;if(D.coins<it.c){it.cd=1.2;say('Servono '+it.c+' 🪙','#ff8fa6');return}D.coins-=it.c;it.used=1;dunPart(D,it.x,it.y-10,'#ffc933',12,150);dunSfx('lv');
     if(it.g=='cura'){P.hp=Math.min(P.max,P.hp+P.max*.35);say('+35% ❤️','#4ff0a8')}else if(it.g=='vita'){DPK.cuore[3](P);P.pk.push('cuore');say('+25 vita')}else{D.pend++;say('Talento!')}}}
 function dunSpawn(D,k,el,ymax,nr){let x=DW/2,y=Math.min(D.H*.2,D.p.y);for(let i=0;i<40;i++){x=dR(30,DW-30);y=dR(WT+22,ymax);if(nr){const a=Math.random()*6.28,r=dR(140,290);x=Math.max(30,Math.min(DW-30,D.p.x+Math.cos(a)*r));y=Math.max(WT+22,Math.min(D.H-WB-24,D.p.y+Math.sin(a)*r))}if(!dunIn(x,y,D.obs,16)&&!dunIn(x,y,D.pit,14)&&!dunIn(x,y,D.spk.map(q=>q.b),8)&&!(D.tz.length&&dunOn(D,x,y,'lava'))&&Math.hypot(x-D.p.x,y-D.p.y)>120&&(!D.rf||D.rf.F[Math.floor(y/20)*D.rf.C+Math.floor(x/20)]>=0))break}const m=dunMk(D,k,x,y,el);if(nr)m.aw=1;D.en.push(m)}
-function dunNew(meta,run,H){const D={n:run.n,H,t:0,jx:0,jy:0,joy:null,coins:0,banked:0,kills:0,shake:0,hurt:0,hs:0,cmb:0,ct:0,cp:0,best:0,pend:0,pick:null,pause:false,dead:false,cx:null,s:1,p:dunP(meta,run.w,run.pk,run.el),rel:run.el||null,map:run.map||null,mi:run.mi||0,es:{},nk:run.k||null,ek:0,bk:0,meta,w:run.w,fen:run.fen||0,fk:run.fk==null?2:run.fk};
+function dunNew(meta,run,H){const D={gi:run.gi||[],n:run.n,H,t:0,jx:0,jy:0,joy:null,coins:0,banked:0,kills:0,shake:0,hurt:0,hs:0,cmb:0,ct:0,cp:0,best:0,pend:0,pick:null,pause:false,dead:false,cx:null,s:1,p:dunP(meta,run.w,run.pk,run.el),rel:run.el||null,map:run.map||null,mi:run.mi||0,es:{},nk:run.k||null,ek:0,bk:0,meta,w:run.w,fen:run.fen||0,fk:(run.gi||[]).includes('arsura')?0:run.fk==null?2:run.fk};
   const P=D.p;P.lv=run.lv||1;P.xp=run.xp||0;if(run.hp!=null)P.hp=Math.min(P.max,run.hp);dunRoom(D);return D}
 
 /* ---------- Effetti di gioco ---------- */
@@ -2588,7 +2596,7 @@ function dunKill(D,e){
 function dunPerf(D){const P=D.p;if(P.pfd===P.did)return;P.pfd=P.did;const cl=P.ar=='clessidra';D.slo=cl?1.6+.25*P.arl:1.1;if(cl)D.sq.push({t:.02,f:()=>{P.dcd=0;P.scd*=.6}});P.foc=1.8;P.ult=Math.min(1,P.ult+.12);P.dcd=Math.min(P.dcd,.5);D.perf=(D.perf||0)+1;dunSay(D,P.x,P.y-30,'Schivata perfetta!','#8fe0ff');D.fx.push({k:'rg',x:P.x,y:P.y,r:95,t:.45,c:'#8fe0ff'});dunSfx('lv')}
 function dunHurt(D,dmg,by){const P=D.p;if(by&&P.pw.spine&&!by.dead)dunHit(D,by,dunAD(P,3),Math.atan2(by.y-P.y,by.x-P.x),0,260);
   if(P.sh>0){P.sh--;P.sht=P.fort?5:9;if(P.fort){D.fx.push({k:'nv',x:P.x,y:P.y,r:120,t:.4,c:'#8fe0ff'});for(const e of dunNear(D,P.x,P.y,115))dunHit(D,e,dunAD(P,2.5),Math.atan2(e.y-P.y,e.x-P.x),0,480)}P.inv=.5;D.fx.push({k:'rg',x:P.x,y:P.y,r:34,t:.3,c:'#8fe0ff'});dunSfx('sh2');return}
-  P.hp-=dmg*(1-P.arm)*(D.dfm||1);P.inv=.75;D.shake=.4;D.hurt=.3;D.hs=Math.max(D.hs,.06);D.cmb=0;dunPart(D,P.x,P.y,'#ff3d68',8,140);dunSfx('hurt');if(P.hp<=0){if(P.pw.fenice&&!D.fen){D.fen=1;P.hp=P.max*.5;P.inv=2;D.eb=[];D.fx.push({k:'nv',x:P.x,y:P.y,r:190,t:.6,c:'#ffb347'});dunPart(D,P.x,P.y,'#ffb02e',30,240);dunSay(D,P.x,P.y-34,'Fenice!','#ffb347');for(const e of dunNear(D,P.x,P.y,170))dunHit(D,e,dunAD(P,5),Math.atan2(e.y-P.y,e.x-P.x),0,420);return}P.hp=0;D.dead=true}}
+  P.hp-=dmg*(1-P.arm)*(D.dfm||1)*(dGi(D,'lame')?1.25:1);P.inv=.75;D.shake=.4;D.hurt=.3;D.hs=Math.max(D.hs,.06);D.cmb=0;dunPart(D,P.x,P.y,'#ff3d68',8,140);dunSfx('hurt');if(P.hp<=0){if(P.pw.fenice&&!D.fen){D.fen=1;P.hp=P.max*.5;P.inv=2;D.eb=[];D.fx.push({k:'nv',x:P.x,y:P.y,r:190,t:.6,c:'#ffb347'});dunPart(D,P.x,P.y,'#ffb02e',30,240);dunSay(D,P.x,P.y-34,'Fenice!','#ffb347');for(const e of dunNear(D,P.x,P.y,170))dunHit(D,e,dunAD(P,5),Math.atan2(e.y-P.y,e.x-P.x),0,420);return}P.hp=0;D.dead=true}}
 function dunDash(D){const P=D.p,xt=P.dcd>0;if(xt&&!(P.dxc>0&&!(P.dash>0))||D.pause||D.dead)return false;const m=Math.hypot(D.jx,D.jy);if(m>.2){P.fx=D.jx/m;P.fy=D.jy/m}P.dash=P.dT=.17;P.jq=null;
   if(D.pl.length){let b=null,bd=122;for(const q of D.pl){if(q===P.spl)continue;const dx=q.x-P.x,dy=q.y-P.y,d=Math.hypot(dx,dy);if(d>14&&d<bd&&(dx*P.fx+dy*P.fy)/d>.6){bd=d;b=q}}if(b){P.jq=b;P.dash=P.dT=.27}} // nelle traversate il salto mira alla piattaforma verso cui vai
   P.dw=.27;P.did++;P.inv=Math.max(P.inv,.32);if(xt){P.dxc=0;P.dxt=P.dmax*1.5}else P.dcd=D.kind=='prova'?.4:P.dmax;dunPart(D,P.x,P.y+8,'rgba(255,255,255,.5)',6,60);dunSfx('da');dunScGo(D);return true}
@@ -2716,7 +2724,7 @@ function dunStep(D,dt){
     for(const e of live){if(e.dead||s.hit.includes(e))continue;if(Math.hypot(e.x-s.x,e.y-s.y)<e.r+s.r){D.fin=s.fin;dunHit(D,e,s.dmg,Math.atan2(s.vy,s.vx),!!DWP[s.w],(DWP[s.w]||{kb:60}).kb*(s.fin?1.8:1));D.fin=false;if(s.poi){e.poi=Math.min(5,(e.poi||0)+s.poi);e.pt=3.5}if(s.ex)dunBoom(D,s.x,s.y,50,s.ex,0);if(s.ice&&e.k!='boss')e.slow=2;s.hit.push(e);if(!s.boom){if(s.pierce>0)s.pierce--;else{s.dead=1;break}}}}
   }
   for(let i=0;i<P.orb;i++){const a=D.t*3.2+i*6.283/P.orb,ox=P.x+Math.cos(a)*42,oy=P.y+Math.sin(a)*42;for(const e of live)if(!e.dead&&(e.oc||0)<=0&&Math.hypot(e.x-ox,e.y-oy)<e.r+8){e.oc=.45;if(P.sun)e.burn=2.5;dunHit(D,e,(P.sun?22:7)*P.dm,a)}}
-  dunScStep(D,dt);dunPhys(D,dt);dunHorror(D,dt);dunBossTale(D);
+  dunScStep(D,dt);dunPhys(D,dt);dunHorror(D,dt);dunBossTale(D);dunPatti(D);
   /* nemici */
   D.tok=0;for(const e of D.en)if(e.tel==1&&e.ai!='boss')D.tok++;
   for(const e of D.en){
@@ -2753,13 +2761,13 @@ function dunStep(D,dt){
   if(D.pend>0&&!D.pick&&!D.dead&&!D.fx.some(f=>f.k=='dd'&&f.e.k=='boss')){D.pick=dunPerks(P);D.pause=true}
 }
 /* Bottino: wear=true lo indossi subito, altrimenti va in borsa */
-function dunFlask(D){const P=D.p;if(!(D.fk>0)||D.pause||D.dead||P.hp>=P.max)return false;D.fk--;P.hp=Math.min(P.max,P.hp+P.max*.4);D.fx.push({k:'rg',x:P.x,y:P.y,r:52,t:.4,c:'#4ff0a8'});dunPart(D,P.x,P.y,'#4ff0a8',18,130);dunSay(D,P.x,P.y-30,'+40% ❤️','#4ff0a8');dunSfx('lv');return true}
+function dunFlask(D){const P=D.p,hl=P.hl||1;if(!(D.fk>0)||D.pause||D.dead||P.hp>=P.max)return false;D.fk--;P.hp=Math.min(P.max,P.hp+P.max*.4*hl);D.fx.push({k:'rg',x:P.x,y:P.y,r:52,t:.4,c:'#4ff0a8'});dunPart(D,P.x,P.y,'#4ff0a8',18,130);dunSay(D,P.x,P.y-30,'+'+40*hl+'% ❤️','#4ff0a8');dunSfx('lv');return true}
 function dunLoot(D,wear){const it=D.loot.shift(),M=D.meta,P=D.p;M.gear=M.gear||{};M.bag=M.bag||[];M.ar=M.ar||{};M.sx=M.sx||{};if(!it)return;
   if(it.ar){M.ar=M.ar||{};M.ar[it.ar]=Math.min(5,(M.ar[it.ar]||0)+1);if(wear||M.arw==it.ar||!M.arw){M.arw=it.ar;P.ar=it.ar;P.arl=M.ar[it.ar];P.art=0}}
   else if(wear){const old=M.gear[it.s];M.gear[it.s]=it;if(old)M.bag.unshift(old);const N=dunRebuild(D,1);D.fx.push({k:'rg',x:N.x,y:N.y,r:60,t:.4,c:DGQ[it.q][1]})}
   else M.bag.unshift(it);while(M.bag.length>18){const w=M.bag.reduce((a,b)=>dunGV(b)<dunGV(a)?b:a);M.bag.splice(M.bag.indexOf(w),1);M.coins+=dunGC(w)}
   if(!D.loot.length&&!D.pick)D.pause=false;return it}
-function dunTake(D,i){const k=D.pick[i],P=D.p;DPK[k][3](P);P.pk.push(k);D.fx.push({k:'rg',x:P.x,y:P.y,r:60,t:.4,c:'#ffc933'});D.pend--;D.pick=D.pend>0?dunPerks(P):null;if(!D.pick&&!D.loot.length)D.pause=false;return k}
+function dunTake(D,i){const k=D.pick[i],P=D.p,q=dunRar(D)[i]||0;for(let j=0;j<=q;j++){DPK[k][3](P);P.pk.push(k)}if(DPK[k][5]&&P.evo&&k=='w_'+P.evo){D.fx.push({k:'nv',x:P.x,y:P.y,r:150,t:.7,c:'#ffd24a'});dunSay(D,P.x,P.y-38,DPK[k][1]+'!','#ffd24a');D.shake=.5;const st=(D.meta||{}).st;if(st)st.evo=(st.evo||0)+1}D.fx.push({k:'rg',x:P.x,y:P.y,r:60,t:.4,c:'#ffc933'});D.pend--;D.pick=D.pend>0?dunPerks(P):null;if(!D.pick&&!D.loot.length)D.pause=false;return k}
 
 /* ---------- Menu, partita e salvataggio ---------- */
 let DN=null;
@@ -2769,7 +2777,7 @@ function dunMeta(){if(!S.dun)S.dun={coins:0,up:{},best:0,run:null,w:'spada'};con
 /* Imprese: traguardi che pagano monete, una volta sola */
 const DAC=[['r5','🕯️','Arriva alla stanza 5',M=>M.best>=5,30],['r10','⛏️','Arriva alla stanza 10',M=>M.best>=10,60],['r20','🕳️','Arriva alla stanza 20',M=>M.best>=20,150],['r30','🌌','Arriva alla stanza 30',M=>M.best>=30,300],
  ['k100','☠️','Sconfiggi 100 nemici',M=>M.st.kills>=100,40],['k500','💀','Sconfiggi 500 nemici',M=>M.st.kills>=500,120],['k2000','⚰️','Sconfiggi 2000 nemici',M=>M.st.kills>=2000,300],
- ['b3','👹','Batti 3 boss',M=>M.st.boss>=3,60],['inc','🕯️','Esci vivo da 3 incubi',M=>(M.st.inc||0)>=3,100],['pag','📜','Trova tutte le 15 pagine del Diario',M=>dLoN(M)>=15,400],['b10','🐉','Batti 10 boss',M=>M.st.boss>=10,200],['e10','👑','Batti 10 nemici d\'élite',M=>M.st.elite>=10,80],['c15','🔥','Fai una combo da 15',M=>M.st.cmb>=15,50],['w5','🎖️','Porta un\'arma alla maestria 5',M=>Object.keys(DWP).some(w=>dunWL(M,w)>=5),100]];
+ ['b3','👹','Batti 3 boss',M=>M.st.boss>=3,60],['evo','🌠','Porta un\'arma alla forma finale',M=>(M.st.evo||0)>=1,120],['patt','📜','Firma 5 patti del Conte',M=>(M.st.pat||0)>=5,150],['gi3','🔗','Batti un guardiano con 3 giuramenti',M=>(M.st.gi3||0)>=1,300],['inc','🕯️','Esci vivo da 3 incubi',M=>(M.st.inc||0)>=3,100],['pag','📜','Trova tutte le 15 pagine del Diario',M=>dLoN(M)>=15,400],['b10','🐉','Batti 10 boss',M=>M.st.boss>=10,200],['e10','👑','Batti 10 nemici d\'élite',M=>M.st.elite>=10,80],['c15','🔥','Fai una combo da 15',M=>M.st.cmb>=15,50],['w5','🎖️','Porta un\'arma alla maestria 5',M=>Object.keys(DWP).some(w=>dunWL(M,w)>=5),100]];
 function dunAcCheck(M){const n=[];DAC.forEach(a=>{if(!M.ac[a[0]]&&a[3](M)){M.ac[a[0]]=1;M.coins+=a[4];n.push(a)}});return n}
 function dunStats(D){const M=dunMeta(),s=M.st;M.xp+=(D.hx||0)-(D.hxb||0);D.hxb=D.hx||0;while(M.xp>=dunHN(M.lv)){M.xp-=dunHN(M.lv);M.lv++;D.lvup=(D.lvup||0)+1}s.kills+=D.kills-(D.kb||0);D.kb=D.kills;s.boss+=D.bk;D.bk=0;s.elite+=D.ek;D.ek=0;s.cmb=Math.max(s.cmb,D.best);return dunAcCheck(M)}
 function dunSt(k){const M=dunMeta();if(dunPts(M)<=0)return;M.sp[k]=(M.sp[k]||0)+1;save();beep(880,.06,.1,'triangle');dunMenu(1)}
@@ -2777,7 +2785,7 @@ function dunWp(k){const M=dunMeta(),X=DWP[k];if(!M.own[k]){if(M.coins<X.price)re
 function dunEl(k){const M=dunMeta(),E=DEL[k];if(M.els[k])return;if(M.coins<E.price)return toast('Servono '+E.price+' monete');M.coins-=E.price;M.els[k]=1;tune([523,784,1047]);save();dunMenu(1);toast(E.e+' '+E.t+' sbloccato')}
 function dunBank(D){const M=dunMeta();for(const k in D.es){M.es[k]=(M.es[k]||0)+D.es[k]}D.es={};M.coins+=D.coins-D.banked;D.banked=D.coins}
 function dunPlay(resume,fl){fl=fl||0;
-  stopAll();ac();if(typeof wake=='function')wake();const M=dunMeta();if(!resume||!M.run)M.run={n:1+fl*5,hp:null,w:M.w,lv:1+fl*3,xp:0,pk:[],pend:fl*3};save();
+  stopAll();ac();if(typeof wake=='function')wake();const M=dunMeta();if(!resume||!M.run)M.run={gi:Object.keys(M.gi||{}),n:1+fl*5,hp:null,w:M.w,lv:1+fl*3,xp:0,pk:[],pend:fl*3};save();
   screen({top:{title:'🗡️ Sotterranei'},nobar:true,body:`<div class="dwrap" id="dw"><div class="dstage"><canvas id="dc"></canvas><div class="dpick" id="dp" hidden></div></div><div class="dbar ${dunOp('man')?'man':''}"><button class="dmb" id="df" aria-label="Fiaschetta" data-l="Cura">🧪<i></i></button><div><button class="ddash dult dsb" id="ds" aria-label="Magia 1" data-l="Magia 1">🔮</button><button class="ddash dult dsb" id="d2" aria-label="Magia 2" data-l="Magia 2">🔮</button><button class="ddash dult" id="du" aria-label="Abilità speciale" data-l="Abilità">⚡</button><button class="ddash" id="dd" aria-label="Scatto" data-l="${DSC[M.scat||'ombra'][1]}" style="--dc:${DSC[M.scat||'ombra'][3]}">${DSC[M.scat||'ombra'][0]}</button></div></div></div>`});
   const cv=$('#dc'),cw=Math.min($('#dw').clientWidth||VW,460),s0=cw/VW,H=Math.round(Math.max(400,Math.min((window.innerHeight||760)-178,cw*1.85))/s0),dpr=Math.min(2,window.devicePixelRatio||1);
   cv.style.width=cw+'px';cv.style.height=H*s0+'px';cv.width=Math.round(cw*dpr);cv.height=Math.round(H*s0*dpr);
@@ -2795,7 +2803,7 @@ function dunPlay(resume,fl){fl=fl||0;
   RBACK=()=>{if(!D.dead)dunRun('')};{const b=document.querySelector('.top .ib');if(b){b.textContent='⏸';b.setAttribute('aria-label','Pausa')}}
   let last=performance.now(),dcd=false,up0=-1,sp0=-1,sp1=-1;
   const loop=t=>{if(G!==D)return;const dt=Math.max(.001,Math.min(.034,(t-last)/1000));last=t;if(!DLOW&&!D.pause){D.fq=(D.fq||0)+1;D.fs=(D.fs||0)+Math.min(.1,(t-(D.ft||t))/1000);D.ft=t;if(D.fq>=150){if(D.fs/D.fq>.027)DLOW=true;D.fq=D.fs=0}}else D.ft=t;
-    if(!D.pause&&!D.dead)dunStep(D,dt);if(!D.pause||!document.querySelector('.drm'))try{dunDraw(D)}catch(e){D.cx.setTransform(1,0,0,1,0,0);D.cx.globalAlpha=1;D.cx.globalCompositeOperation='source-over';if(!D.err){D.err=1;console.error(e)}} // un intoppo nel disegno non deve fermare la partita
+    dunMus(D);if(!D.pause&&!D.dead)dunStep(D,dt);if(!D.pause||!document.querySelector('.drm'))try{dunDraw(D)}catch(e){D.cx.setTransform(1,0,0,1,0,0);D.cx.globalAlpha=1;D.cx.globalCompositeOperation='source-over';if(!D.err){D.err=1;console.error(e)}} // un intoppo nel disegno non deve fermare la partita
     if(D.dead){if(!D.dq){D.dq=.001;D.fade=0;D.ban=null;D.en.forEach(e=>e.tel=0);dunSfx('boom')}D.dq+=dt;D.t+=dt;for(const f of D.fx)f.t-=dt;D.fx=D.fx.filter(f=>f.t>0);if(D.dq>1.7)return dunOver(D);RAF=requestAnimationFrame(loop);return}if(D.next)dunAdvance(D);
     if(D.loot.length&&D.pause&&$('#dp').hidden)dunLootUI(D);else if(D.pick&&$('#dp').hidden)dunPickUI(D);else if(D.sto&&D.sto.length&&$('#dp').hidden&&!document.querySelector('.sheet'))dunTaleUI(D);{const h=(D.n%5==0?'Boss':'Stanza '+D.n)+'|'+Math.floor(D.coins);if(h!==D.hd0){D.hd0=h;const q=document.querySelector('.top .tt'),[a,b]=h.split('|');if(q)q.innerHTML=a+'<small class="dhd">🪙 '+b+(D.n%5?' · 💀 tra '+(5-D.n%5):'')+'</small>'}}if(D.fk!==D.fk0){D.fk0=D.fk;const b=$('#df');b.querySelector('i').textContent=D.fk;b.classList.toggle('nil',!D.fk)}const lw=D.p.hp<D.p.max*.4&&D.fk>0;if(lw!==D.lw0){D.lw0=lw;$('#df').classList.toggle('mix',lw)}const c=D.p.dcd>0&&!(D.p.dxc>0);if(D.p.dxm!==D.dx0){D.dx0=D.p.dxm;$('#dd').classList.toggle('x2',!!D.p.dxm)}if(c!==dcd){dcd=c;$('#dd').classList.toggle('cd',c)}const u=Math.floor(D.p.ult*20);if(u!==up0){up0=u;const b=$('#du');b.style.setProperty('--p',u*5+'%');b.classList.toggle('rdy',u>=20)}const q=Math.floor((1-D.p.scd/D.p.smax)*20);if(q!==sp0){sp0=q;const b=$('#ds');b.style.setProperty('--p',q*5+'%');b.classList.toggle('rdy',q>=20)}
     const q2=Math.floor((1-D.p.sc2/D.p.sm2)*20);if(q2!==sp1){sp1=q2;const b=$('#d2');b.style.setProperty('--p',q2*5+'%');b.classList.toggle('rdy',q2>=20&&!!D.p.sp[1])}if(D.p.sp.join()!==sp9){sp9=D.p.sp.join();face()}const mx=!!(D.lcs&&D.t-D.lcs.t<2.6);if(mx!==D.mxo){D.mxo=mx;$('#ds').classList.toggle('mix',mx&&D.lcs.slot==1);$('#d2').classList.toggle('mix',mx&&D.lcs.slot==0)}
@@ -2810,15 +2818,15 @@ function dunTakeUI(i){const D=DN;if(!D||!D.pick)return;if(Date.now()-($('#dp')._
 const dunGHtml=g=>`<b class="re">${dunGIco(g)}</b><span><strong style="color:${DGQ[g.q][1]}">${g.n}</strong><small>${DGQ[g.q][0]} ${g.u?' +'+g.u:''} · ${g.a.map(a=>dunGT(a,g)).join(' · ')}${g.p?`<br>✨ <b>${DGP[g.p][0]}</b>: ${DGP[g.p][1]}`:''}${g.t?`<br>${DSE[g.t][1]} Set ${DSE[g.t][0]}`:''}</small></span>`;
 const dunAHtml=(k,l)=>`<b class="re">${DAR[k][0]}</b><span><strong style="color:#ffb52e">${DAR[k][1]}${l?' · grado '+l:''}</strong><small>${DAR[k][2]}</small></span>`;
 function dunLootUI(D){const el=$('#dp'),it=D.loot[0];if(!el||!it)return;if(it.ar){dunSfx('lv');D.joy=null;D.jx=D.jy=0;const M=D.meta,l=(M.ar||{})[it.ar]||0,c=M.arw;el.innerHTML=`<h2>🏺 ${l?'Artefatto potenziato':'Artefatto!'}</h2><div class="dgi" style="--rc:#ffb52e">${dunAHtml(it.ar,Math.min(5,l+1))}</div>${c&&c!=it.ar?`<p class="muted">Ora porti</p><div class="dgi old" style="--rc:#ffb52e">${dunAHtml(c,M.ar[c])}</div>`:''}<button class="btn" onclick="dunLootDo(1)">${c==it.ar?'Continua':'Porta con te'}</button>${c&&c!=it.ar?'<button class="btn sec" onclick="dunLootDo(0)">Tieni quello che hai</button>':''}`;el.hidden=false;return}const cur=(D.meta.gear||{})[it.s],up=dunGV(it)>dunGV(cur);dunSfx('lv');D.joy=null;D.jx=D.jy=0;
-  el.innerHTML=`<h2>${it.q==3?'🌟 Leggendario!':'Hai trovato '+(it.s=='corazza'?'una corazza':it.s=='elmo'?'un elmo':it.s=='anello'?'un anello':'un amuleto')}</h2>${dunLootCard(D,it)}<button class="btn ${up?'':'sec'}" onclick="dunLootDo(1)">Indossa</button><button class="btn ${up?'sec':''}" onclick="dunLootDo(0)">Metti in borsa</button>`;el.hidden=false}
-function dunLootDo(w){const D=DN;if(!D||!D.loot.length)return;dunLoot(D,!!w);const M=dunMeta();if(M.run){M.run.k='lotta';M.run.hp=D.p.hp}save();$('#dp').hidden=true;if(D.loot.length)dunLootUI(D);else if(D.pick)dunPickUI(D)}
-function dunAdvance(D){const M=dunMeta(),P=D.p,b0=M.best;dunBank(D);M.best=Math.max(M.best,D.n);soloRecord('cripta',D.n);if(!DPEACE[D.kind])M.wx[P.w]=(M.wx[P.w]||0)+1;const ac=dunStats(D);D.n++;M.run={fk:D.fk,map:D.map,mi:D.mi,el:D.rel||undefined,fen:D.fen,n:D.n,hp:P.hp,w:P.w,lv:P.lv,xp:P.xp,pk:P.pk.slice(),k:D.nk};save();if(ac.length&&typeof toast=='function')toast('🏅 Impresa: '+ac.map(a=>a[2]).join(', ')+' · +'+ac.reduce((t,a)=>t+a[4],0)+' 🪙');
+  el._t=Date.now();if(!it.sn){it.sn=1;if(!DMUTE&&typeof tune=='function')tune([392,494,587,784,988,1175].slice(0,it.q+3));if(it.q==3)vib([40,40,120])}el.innerHTML=`<div class="lrv q${it.q}" style="--rc:${DGQ[it.q][1]}"><i></i><b>${dunGIco(it)}</b>${D.tris?'<em>Tris!</em>':''}</div><h2>${it.q==3?'🌟 Leggendario!':'Hai trovato '+(it.s=='corazza'?'una corazza':it.s=='elmo'?'un elmo':it.s=='anello'?'un anello':'un amuleto')}</h2>${dunLootCard(D,it)}<button class="btn ${up?'':'sec'}" onclick="dunLootDo(1)">Indossa</button><button class="btn ${up?'sec':''}" onclick="dunLootDo(0)">Metti in borsa</button>`;el.hidden=false}
+function dunLootDo(w){const D=DN;if(!D||!D.loot.length||Date.now()-($('#dp')._t||0)<650)return;dunLoot(D,!!w);const M=dunMeta();if(M.run){M.run.k='lotta';M.run.hp=D.p.hp}save();$('#dp').hidden=true;if(D.loot.length)dunLootUI(D);else if(D.pick)dunPickUI(D)}
+function dunAdvance(D){const M=dunMeta(),P=D.p,b0=M.best;dunBank(D);M.best=Math.max(M.best,D.n);soloRecord('cripta',D.n);if(!DPEACE[D.kind])M.wx[P.w]=(M.wx[P.w]||0)+1;const ac=dunStats(D);D.n++;M.run={gi:D.gi,fk:D.fk,map:D.map,mi:D.mi,el:D.rel||undefined,fen:D.fen,n:D.n,hp:P.hp,w:P.w,lv:P.lv,xp:P.xp,pk:P.pk.slice(),k:D.nk};save();if(ac.length&&typeof toast=='function')toast('🏅 Impresa: '+ac.map(a=>a[2]).join(', ')+' · +'+ac.reduce((t,a)=>t+a[4],0)+' 🪙');
   const nw=Object.keys(DWP).find(k=>DWP[k].unl&&!M.own[k]&&DWP[k].unl<=M.best);if(nw){M.own[nw]=1;save();if(typeof toast=='function')toast('Arma in regalo: '+DWP[nw].e+' '+DWP[nw].t)}if(D.lvup){if(typeof toast=='function')toast('⬆️ Eroe al livello '+M.lv+': punti statistica da assegnare');D.lvup=0}dunRoom(D);M.run.map=D.map;M.run.mi=D.mi;save();if(D.n%5==1&&typeof dunMapUI=='function')dunMapUI(D,1)}
 function dunOver(D){
-  stopAll();const M=dunMeta(),n=D.n-1;dunBank(D);M.best=Math.max(M.best,n);const ac=dunStats(D);M.run=null;save();DN=null;
+  stopAll();const M=dunMeta(),n=D.n-1,tano=dunTano(M,D);{const g=(D.gi||[]).length;if(g){M.gir=M.gir||{};M.gir[g]=Math.max(M.gir[g]||0,D.n)}}dunBank(D);M.best=Math.max(M.best,n);const ac=dunStats(D);M.run=null;save();DN=null;
   tune([392,330,262]);vib([80,50,120]);
   screen({top:{title:'🗡️ Sotterranei'},body:`<div class="center"><div class="logo">🪦</div><h1>Sei caduto alla stanza <span>${D.n}</span></h1><div class="bigscore">${n}<small>stanze superate</small></div>
-    <p class="sub">Livello ${D.p.lv} · ${D.kills} nemici · combo migliore ×${D.best} · 🪙 ${Math.floor(D.coins)} monete</p><p class="muted">Record: ${M.best} stanze. Eroe al livello ${M.lv}${dunPts(M)?': hai '+dunPts(M)+' punti da assegnare':''}.</p><p class="becco">${pick(DBECCO)}</p></div>${ac.map(a=>`<section class="card"><b>🏅 Impresa: ${a[2]}</b><p class="muted" style="margin:4px 0 0">+${a[4]} 🪙</p></section>`).join('')}`,
+    <p class="sub">Livello ${D.p.lv} · ${D.kills} nemici · combo migliore ×${D.best} · 🪙 ${Math.floor(D.coins)} monete</p><p class="muted">Record: ${M.best} stanze. Eroe al livello ${M.lv}${dunPts(M)?': hai '+dunPts(M)+' punti da assegnare':''}.</p><p class="becco">${tano}</p></div>${ac.map(a=>`<section class="card"><b>🏅 Impresa: ${a[2]}</b><p class="muted" style="margin:4px 0 0">+${a[4]} 🪙</p></section>`).join('')}`,
    foot:`<button class="btn big" onclick="dunPlay()">🔁 Riprova</button><button class="btn sec" onclick="dunMenu()">Eroe, armi e magie</button>`});RBACK=dunMenu;
 }
 
@@ -3012,7 +3020,7 @@ const dunDX=(c,sh)=>{const [a,b]=sh.d||[.04,.96];return Array.from({length:c},(_
 /* ---------- Mappa del piano: cinque file di stanze collegate, il boss in cima ---------- */
 function dunGen(f){const pr=pick([[1,3],[2]]),rows=[[{k:'lotta',to:[0,1,2]}]];
   for(let r=1;r<4;r++){const u=[],pi=pr.includes(r)?Math.floor(Math.random()*3):-1;for(let i=0;i<3;i++){let k,g=0;do k=dunDoorK(null,i!=pi);while((u.includes(k)||i==pi&&!DPEACE[k])&&g++<60);u.push(k)}rows.push(u.map((k,i)=>({k,to:r==3?[0]:i==0?[0,1]:i==2?[1,2]:Math.random()<.5?[0,1,2]:pick([[0,2],[0,1],[1,2]])})))}
-  if(!dunOp('nohor')){const r=f==0?pick([2,3]):pick([1,2,3]),R=rows[r],o=R.map((q,i)=>i).filter(i=>!DPEACE[R[i].k]&&R.some((z,j)=>j!=i&&!DPEACE[z.k]));if(o.length)R[pick(o)].k='incubo'} // un incubo per piano, sempre evitabile
+  if(!dunOp('nohor')){const r=f==0?pick([2,3]):pick([1,2,3]),R=rows[r],o=R.map((q,i)=>i).filter(i=>!DPEACE[R[i].k]&&R.some((z,j)=>j!=i&&!DPEACE[z.k]));if(o.length)R[pick(o)].k='incubo';if(S_gi('notte')){const r2=pick([1,2,3].filter(q=>q!=r)),Q=rows[r2],o2=Q.map((q,i)=>i).filter(i=>!DPEACE[Q[i].k]);if(o2.length>1)Q[pick(o2)].k='incubo'}} // un incubo per piano, sempre evitabile
   rows.push([{k:'boss',to:[0]}]);return {f,rows}}
 function dunDoors(D,n,kind,sh){const f=Math.floor((n-1)/5),r=(n-1)%5;if(!D.map||D.map.f!==f){D.map=dunGen(f);if(r==0)D.mi=0}const row=D.map.rows[r],me=row[Math.min(row.length-1,D.mi||0)];D.mi=row.indexOf(me);
   if(r==4)return [{x:dunDX(1,sh)[0],k:'lotta',i:0}];const X=dunDX(me.to.length,sh);return me.to.map((i,j)=>{let k=D.map.rows[r+1][i].k;if(DPEACE[kind]&&DPEACE[k])k=D.map.rows[r+1][i].k='lotta';return {x:X[j],k,i}})}
@@ -3499,7 +3507,7 @@ function dunDraw(D){
   for(const b of D.br)L.push([b.y+9,()=>dunObj(x,b,T,()=>{if(b.k=='cassa'){dunRR(x,b.x-12,b.y-11,24,22,2);dFS(x,'#8a5c2e',1.6);x.fillStyle='#b07c44';x.fillRect(b.x-12,b.y-13,24,6);x.strokeStyle='#5a3a1a';x.lineWidth=2.4;x.beginPath();x.moveTo(b.x-10,b.y-5);x.lineTo(b.x+10,b.y+9);x.moveTo(b.x+10,b.y-5);x.lineTo(b.x-10,b.y+9);x.stroke();return}
     const c=b.k=='gelo'?['#3f7fa8','#bfeaff']:b.k=='veleno'?['#3f6a2a','#a6f05a']:['#8a3a1f','#ffb02e'],hot=.5+.5*Math.sin(T*4+b.x);dLit(x,c[1],b.x,b.y-4,25,.25+.15*hot);dunRR(x,b.x-10,b.y-15,20,25,5);dFS(x,c[0],1.6);x.fillStyle='rgba(0,0,0,.4)';x.fillRect(b.x-10,b.y-9,20,2.5);x.fillRect(b.x-10,b.y+3,20,2.5);x.fillStyle=dCol(c[0],.35);dEl(x,b.x,b.y-15,10,4);x.fillStyle=c[1];if(b.k=='gelo'){x.save();x.translate(b.x,b.y-2);dStar(x,6,5.5,2,0);x.fill();x.restore()}else if(b.k=='veleno'){dCi(x,b.x-2,b.y-2,3);dCi(x,b.x+3,b.y-4,2);dCi(x,b.x+2,b.y+1,1.6)}else{x.beginPath();x.moveTo(b.x,b.y-8);x.quadraticCurveTo(b.x+6,b.y-1,b.x,b.y+2);x.quadraticCurveTo(b.x-6,b.y-1,b.x,b.y-8);x.fill()}if(b.fuse>=0&&Math.sin(T*(b.fuse<.35?34:18))>0){x.fillStyle='rgba(255,255,255,.7)';dunRR(x,b.x-10,b.y-19,20,29,4);x.fill()}})]);
   if(D.inc)for(const c of D.inc.L)L.push([c.y+8,()=>dunCandle(x,c,T)]);
-  for(const it of D.it)if(!it.gone)L.push([it.y+10,()=>{if(it.k=='pag')return dunSheetDraw(x,it,T);const u=it.used;x.fillStyle='rgba(0,0,0,.35)';dEl(x,it.x,it.y+12,22,7);
+  for(const it of D.it)if(!it.gone)L.push([it.y+10,()=>{if(it.k=='pag')return dunSheetDraw(x,it,T);if(it.k=='patto')return dunPactDraw(x,it,T);const u=it.used;x.fillStyle='rgba(0,0,0,.35)';dEl(x,it.x,it.y+12,22,7);
     if(it.k=='chest'){x.fillStyle='#7a4f24';dunRR(x,it.x-17,it.y-8,34,20,3);x.fill();x.fillStyle='#ffc933';x.fillRect(it.x-17,it.y-1,34,3);x.fillRect(it.x-3,it.y-4,6,9);
       x.save();x.translate(it.x,it.y-8);if(u){x.rotate(-.5);x.translate(-6,-4)}x.fillStyle='#9a6a35';dunRR(x,-18,-11,36,12,5);x.fill();x.fillStyle='#ffc933';x.fillRect(-18,-3,36,2.5);x.restore();if(it.tee>0){x.fillStyle='#fff8e6';for(let i=0;i<6;i++){const q=it.x-14+i*5;x.beginPath();x.moveTo(q,it.y-7);x.lineTo(q+2.4,it.y-7+6*it.tee);x.lineTo(q+4.8,it.y-7);x.fill()}}if(!u){x.fillStyle=`rgba(255,201,51,${.25+.15*Math.sin(T*5)})`;dCi(x,it.x,it.y-6,28)}}
     else if(it.k=='orb')dunOrb(x,it,T);
@@ -3719,7 +3727,7 @@ function dunLand(x,D){if(!D.bg)return;if(!D.land||D.land.k!==D.bg)dunLandSet(D);
     else if(Z==2){x.beginPath();x.moveTo(-15,-4);x.quadraticCurveTo(-13,22,-36,WT+13);x.quadraticCurveTo(-14,WT+5,-8,WT+14);x.quadraticCurveTo(0,WT+4,9,WT+15);x.quadraticCurveTo(15,WT+4,37,WT+11);x.quadraticCurveTo(14,22,15,-4);x.closePath();dFS(x,'#6b4a2c',2);x.fillStyle='#2a1a10';dEl(x,0,16,6,8);x.fillStyle='#c8f560';dCi(x,-2.4,15,1.3);dCi(x,2.6,15,1.3);for(let i=0;i<9;i++){const a=i*.7,r=20+(i%3)*8;x.fillStyle=i%2?'#3f8a45':'#59b04f';dCi(x,Math.cos(a)*r*1.35,-2+Math.sin(a)*4+Math.sin(T*1.3+i)*1.2,10)}for(let i=0;i<5;i++){x.fillStyle=`rgba(210,255,120,${.4+.4*Math.sin(T*2+i*2)})`;dCi(x,-30+i*15+Math.sin(T+i)*5,WT-4+Math.cos(T*1.2+i)*9,1.700)}}
     else{dLit(x,'#c77dff',0,18,80,.7);x.beginPath();x.moveTo(-30,6);x.lineTo(-12,-6);x.lineTo(4,2);x.lineTo(24,-6);x.lineTo(33,12);x.lineTo(18,20);x.lineTo(22,WT+8);x.lineTo(2,WT-3);x.lineTo(-14,WT+12);x.lineTo(-18,21);x.closePath();x.fillStyle='#0a0318';x.fill();x.strokeStyle='#e6b8ff';x.lineWidth=2.400;x.stroke();for(let i=0;i<9;i++){x.fillStyle=`rgba(255,230,255,${.4+.5*Math.sin(T*3+i*1.700)})`;dCi(x,-18+((i*37)%40),2+((i*23)%28),1.200)}x.fillStyle='#e6b8ff';dEl(x,0,16,9,5+Math.sin(T*.9)*.6);x.fillStyle='#1a0630';dEl(x,Math.sin(T*.7)*3,16,2.400,4.200)}x.restore()}}
 /* aspetto dell'arma temprata: alone, scintille, fiamma */
-function dunArmLook(x,P,T){const t=P.wt||0;if(t<3)return;const c=P.bt||DEL[P.el[0]].c;dLit(x,c,12,0,15+Math.min(12,t),.3+Math.min(.35,t*.02)+.08*Math.sin(T*5));if(t>=8){x.fillStyle='#fff';for(let i=0;i<(t>=15?4:2);i++){const q=(T*.9+i*.27)%1;x.globalAlpha=1-q;dCi(x,6+i*6,-3-q*11,1.4*(1-q)+.4)}x.globalAlpha=1}}
+function dunArmLook(x,P,T){const t=P.evo?Math.max(16,P.wt||0):P.wt||0;if(t<3)return;const c=P.bt||DEL[P.el[0]].c;dLit(x,c,12,0,15+Math.min(12,t),.3+Math.min(.35,t*.02)+.08*Math.sin(T*5));if(t>=8){x.fillStyle='#fff';for(let i=0;i<(t>=15?4:2);i++){const q=(T*.9+i*.27)%1;x.globalAlpha=1-q;dCi(x,6+i*6,-3-q*11,1.4*(1-q)+.4)}x.globalAlpha=1}}
 
 </script>
 <script>
@@ -3838,7 +3846,7 @@ function dunHorror(D,dt){const no=dunOp('nohor');if(D.hrn!==D.n){D.hrn=D.n;D.sca
   if(D.scare>0)D.scare-=dt;let T=0;if(D.inc&&!D.inc.end&&D.kind=='incubo'){T=1;dunNightStep(D,dt)}
   else if(D.blk>0&&!D.clear){if((D.blk-=dt)<=0){D.blt=9;dunMoan();if(!dHush())dunNoise(.5,1800,160,.25,.8);D.ban={t:1.8,txt:'Si è spento tutto'}}}
   if(D.blt>0&&!D.clear){D.blt-=dt;T=.86;if((D.bht=(D.bht||0)-dt)<=0){D.bht=1;dunBeat(.5)}}
-  D.dark=(D.dark||0)+(T-(D.dark||0))*Math.min(1,dt*(T?3:2));if(D.dark<.01)D.dark=0}
+  if(D.p.bui)T=Math.max(T,.5);D.dark=(D.dark||0)+(T-(D.dark||0))*Math.min(1,dt*(T?3:2));if(D.dark<.01)D.dark=0}
 /* forziere che morde */
 function dunMimic(D,it){if(!it.mim)return false;it.used=1;it.gone=1;const e=dunMk(D,'mimo',it.x,it.y);e.sp=0;e.aw=1;e.t=.5;D.en.push(e);D.shake=Math.max(D.shake,.35);dunSay(D,it.x,it.y-34,'Un mimo!','#ff8fa6');dunScreech();dunPart(D,it.x,it.y,'#a9743a',12,170);return true}
 /* ---------- Disegno ---------- */
@@ -3924,6 +3932,117 @@ function dunDiary(M){const L=dLo(M),n=dLoN(M),nb=Object.keys(L.b).length;return 
 </script>
 <script>
 /* =====================================================================
+   🗡️ SOTTERRANEI — musica generata al momento, senza file
+   Cambia da sola: calma, lotta, boss, incubo. Ogni ambiente ha la sua
+   scala e i suoi accordi. Il motivo di Nora torna negli incubi.
+   Va avanti dal ciclo di gioco: se il gioco si ferma, tace.
+   ===================================================================== */
+const DMZ=[{r:50,s:[0,2,3,5,7,8,10],c:[0,5,3,4]},{r:45,s:[0,2,3,5,7,9,10],c:[0,3,6,4]},{r:52,s:[0,1,3,5,7,8,10],c:[0,1,5,0]},{r:48,s:[0,2,3,5,7,8,11],c:[0,5,4,4]},{r:42,s:[0,1,3,5,6,8,10],c:[0,3,1,5]}];
+const DMN=[0,2,4,3,1,2,0]; // Nora
+const DMB={calma:78,lotta:116,boss:138,incubo:58};
+const dMf=(Z,d,o)=>{const S=DMZ[Z],n=S.s.length,k=((d%n)+n)%n;return 440*Math.pow(2,(S.r+S.s[k]+12*(Math.floor(d/n)+(o||0))-69)/12)};
+function dunMusBus(a){if(a._mb)return a._mb;const g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=3000;f.Q.value=.4;g.gain.value=.5;f.connect(g);g.connect(a.destination);return a._mb={g,f}}
+function dunMN(a,B,t,f,d,v,ty,at){const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(at||.01));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(B.f);o.start(t);o.stop(t+d+.03)}
+function dunMDr(a,B,t,k,v){if(k=='k'){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(46,t+.11);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.17);o.connect(g);g.connect(B.g);o.start(t);o.stop(t+.2);return}
+  if(!DNB)dunNoise(.02,900,800,.0002);if(!DNB)return;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),d=k=='h'?.045:.14;s.buffer=DNB;f.type=k=='h'?'highpass':'bandpass';f.frequency.value=k=='h'?6500:1700;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(B.g);s.start(t,Math.random()*.3);s.stop(t+d+.02)}
+const dunMood=D=>D.inc&&!D.inc.end?'incubo':D.boss&&!D.clear?'boss':D.clear||DPEACE[D.kind]?'calma':'lotta';
+function dunMStep(a,B,D,t,L){const m=D.mu,Z=dZi(D),i=m.i%16,bar=Math.floor(m.i/16),c=DMZ[Z].c[bar%4],md=m.k,k=(d,o)=>dMf(Z,c+d,o),r=Math.random;
+  if(md=='incubo'){if(i==0){dunMN(a,B,t,dMf(Z,0,-1),L*17,.09,'triangle',1.2);dunMN(a,B,t,dMf(Z,0,-1)*1.012,L*17,.07,'triangle',1.6)}const q=m.i%32;if(q%4==0&&q/4<DMN.length){const f=dMf(Z,DMN[q/4],2)*(1+(r()-.5)*.008);dunMN(a,B,t,f,1.5,.07,'sine',.004);dunMN(a,B,t,f*3,.5,.016,'sine',.004)}return}
+  if(i==0)for(const d of [0,2,4])dunMN(a,B,t,k(d,md=='boss'?0:1),L*17,md=='calma'?.05:.03,md=='boss'?'sawtooth':'triangle',md=='calma'?.7:.1);
+  if(md=='calma'){if(i==0)dunMN(a,B,t,k(0,-1),L*14,.1,'triangle',.05);if(i%2==0&&r()<.3)dunMN(a,B,t,k([0,2,4,6,7][Math.floor(r()*5)],2),1.1,.035,'sine',.005);return}
+  const bs=md=='boss',bp=bs?'1011101110111011':'1001001010010010';if(bp[i]=='1')dunMN(a,B,t,k(bs&&i%8==6?1:0,-1),L*1.7,.13,'square',.006);
+  if(bs?i%4==0:i==0||i==6||i==10)dunMDr(a,B,t,'k',.5);if(i==4||i==12)dunMDr(a,B,t,'s',.13);if(i%2==0)dunMDr(a,B,t,'h',i%4==2?.05:.025);
+  if(r()<(bs?.6:.38))dunMN(a,B,t,k([0,2,4,7,4,2,6,4][(m.i*3)%8],2),.2,.03,bs?'sawtooth':'triangle',.004);
+  if(bs&&bar%4==3&&i>=12)dunMDr(a,B,t,'s',.1)}
+function dunMus(D){if(dunOp('nomus')||D.dead||typeof ac!='function')return;const a=ac();if(!a||a.state!='running')return;try{const B=dunMusBus(a),n=a.currentTime,k=dunMood(D);
+  if(!D.mu)D.mu={i:0,t:n+.1,k};const m=D.mu;if(m.k!=k&&m.i%4==0){m.k=k;m.i=0}
+  const cut=D.pause?420:k=='calma'?1900:k=='incubo'?2600:3600,v=k=='calma'?1.15:k=='incubo'?1.35:1;if(m.c!==cut){m.c=cut;B.f.frequency.setTargetAtTime(cut,n,.25);B.g.gain.setTargetAtTime(D.pause?v*.55:v,n,.3)}
+  if(m.t<n-.3)m.t=n+.05;const L=15/DMB[m.k];let g=0;while(m.t<n+.16&&g++<8){dunMStep(a,B,D,m.t,L);m.t+=L;m.i++}}catch(e){}}
+
+</script>
+<script>
+/* =====================================================================
+   🗡️ SOTTERRANEI — rarità dei talenti, forme finali, patti, giuramenti, Tano
+   ===================================================================== */
+/* ---------- Rarità: raro vale doppio, leggendario triplo ---------- */
+const DRST={forza:1,rapido:1,cuore:1,gambe:1,lama:1,critico:1,pelle:1,vampiro:1,fuoco:1,eco:1};
+const DRQ=[['','' ],['Raro ×2','#4fa8ff'],['Leggendario ×3','#ffb52e']];
+let dunRarP=D=>Math.min(.6,.12+.004*D.n+(D.clear&&(D.boss||D.kind=='elite')?.22:0)+(D.p.rr||0)+.04*(D.gi||[]).length);
+function dunRar(D){if(D.pick&&D.pkf!==D.pick){D.pkf=D.pick;const p=dunRarP(D);D.pkq=D.pick.map(k=>{if(!DRST[k])return 0;const r=Math.random();return r<p*.22?2:r<p?1:0})}return D.pkq||[]}
+/* ---------- Forme finali: arma + due talenti ---------- */
+const DWE={
+ spada:['🌙','Lama di Luna','Ogni fendente lancia una mezzaluna che attraversa tutti',['forza','critico']],
+ lancia:['🐲','Lancia del Drago','Ogni affondo incendia una lunga linea davanti a te',['critico','scatto']],
+ martello:['🌋','Spaccamondo','Il terzo colpo apre il suolo: cinque scoppi in fila',['forza','pelle']],
+ frusta:['🐍','Coda del Serpente','Ogni frustata salta su altri tre nemici',['rapido','fulmine']],
+ falce:['☠️','Mietitrice','Il terzo colpo falcia tutto intorno e ti cura per ogni nemico preso',['vampiro','lama']],
+ arco:['🌠','Pioggia di stelle','Ogni terzo tiro fa piovere sei frecce sul bersaglio',['critico','doppio']],
+ pugnali:['🐝','Sciame','Ogni lancio libera due lame che inseguono i nemici',['rapido','critico']],
+ balestra:['🏰','Balista','Ogni dardo esplode dove colpisce il bersaglio',['forza','rimbalzo']],
+ bastone:['🪐','Costellazione','Ogni sfera è scortata da tre stelle che cercano i nemici',['globo','eco']],
+ tomo:['📕','Libro proibito','Ogni terzo incantesimo chiama una meteora',['globo','rapido']],
+ ascia:['🌪️','Ciclone','Ogni lancio ti circonda di un vortice di lame',['forza','gambe']],
+ bombe:['🧨','Grappolo','Ogni bomba ne sparge altre quattro',['esplosivo','doppio']]};
+for(const w in DWE){const q=DWE[w],k='w_'+w;DFUS[k]=[q[0],q[1],q[2],P=>{P.evo=w},q[3],w];DPK[k]=[q[0],q[1],q[2],P=>{P.evo=w},P=>P.w==w&&!P.evo&&dHas(P,...q[3]),q[3]]}
+const dFok=(P,f)=>!DFUS[f][5]||DFUS[f][5]==P.w;
+function dunEvoHit(D){const P=D.p,t=D.tg,a=P.aa,cx=Math.cos(a),cy=Math.sin(a),f3=P.cn==3,ad=m=>dunAD(P,m),bo=(d,x,y,r,m)=>D.sq.push({t:d,f:()=>dunBoom(D,x,y,r,ad(m),0)}),tx=t?t.x:P.x+cx*90,ty=t?t.y:P.y+cy*90,sh=(a,v,o)=>D.sh.push(Object.assign({x:P.x,y:P.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:6,dmg:ad(.6),pierce:0,bnc:0,life:2,hit:[],boom:0,a,w:'scheggia'},o));
+  switch(P.evo){
+   case 'spada':sh(a,340,{w:'luna',r:f3?22:16,dmg:ad(f3?1.3:.8),pierce:99,life:.75});break;
+   case 'lancia':for(let i=1;i<6;i++)D.scia.push({k:'fuoco',x:P.x+cx*(40+i*30),y:P.y+cy*(40+i*30)+6,t:1.3,s:i});for(const e of D.en){const dx=e.x-P.x,dy=e.y-P.y,l=dx*cx+dy*cy;if(!e.dead&&e.sp<=0&&l>40&&l<200&&Math.abs(dx*cy-dy*cx)<e.r+14)dunHit(D,e,ad(.7),a)}break;
+   case 'martello':if(f3)for(let i=1;i<6;i++)bo(i*.08,P.x+cx*(40+i*36),P.y+cy*(40+i*36),42,1.3);break;
+   case 'frusta':{let fr=t||P,done=[t];for(let i=0;i<3;i++){const n=D.en.filter(e=>!e.dead&&e.sp<=0&&!done.includes(e)).sort((p,q)=>Math.hypot(p.x-fr.x,p.y-fr.y)-Math.hypot(q.x-fr.x,q.y-fr.y))[0];if(!n||Math.hypot(n.x-fr.x,n.y-fr.y)>130)break;D.fx.push({k:'z',x:fr.x,y:fr.y,x2:n.x,y2:n.y,t:.18});dunHit(D,n,ad(.55),a);done.push(n);fr=n}break}
+   case 'falce':if(f3){D.fx.push({k:'sp',r:120,t:.2},{k:'nv',x:P.x,y:P.y,r:120,t:.35,c:'#c77dff'});for(const e of dunNear(D,P.x,P.y,116)){dunHit(D,e,ad(1.6),Math.atan2(e.y-P.y,e.x-P.x),0,160);P.hp=Math.min(P.max,P.hp+1.5)}}break;
+   case 'arco':if(f3)for(let i=0;i<6;i++)bo(.12+i*.07,tx+dR(-46,46),ty+dR(-36,36),30,.8);break;
+   case 'pugnali':for(const s of [-1,1])sh(a+s*.9,300,{home:1,dmg:ad(.3),r:4,life:1.4});break;
+   case 'balestra':bo(Math.min(.5,Math.hypot(tx-P.x,ty-P.y)/540),tx,ty,58,1.1);break;
+   case 'bastone':for(let i=0;i<3;i++)sh(a+(i-1)*1.1,240,{home:1,dmg:ad(.45),r:5});break;
+   case 'tomo':if(f3){D.fx.push({k:'rg',x:tx,y:ty,r:70,t:.4,c:'#ff8a3a'});bo(.4,tx,ty,72,2.6)}break;
+   case 'ascia':D.fx.push({k:'sp',r:80,t:.2});for(const e of dunNear(D,P.x,P.y,80))dunHit(D,e,ad(.8),Math.atan2(e.y-P.y,e.x-P.x),0,200);break;
+   case 'bombe':for(let i=0;i<4;i++){const q=i*1.571+.5;bo(.62+i*.06,tx+Math.cos(q)*58,ty+Math.sin(q)*58,36,.65)}break}}
+function dunLuna(x,s){x.save();x.translate(s.x,s.y);x.rotate(Math.atan2(s.vy,s.vx));const k=Math.min(1,s.life/.25),r=s.r*1.25;x.globalAlpha=k;x.fillStyle='rgba(170,205,255,.35)';x.beginPath();x.arc(-r*.5,0,r*1.35,-1.25,1.25);x.quadraticCurveTo(r*.5,0,-r*.1,-r*1.28);x.fill();x.fillStyle='#eaf3ff';x.beginPath();x.arc(-r*.5,0,r*1.2,-1.1,1.1);x.quadraticCurveTo(r*.55,0,r*.04,-r*1.07);x.fill();x.restore();x.globalAlpha=1}
+/* ---------- Patti del Conte ---------- */
+const DPT={
+ sangue:['🩸','Patto di sangue','+50% danni','−30% vita massima',P=>{P.max=Math.round(P.max*.7);P.hp=Math.min(P.hp,P.max);P.dm*=1.5}],
+ vetro:['🪞','Patto di vetro','Scegli subito due talenti','Subisci il 35% di danni in più',P=>{P.arm=1-(1-P.arm)*1.35}],
+ buio:['🌑','Patto del buio','Monete doppie e talenti rari più frequenti','La tua luce si accorcia per tutta la discesa',P=>{P.coin*=2;P.rr=(P.rr||0)+.15;P.bui=1}],
+ sete:['🧛','Patto della sete','Recuperi 4 di vita per ogni nemico ucciso','Fiaschette e fontane curano la metà',P=>{P.vamp+=4;P.hl=.5}],
+ fretta:['⏱️','Patto della fretta','+35% velocità d\'attacco e +10% passo','I nemici sono il 20% più veloci',P=>{P.as*=1.35;P.spd*=1.1;P.fre=1}]};
+for(const k in DPT){const q=DPT[k];DPK['pt_'+k]=[q[0],q[1],q[2]+'. '+q[3],q[4],()=>false]}
+function dunPactPut(D){const P=D.p,L=shuf(Object.keys(DPT).filter(k=>!P.pk.includes('pt_'+k))).slice(0,2);if(!L.length)return;let c=null;for(let i=0;i<80&&!c;i++){const a=Math.random()*6.28,r=dR(70,170),x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(x>50&&x<DW-50&&y>WT+60&&y<D.H-WB-50&&!dunIn(x,y,D.obs,26)&&!dunIn(x,y,D.pit,24)&&!D.it.some(o=>Math.hypot(o.x-x,o.y-y)<60))c=[x,y]}if(c)D.it.push({k:'patto',L,x:c[0],y:c[1]})}
+function dunPactUse(D,it){if(it.cd>0)return;if(typeof document=='undefined'||DMUTE){it.used=1;return}it.cd=2.5;D.pact=it;D.pause=true;D.joy=null;D.jx=D.jy=0;const el=$('#dp');if(!el)return;dunMoan();el._t=Date.now();
+  el.innerHTML=`<h2>📜 Il Conte offre un patto</h2><p class="muted">Vale per tutta questa discesa. Puoi firmarne uno solo.</p>${it.L.map((k,i)=>{const q=DPT[k];return `<button class="ptc" onclick="dunPactDo(${i})"><i>${q[0]}</i><span><strong>${q[1]}</strong><small class="su">▲ ${q[2]}</small><small class="giu">▼ ${q[3]}</small></span></button>`}).join('')}<button class="btn sec" onclick="dunPactDo(-1)">Rifiuta</button>`;el.hidden=false}
+function dunPactDo(i){const D=DN,el=$('#dp');if(!D||!D.pact||Date.now()-(el._t||0)<380)return;const it=D.pact;D.pact=null;el.hidden=true;D.pause=false;if(i>=0){it.used=1;dunPactTake(D,it.L[i]);tune([196,185,147])}}
+function dunPactTake(D,k){const P=D.p;DPT[k][4](P);P.pk.push('pt_'+k);if(k=='vetro')D.pend+=2;const s=(D.meta||{}).st;if(s)s.pat=(s.pat||0)+1;D.fx.push({k:'nv',x:P.x,y:P.y,r:100,t:.6,c:'#ff3358'});dunSay(D,P.x,P.y-36,'Firmato','#ff8fa6')}
+function dunPactDraw(x,it,T){x.fillStyle='#3a3048';dunRR(x,it.x-15,it.y-2,30,14,3);dFS(x,'#4a3f5e',1.6);if(it.used)return;dLit(x,'#ff3358',it.x,it.y-20,46,.55+.12*Math.sin(T*2.4));x.save();x.translate(it.x,it.y-20+Math.sin(T*2)*2.4);x.rotate(.08*Math.sin(T*1.3));dunRR(x,-11,-13,22,26,2);dFS(x,'#e8d8b0',1.6);x.fillStyle='#6b5330';for(let i=0;i<4;i++)x.fillRect(-7,-8+i*4,i==3?7:14,1.5);x.fillStyle='#b0102a';dCi(x,4,9,3.6);x.fillStyle='#ff5a70';dCi(x,3.2,8.200,1.300);x.restore()}
+/* ---------- Giuramenti: difficoltà scelta da te, più premi ---------- */
+const DGI={carne:['🥩','Carne dura','Nemici con il 30% di vita in più'],passi:['👢','Passi svelti','Nemici più veloci del 15%'],lame:['🗡️','Lame affilate','Subisci il 25% di danni in più'],arsura:['🏜️','Arsura','Niente fiaschette'],dubbio:['🃏','Dubbio','Scegli tra due talenti invece di tre'],notte:['🌘','Notte lunga','Due incubi per piano']};
+const S_gi=k=>typeof S!='undefined'&&S.dun&&S.dun.run&&(S.dun.run.gi||[]).includes(k);
+const dGi=(D,k)=>(D.gi||[]).includes(k);
+function dunGiT(k){const M=dunMeta();M.gi=M.gi||{};if(M.gi[k])delete M.gi[k];else M.gi[k]=1;save();beep(500,.06,.08,'triangle');dunMenu(1)}
+function dunTGi(M){const g=M.gi||{},n=Object.keys(g).length;if(M.best<5)return `<section class="pn"><div class="ph"><h3>Giuramenti</h3></div><p class="nt">🔒 Batti il primo guardiano per rendere la discesa più dura e più ricca.</p></section>`;const R=M.gir||{},rk=Object.keys(R).sort((a,b)=>b-a)[0];
+  return `<section class="pn"><details ${n?'open':''}><summary>Giuramenti${n?` <small>${n} attivi: +${n*20}% monete, più talenti rari</small>`:''}</summary><p class="nt">Ognuno rende la prossima discesa più dura e dà +20% monete e più talenti rari.</p><div class="gis">${Object.keys(DGI).map(k=>`<button class="${g[k]?'on':''}" onclick="dunGiT('${k}')"><b>${DGI[k][0]}</b><span><strong>${DGI[k][1]}</strong><small>${DGI[k][2]}</small></span></button>`).join('')}</div>${rk?`<p class="nt">Record con ${rk} giurament${rk==1?'o':'i'}: stanza ${R[rk]}</p>`:''}</details></section>`}
+/* ---------- Tano commenta come sei morto ---------- */
+function dunTano(M,D){const n=D.n,L=[],b=D.boss?(D.en.find(e=>e.k=='boss')||{}):null,l=M.last||{},f=(M.lore||{}).f,near=D.en.filter(e=>!e.dead).sort((a,q)=>Math.hypot(a.x-D.p.x,a.y-D.p.y)-Math.hypot(q.x-D.p.x,q.y-D.p.y))[0];M.dth=(M.dth||0)+1;
+  if(D.inc&&!D.inc.end)L.push('Ti ha preso lei, stavolta. Hai la forma delle sue mani sulla schiena. Piangeva, mentre ti riportava su.');
+  if(b)L.push(l.boss&&l.n==n?'Ancora lui? Cambia qualcosa, ragazzo. Lui non cambia mai.':'Il guardiano ti ha visto da vicino. Adesso però anche tu hai visto lui.');
+  if(D.p.pk.some(k=>k.startsWith('pt_')))L.push('Hai l\'inchiostro del Conte sulle dita. Con quello si firma, non si vive.');
+  if(M.best<=n-1&&n>5)L.push('Mai arrivato così in fondo. Ho dovuto prendere la corda lunga.');
+  if(n<=2)L.push('Già qui? Non avevo nemmeno coperto la fossa.');
+  if(D.fk>0&&D.p.max>0&&n>3)L.push('Avevi ancora una fiaschetta in tasca. L\'ho trovata io. Bevila, la prossima volta.');
+  if(near&&near.k=='mimo')L.push('Ti ha mangiato un forziere. Lo scriverò nel registro, ma non ci crederà nessuno.');
+  if(near&&near.k=='bomba')L.push('Ti ho raccolto col setaccio.');
+  if((D.gi||[]).length)L.push('E i giuramenti chi te li ha chiesti? Qui sotto è già dura di suo.');
+  if(D.p.evo)L.push('Quell\'arma non sembrava più un\'arma. Peccato: un po\' mi ci ero affezionato.');
+  if(M.dth%10==0)L.push('Con questa fanno '+M.dth+'. La fossa ormai ha la tua forma.');
+  if(f=='avanti')L.push('Tua moglie ha lasciato il pane. Mangia, poi riscendi: ce ne sono altri da riportare.');if(f=='voltato')L.push('La candela non si è spenta nemmeno stanotte.');
+  M.last={n,boss:!!b};return L.length&&Math.random()<.85?'«'+pick(L)+'» — Tano, becchino':pick(DBECCO)}
+/* a ogni passo */
+function dunPatti(D){const P=D.p;if(P.evo&&P.atn!==P.eva){const f=P.eva!=null;P.eva=P.atn;if(f)dunEvoHit(D)}
+  if(D.boss&&D.clear&&D.ptn!==D.n){D.ptn=D.n;const s=(D.meta||{}).st;if(s&&(D.gi||[]).length>=3)s.gi3=(s.gi3||0)+1;dunPactPut(D)}}
+
+</script>
+<script>
+/* =====================================================================
    🗡️ SOTTERRANEI — menu durante la discesa
    Una sola schermata: eroe, equipaggiamento e magie da cambiare al volo,
    talenti presi, statistiche. Più bottino e talenti in forma di carte.
@@ -3949,7 +4068,7 @@ function dunRunP(D){const M=D.meta,P=D.p,v=DRV,cl='<button class="link sm" oncli
   if(v[0]=='g'){const k=v.slice(2),g=(M.gear||{})[k],B=(M.bag||[]).map((b,i)=>[b,i]).filter(q=>q[0].s==k).sort((a,b)=>dunGV(b[0])-dunGV(a[0]));return box(DGS[k][1],(g?`<div class="dgi" style="--rc:${DGQ[g.q][1]}">${dunGHtml(g)}</div>`:'<p class="nt">Non indossi niente qui.</p>')+(B.length?`<h4>In borsa</h4>${B.map(([b,i])=>`<div class="dgi dgc" style="--rc:${DGQ[b.q][1]}">${dunGHtml(b)}${dDiffH(dunDiff(D,b))}<button class="btn sec" onclick="dunRunWear(${i})">Indossa</button></div>`).join('')}`:'<p class="nt">In borsa non hai altro per questo posto.</p>'))}
   if(v[0]=='s'){const i=+v.slice(2),K=Object.keys(DSP).filter(k=>(M.gr||{})[k]);return box('Magia '+(i+1),`<p class="nt">Dopo il cambio le magie ripartono da scariche.</p><div class="grm">${K.map(k=>`<button class="${P.sp[i]==k?'on':''}" style="${dunGrad(k)}" onclick="dunRunSp(${i},'${k}')"><i>${dunImg(dunSig(k))||dunKE(k)}</i><small>${DSP[k][0]}</small>${P.sp[0]==k?'<em>1</em>':P.sp[1]==k?'<em>2</em>':''}</button>`).join('')}</div>`)}
   return dunRunB(D)}
-function dunRunB(D){const P=D.p,n={};P.pk.forEach(k=>n[k]=(n[k]||0)+1);const K=Object.keys(n),sel=DRV[0]=='t'?DRV.slice(2):'',near=Object.keys(DFUS).filter(f=>!n[f]&&DFUS[f][4].some(k=>n[k])&&!DFUS[f][4].every(k=>n[k])).slice(0,3);
+function dunRunB(D){const P=D.p,n={};P.pk.forEach(k=>n[k]=(n[k]||0)+1);const K=Object.keys(n),sel=DRV[0]=='t'?DRV.slice(2):'',near=Object.keys(DFUS).filter(f=>!n[f]&&dFok(P,f)&&DFUS[f][4].some(k=>n[k])&&!DFUS[f][4].every(k=>n[k])).slice(0,3);
   return `<section class="pn"><div class="ph"><h3>Talenti</h3><em>${P.pk.length}</em></div>${K.length?`<div class="tls">${K.map(k=>`<button class="${sel==k?'on':''} ${DPK[k][5]?'fu':''}" style="--rc:${dTCol(k)}" onclick="dunRun('${sel==k?'':'t:'+k}')" aria-label="${DPK[k][1]}">${DPK[k][0]}${n[k]>1?`<i>${n[k]}</i>`:''}</button>`).join('')}</div>${sel?`<p class="tld"><b>${DPK[sel][1]}</b> ${DPK[sel][2]}</p>`:'<p class="nt">Tocca un talento per leggere cosa fa.</p>'}`:'<p class="nt">Ne scegli uno a ogni livello.</p>'}
     ${near.length?`<h4>Fusioni vicine</h4>${near.map(f=>{const [a,b]=DFUS[f][4],m=n[a]?b:a,h=n[a]?a:b;return `<p class="fus"><span>${DPK[h][0]}</span>+<span class="no">${DPK[m][0]}</span>→<span>${DPK[f][0]}</span><small>Ti manca <b>${DPK[m][1]}</b> per <b>${DPK[f][1]}</b></small></p>`}).join('')}`:''}</section>
    <section class="pn"><div class="ph"><h3>Statistiche</h3></div><div class="stg">${DSTN.map(([k,t,p])=>`<div><small>${t}</small><b>${dNum(P[k],p)}</b></div>`).join('')}</div></section>
@@ -3965,8 +4084,8 @@ function dunLootCard(D,it){const cur=(D.meta.gear||{})[it.s],x=(g,q)=>g?`${g.p?`
 /* ---------- Talenti: carte ---------- */
 const DTC={danno:['#ff6a5a','Attacco'],vita:['#4fd08a','Difesa'],magia:['#b07cff','Magia'],passo:['#4fb8ff','Agilità']};
 const dTKind=k=>/cuore|pelle|vampiro|barriera|pozione|lama_v|rigen|scudo/.test(k)?'vita':/gambe|scatto|scia|slancio|rapido/.test(k)?'passo':/fuoco|gelo|fulmine|eco|globo|mago|magia|mana|rune|vento|ombra|alch|canal|flusso|residuo|duale|riso/.test(k)?'magia':'danno';
-const dTCol=k=>DPK[k][5]?'#ff7ae0':DTC[dTKind(k)][0];
-function dunCards(D){const has=k=>D.p.pk.includes(k);return `<div class="tcs n${D.pick.length}">${D.pick.map((k,i)=>{const F=DPK[k][5],f=dunFuse(k).filter(q=>!has(k)),on=f.find(q=>has(q[1])),n=D.p.pk.filter(q=>q==k).length;return `<button class="tcd ${F?'fu':''}" style="--rc:${dTCol(k)};--i:${i}" onclick="dunTakeUI(${i})"><em>${F?'Fusione':DTC[dTKind(k)][1]}</em><i>${DPK[k][0]}</i><strong>${DPK[k][1]}${n?` ${n+1}`:''}</strong><small>${DPK[k][2]}</small>${F?`<u>${F.map(q=>DPK[q][0]).join(' + ')}</u>`:on?`<u class="ok">Con ${DPK[on[1]][0]} sblocca ${DPK[on[0]][0]} ${DPK[on[0]][1]}</u>`:''}</button>`}).join('')}</div>`}
+const dTCol=k=>k.startsWith('pt_')?'#ff4a62':k.startsWith('w_')?'#ffd24a':DPK[k][5]?'#ff7ae0':DTC[dTKind(k)][0];
+function dunCards(D){const has=k=>D.p.pk.includes(k),R=dunRar(D);return `<div class="tcs n${D.pick.length}">${D.pick.map((k,i)=>{const F=DPK[k][5],f=dunFuse(k).filter(q=>!has(k)&&!has(q[0])&&dFok(D.p,q[0])),q=R[i]||0,on=f.find(q=>has(q[1])),n=D.p.pk.filter(q=>q==k).length;return `<button class="tcd ${F?'fu':''} ${q?'rq'+q:''}" style="--rc:${q?DRQ[q][1]:dTCol(k)};--i:${i}" onclick="dunTakeUI(${i})"><em>${k.startsWith('w_')?'Forma finale':F?'Fusione':q?DRQ[q][0]:DTC[dTKind(k)][1]}</em><i>${DPK[k][0]}</i><strong>${DPK[k][1]}${n?` ${n+1+q}`:''}</strong><small>${DPK[k][2]}</small>${F?`<u>${F.map(q=>DPK[q][0]).join(' + ')}</u>`:on?`<u class="ok">Con ${DPK[on[1]][0]} sblocca ${DPK[on[0]][0]} ${DPK[on[0]][1]}</u>`:''}</button>`}).join('')}</div>`}
 
 </script>
 <script>
@@ -4000,7 +4119,7 @@ function dunTall(x,D,L){const T=D.t,P=D.p;dunMgDraw(x,D,L);
 }
 const dBlade=x=>{x.beginPath();x.moveTo(-13,0);x.quadraticCurveTo(0,-8,15,0);x.quadraticCurveTo(0,3,-13,0);x.closePath();x.fillStyle='rgba(190,215,255,.95)';x.fill();x.strokeStyle='#fff';x.lineWidth=1.2;x.stroke();x.fillStyle='#b06cff';dCi(x,-9,-.6,2)};
 /* proiettili nuovi: restituisce vero se l'ha disegnato */
-function dunShotX(x,s,T,dir){switch(s.w){
+function dunShotX(x,s,T,dir){if(s.w=='luna'){x.restore();x.save();dunLuna(x,s);return true}switch(s.w){
   case 'spora':{const q=1+Math.sin(T*12+s.a)*.15;x.fillStyle='rgba(139,224,78,.35)';dCi(x,0,0,11*q);x.fillStyle='#7ed04a';dCi(x,0,0,5.5*q);for(let i=0;i<5;i++){const a=i*1.257+T*4;x.fillStyle='#d6f59a';dCi(x,Math.cos(a)*6,Math.sin(a)*6,1.5)}return true}
   case 'teschio':{x.fillStyle='rgba(255,120,30,.4)';for(let i=0;i<4;i++){const q=(T*3+i*.25)%1;x.globalAlpha=1-q;dCi(x,-Math.cos(dir)*q*22,-Math.sin(dir)*q*22,9*(1-q)+2)}x.globalAlpha=1;if(Math.cos(dir)<0)x.scale(-1,1);x.beginPath();x.arc(0,-1,8.5,2.6,6.9);x.lineTo(4,7);x.lineTo(-3,7);x.closePath();dFS(x,'#3a2450',1.5);x.fillStyle='#ffb02e';dEl(x,-1.5,-1,2.2,2.6);dEl(x,4.4,-1,2.2,2.6);x.fillStyle='#ffe9a0';x.fillRect(-1,4,1.4,3);x.fillRect(2,4,1.4,3);return true}
   case 'lama':x.rotate(dir);dBlade(x);return true;
@@ -4324,7 +4443,7 @@ function dunTHero(M){M.scat=M.scat||'ombra';const P=dunP(M,M.w,[]),pts=dunPts(M)
     <div class="stg">${[['Vita',P.max],['Danni',pc(P.dm)],['Rapidità',pc(P.as)],['Magia',pc(P.mg)],['Critico',pc(P.crit)],['Difesa',pc(P.arm)]].map(a=>`<div><small>${a[0]}</small><b>${a[1]}</b></div>`).join('')}</div>
     <p class="nt">2 punti a ogni livello, senza limite. L'esperienza resta anche quando cadi.</p>${Object.keys(M.sp).length?'<button class="link sm" onclick="dunMeta().sp={};save();dunMenu(1)">Riassegna i punti</button>':''}</section>
    <section class="pn"><div class="ph"><h3>Origine</h3></div><div class="org">${Object.keys(DOR).map(k=>`<button class="${o==k?'on':''}" onclick="dunOr('${k}')"><b>${DOR[k][0]}</b><strong>${DOR[k][1]}</strong><small>${DOR[k][2]}</small></button>`).join('')}</div></section>
-   <section class="pn"><details ${DGK?'open':''} ontoggle="DGK=this.open"><summary>Aspetto</summary><p>Pelle</p>${col('sk',DLK.sk)}<p>Capelli</p>${opt('hr',DLK.hr)}${col('hc',DLK.hc)}<p>Vestito</p>${col('ou',DLK.ou)}<p>Mantello</p>${col('cl',DLK.ou)}<p>Dettaglio</p>${opt('ac',DLK.ac)}<p>Elmo</p>${opt('hm',['Mostra','Nascondi'])}</details></section>`}
+   ${dunTGi(M)}<section class="pn"><details ${DGK?'open':''} ontoggle="DGK=this.open"><summary>Aspetto</summary><p>Pelle</p>${col('sk',DLK.sk)}<p>Capelli</p>${opt('hr',DLK.hr)}${col('hc',DLK.hc)}<p>Vestito</p>${col('ou',DLK.ou)}<p>Mantello</p>${col('cl',DLK.ou)}<p>Dettaglio</p>${opt('ac',DLK.ac)}<p>Elmo</p>${opt('hm',['Mostra','Nascondi'])}</details></section>`}
 function dunLk(f,i){const M=dunMeta();M.look[f]=i;save();beep(700,.04,.08,'triangle');dunMenu(1)}
 function dunOr(k){const M=dunMeta();M.or=k;save();beep(880,.06,.1,'triangle');dunMenu(1)}
 /* ---------- Zaino ---------- */
@@ -4377,10 +4496,10 @@ function dunEquipSp(i,k){const M=dunMeta();k=k||dunAK();if(!M.gr[k])return;const
 function dunSpUp(){const M=dunMeta();if(!dunSUp(M,dunAK()))return;save();tune([523,784,1047]);dunMenu(1)}
 function dunFuseGo(k){const M=dunMeta();if(!dunFuse2(M,k))return;save();const a=document.querySelector('.alr');if(a)a.classList.add('go');tune([392,523,659,784,1047]);vib([40,40,90]);setTimeout(()=>{if(DN)return;dunMenu(1);confetti();toast('✨ '+DSP[k][0]+' è tua: scegli dove metterla')},950)}
 /* ---------- Opzioni ---------- */
-function dunOpts(g){const O=dunMeta().op,t=(k,n,inv)=>`<button class="${(inv?!O[k]:O[k])?'on':''}" onclick="dunOpt('${k}',${g||0})">${n}</button>`;return `<div class="dop dox" ${g?'style="justify-content:center"':''}>${['Normale','Facile','Difficile'].map((n,i)=>`<button class="${(O.dif||0)==i?'on':''}" onclick="dunOpt('dif',${g||0},${i})">${n}</button>`).join('')}</div><div class="dop dox" ${g?'style="justify-content:center"':''}>${['Vicina','Media','Lontana'].map((n,i)=>`<button class="${(O.zoom||0)==i?'on':''}" onclick="dunOpt('zoom',${g||0},${i})">${n}</button>`).join('')}</div><div class="dop dox" ${g?'style="justify-content:center"':''}>${t('noshk','Tremolio',1)+t('nonum','Numeri dei danni',1)+t('novib','Vibrazione',1)+t('man','Tasti a sinistra')+t('tut','Effetti al massimo')+t('nohor','Parti horror',1)}</div>`}
+function dunOpts(g){const O=dunMeta().op,t=(k,n,inv)=>`<button class="${(inv?!O[k]:O[k])?'on':''}" onclick="dunOpt('${k}',${g||0})">${n}</button>`;return `<div class="dop dox" ${g?'style="justify-content:center"':''}>${['Normale','Facile','Difficile'].map((n,i)=>`<button class="${(O.dif||0)==i?'on':''}" onclick="dunOpt('dif',${g||0},${i})">${n}</button>`).join('')}</div><div class="dop dox" ${g?'style="justify-content:center"':''}>${['Vicina','Media','Lontana'].map((n,i)=>`<button class="${(O.zoom||0)==i?'on':''}" onclick="dunOpt('zoom',${g||0},${i})">${n}</button>`).join('')}</div><div class="dop dox" ${g?'style="justify-content:center"':''}>${t('noshk','Tremolio',1)+t('nonum','Numeri dei danni',1)+t('novib','Vibrazione',1)+t('man','Tasti a sinistra')+t('tut','Effetti al massimo')+t('nohor','Parti horror',1)+t('nomus','Musica',1)}</div>`}
 function dunOpt(k,g,v){const O=dunMeta().op;O[k]=v!=null?v:O[k]?0:1;save();beep(700,.04,.08,'triangle');if(DN)DN.dfm=[1,.65,1.3][O.dif||0];if(g){const b=document.querySelector('.drm')||document.querySelector('.sbox');if(b){const L=b.querySelectorAll('.dox');const d=document.createElement('div');d.innerHTML=dunOpts(1);L[0].before(...d.children);L.forEach(e=>e.remove())}const r=document.querySelector('.dbar');if(r)r.classList.toggle('man',!!O.man)}else dunMenu(1)}
 /* ---------- Imprese ---------- */
-function dunTAch(M){const H=[['👆','Trascina il dito per muoverti: l’eroe attacca da solo il nemico più vicino. Tocca un nemico per dargli la precedenza, ritoccalo per lasciarlo.'],['💨','Lo scatto ti rende intoccabile e salta le voragini. Fallo nell’istante in cui un attacco ti prende: schivata perfetta, il tempo rallenta e i tuoi colpi sono tutti critici.'],['🧪','La fiaschetta cura il 40%. Ne hai due per discesa, e ogni boss te ne ridà una.'],['3️⃣','Ogni terzo colpo è più forte, spinge via e rompe gli scudi. Spingi i nemici contro i muri o nel vuoto.'],['🔮','Lancia le tue due magie una dopo l’altra: si fondono in una terza. Colpire chi ha già addosso un altro elemento scatena una reazione.'],['🌊','Il terreno reagisce: olio e rovi bruciano, l’acqua si elettrifica o ghiaccia, la lava si raffredda.'],['🛢️','Colpisci i barili: rosso esplode, azzurro congela, verde avvelena. Le casse danno monete.'],['✨','Due talenti giusti si fondono in uno molto più forte: sulle carte leggi con chi.'],['🕯️','Incubo: accendi le tre candele al buio. Lei si muove solo quando non la guardi, e non puoi ferirla. I forzieri che mostrano i denti mordono.'],['🚪','Porte: ⚔️ lotta, 👑 élite, ⏳ orda, 🗿 totem, 🎁 tesoro, ⛲ fonte, 🛒 bottega, 🌉 traversata, 🔯 altare, 🕯️ incubo. Il tasto 🗺️ mostra tutto il piano.']];
+function dunTAch(M){const H=[['👆','Trascina il dito per muoverti: l’eroe attacca da solo il nemico più vicino. Tocca un nemico per dargli la precedenza, ritoccalo per lasciarlo.'],['💨','Lo scatto ti rende intoccabile e salta le voragini. Fallo nell’istante in cui un attacco ti prende: schivata perfetta, il tempo rallenta e i tuoi colpi sono tutti critici.'],['🧪','La fiaschetta cura il 40%. Ne hai due per discesa, e ogni boss te ne ridà una.'],['3️⃣','Ogni terzo colpo è più forte, spinge via e rompe gli scudi. Spingi i nemici contro i muri o nel vuoto.'],['🔮','Lancia le tue due magie una dopo l’altra: si fondono in una terza. Colpire chi ha già addosso un altro elemento scatena una reazione.'],['🌊','Il terreno reagisce: olio e rovi bruciano, l’acqua si elettrifica o ghiaccia, la lava si raffredda.'],['🛢️','Colpisci i barili: rosso esplode, azzurro congela, verde avvelena. Le casse danno monete.'],['✨','Due talenti giusti si fondono in uno molto più forte: sulle carte leggi con chi.'],['🕯️','Incubo: accendi le tre candele al buio. Lei si muove solo quando non la guardi, e non puoi ferirla. I forzieri che mostrano i denti mordono.'],['📜','Dopo ogni guardiano il Conte offre un patto: un vantaggio forte e un prezzo, per tutta la discesa.'],['🌠','Ogni arma ha una forma finale: serve la coppia di talenti giusta. Le carte ti dicono quando ci sei vicino.'],['🚪','Porte: ⚔️ lotta, 👑 élite, ⏳ orda, 🗿 totem, 🎁 tesoro, ⛲ fonte, 🛒 bottega, 🌉 traversata, 🔯 altare, 🕯️ incubo. Il tasto 🗺️ mostra tutto il piano.']];
   return `${dunDiary(M)}<section class="pn"><div class="ph"><h3>Opzioni</h3></div>${dunOpts()}<p class="nt">Facile: subisci il 35% di danni in meno. Difficile: il 30% in più.</p></section><section class="pn"><div class="ph"><h3>Imprese</h3><em>${Object.keys(M.ac).length}/${DAC.length}</em></div>${DAC.map(a=>`<div class="rsk ${M.ac[a[0]]?'':'off'}" style="padding:7px 0"><b>${M.ac[a[0]]?'✅':a[1]}</b><span><strong style="font-size:15px">${a[2]}</strong></span><em class="rtag ${M.ac[a[0]]?'':'gold'}">🪙 ${a[4]}</em></div>`).join('')}</section><section class="pn"><div class="ph"><h3>Come si gioca</h3></div>${H.map(a=>`<div class="rsk" style="padding:8px 0"><b>${a[0]}</b><span style="font-size:15px;line-height:1.4">${a[1]}</span></div>`).join('')}</section>`}
 /* ---------- Scelta rapida dalle caselle ---------- */
 function dunPickW(){const M=dunMeta();sheet(`<h2>Scegli l'arma</h2><div class="arm">${Object.keys(M.own).map(k=>`<button class="${k==M.w?'on':''}" style="--ec:${DWP[k].col}" onclick="closeSheets();dunWp('${k}')"><i>${dunImg(dunWIco(k,M.wc[k]))||DWP[k].e}</i><b>${DWP[k].t}</b><small>${M.wt[k]?'+'+M.wt[k]:'Maestria '+dunWL(M,k)}</small></button>`).join('')}</div><button class="btn sec" onclick="DTAB=2;dunMenu()">Vai alla fucina</button>`)}
@@ -5126,7 +5245,7 @@ function rgDead(){
    Party 18+ — AVVIO
    Va caricato per ultimo: tutti gli altri script definiscono solo funzioni e dati.
    ===================================================================== */
-const APPV=27; // uguale al numero in sw.js
+const APPV=28; // uguale al numero in sw.js
 S.ok?home():gate();
 /* ---------- Aggiornamento automatico ----------
    Aperta dalla schermata Home, l'app resta in memoria per giorni: a ogni ritorno in primo piano
