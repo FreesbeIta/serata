@@ -543,3 +543,7 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 /* ---------- v35: nemesi, storia delle armi, fazioni ---------- */
 .nemb{margin:10px 0;padding:12px 14px;border-radius:14px;background:#3a1428;border:1px solid #8a2f4e;color:#ffd5de;font-size:15.5px;line-height:1.4}
 .wst .rsk{padding:7px 0}.fzd{margin-top:10px}.fzd summary{cursor:pointer;padding:12px 0;font-weight:600;color:#cfc7ea}
+
+/* ---------- v36: abisso, bestiario, passi avanti ---------- */
+.bst i{display:block;height:6px;border-radius:3px;background:#0f0a20;margin:5px 8px 2px;overflow:hidden}.bst u{display:block;height:100%;background:linear-gradient(90deg,#8ff0ff,#7450ee)}.bst .no{opacity:.45}.bst .no b{display:block;font-size:34px;line-height:62px;color:#6f63a8}
+.stp{text-align:left}.stp .stt{padding:8px 0}

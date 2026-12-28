@@ -266,7 +266,7 @@ function dunDraw(D){
   for(let i=0;i<P.orb;i++){const a=T*3.2+i*6.283/P.orb,ox=P.x+Math.cos(a)*42,oy=P.y+Math.sin(a)*42;L.push([oy+8,()=>{x.fillStyle='rgba(0,0,0,.3)';dEl(x,ox,oy+9,6,2.2);if(P.sun){dLit(x,'#ff8a2a',ox,oy-6,34,.8);x.save();x.translate(ox,oy-6);x.fillStyle='#ff9a2a';dStar(x,9,15,9,T*3);x.fill();x.restore();x.fillStyle='#ffe08a';dCi(x,ox,oy-6,8.5)}else{x.fillStyle='rgba(79,195,247,.35)';dCi(x,ox,oy-6,11);x.fillStyle='#8fe0ff';dCi(x,ox,oy-6,7)}x.fillStyle='#fff';dCi(x,ox-2,oy-8,2)}])}
   dunTall(x,D,L);dunTrapTall(x,D,L);if(P.ar)L.push([P.y+P.r+.5,()=>dunRelic(x,D)]);
   L.sort((a,b)=>a[0]-b[0]).forEach(o=>{if(o[0]>0&&o[0]<9000&&!o[2]&&(o[0]<cy-30||o[0]>cy+V+150))return;o[1]()});
-  dunLight(x,D);dunDarkFx(x,D);dunBossDraw(x,D);dunAffDraw(x,D);dunAzDraw(x,D);dunCapDraw(x,D);
+  dunLight(x,D);dunDarkFx(x,D);dunBossDraw(x,D);dunAffDraw(x,D);dunAzDraw(x,D);dunCapDraw(x,D);dunCorDraw(x,D);
   if(o>=1)for(const d of D.doors){const yy=WT+14+Math.sin(T*6)*2;x.font='19px serif';x.fillStyle='#fff';x.fillText(DDOOR[d.k][0],d.x,WT/2+3);x.font='700 13px system-ui';x.lineWidth=3;x.strokeStyle='rgba(0,0,0,.75)';x.strokeText('▲ '+DDOOR[d.k][1].split(':')[0],d.x,yy);x.fillStyle='#ffd24a';x.fillText('▲ '+DDOOR[d.k][1].split(':')[0],d.x,yy)}
   /* effetti sopra a tutto */
   for(const f of D.fx){if(f.k=='pz'){dunBit(x,f);continue}if(dunFxX(x,D,f))continue;
