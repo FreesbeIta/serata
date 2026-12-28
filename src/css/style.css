@@ -539,3 +539,7 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 .exn{margin:0 0 12px;font-size:14.5px;line-height:1.4;color:#d9cff5}.exn b{color:#ffd24a}
 .cdi{width:100%;box-sizing:border-box;font:600 18px Fredoka,system-ui;padding:14px;border-radius:14px;border:2px solid var(--line);background:#17112b;color:#fff;margin:8px 0 12px}
 .mmk img{width:38px;height:38px}
+
+/* ---------- v35: nemesi, storia delle armi, fazioni ---------- */
+.nemb{margin:10px 0;padding:12px 14px;border-radius:14px;background:#3a1428;border:1px solid #8a2f4e;color:#ffd5de;font-size:15.5px;line-height:1.4}
+.wst .rsk{padding:7px 0}.fzd{margin-top:10px}.fzd summary{cursor:pointer;padding:12px 0;font-weight:600;color:#cfc7ea}
