@@ -9,7 +9,7 @@ function dunLandSet(D){const Z=dZi(D),H=D.H,rn=dRnd(D.n*313+DW),W=[],bad=x=>D.do
   D.land={Z,W,e,k:D.bg}}
 const dRg=(r,a,b)=>a+(b-a)*r();
 function dunLand(x,D){if(!D.bg)return;if(!D.land||D.land.k!==D.bg)dunLandSet(D);const {Z,W,e}=D.land,T=D.t,cx=D.cx0||0,cy=D.cy||0;
-  if(e&&D.scr)dunScrawl(x,D,e);else if(e&&e.x>cx-90&&e.x<cx+VW+90&&e.y>cy-70&&e.y<cy+D.V+70){const c=['#cbb8ff','#bfeaff','#a6f05a','#ffb02e','#e0a8ff'][Z];x.save();x.translate(e.x,e.y);x.scale(1,.6);x.globalAlpha=.2;x.strokeStyle=c;x.lineWidth=3;x.beginPath();x.arc(0,0,70,0,7);x.moveTo(58,0);x.arc(0,0,58,0,7);x.stroke();x.rotate(T*.05);x.lineWidth=2.4;
+  if(e&&D.scr)dunScrawl(x,D,e);else if(e&&e.x>cx-90&&e.x<cx+VW+90&&e.y>cy-70&&e.y<cy+dFh(D)+70){const c=['#cbb8ff','#bfeaff','#a6f05a','#ffb02e','#e0a8ff'][Z];x.save();x.translate(e.x,e.y);x.scale(1,.6);x.globalAlpha=.2;x.strokeStyle=c;x.lineWidth=3;x.beginPath();x.arc(0,0,70,0,7);x.moveTo(58,0);x.arc(0,0,58,0,7);x.stroke();x.rotate(T*.05);x.lineWidth=2.4;
     if(Z==0){for(let i=0;i<8;i++){x.rotate(.785);x.beginPath();x.moveTo(0,-56);x.lineTo(-5,-38);x.lineTo(5,-38);x.closePath();x.stroke()}x.beginPath();x.arc(0,-4,20,2.6,6.8);x.lineTo(10,18);x.lineTo(-10,18);x.closePath();x.stroke();x.beginPath();x.arc(-7,-3,5,0,7);x.moveTo(12,-3);x.arc(7,-3,5,0,7);x.stroke()}
     else if(Z==1)for(let i=0;i<6;i++){x.rotate(1.047);x.beginPath();x.moveTo(0,0);x.lineTo(0,-52);x.moveTo(-10,-42);x.lineTo(0,-32);x.lineTo(10,-42);x.moveTo(-8,-26);x.lineTo(0,-17);x.lineTo(8,-26);x.stroke()}
     else if(Z==2)for(let i=0;i<5;i++){x.rotate(1.257);x.beginPath();x.moveTo(0,-6);x.quadraticCurveTo(-20,-30,0,-54);x.quadraticCurveTo(20,-30,0,-6);x.moveTo(0,-10);x.lineTo(0,-46);x.stroke()}
