@@ -550,22 +550,27 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 
 /* ---------- v37: comandi ---------- */
 #dw{position:relative}
-.dbar.ddk{display:block;position:relative;height:172px;padding:0;margin-top:6px}
+.dbar.ddk{display:block;position:relative;height:172px;padding:0;margin:6px 0 calc(env(safe-area-inset-bottom)*.6)}
 .dbar.ddk button{position:absolute;margin:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;transition:transform .06s,opacity .15s}
 .dbar.ddk button::after{content:none}.dbar.ddk .on{transform:scale(.9);filter:brightness(1.35)}
-.ddk #da{right:14px;bottom:12px;width:92px;height:92px;font-size:38px;background:radial-gradient(circle at 40% 32%,#ff7d6e,#c92a48);border:3px solid rgba(255,255,255,.85);z-index:2}
-.ddk #dd,.ddk #ds,.ddk #d2,.ddk #du{width:58px;height:58px}
-.ddk #dd{right:117px;bottom:18px}.ddk #ds{right:101px;bottom:84px}.ddk #d2{right:38px;bottom:113px}.ddk #du{right:166px;bottom:66px}
-.ddk #df{right:182px;bottom:8px;width:48px;height:48px}
-.ddk.man #da{right:auto;left:14px}.ddk.man #dd{right:auto;left:117px}.ddk.man #ds{right:auto;left:101px}.ddk.man #d2{right:auto;left:38px}.ddk.man #du{right:auto;left:166px}.ddk.man #df{right:auto;left:182px}
-#dk{right:14px;bottom:44px}#dk.sx{left:14px}
-#dj{position:absolute;left:12px;top:calc(100% - 128px);width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);pointer-events:none;box-sizing:border-box;z-index:1}
-#dj i{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:rgba(255,255,255,.3)}
+/* tre tasti fissi ad arco: ⚔️ sotto il pollice, 💨 di fianco, magia sopra */
+.ddk #da{right:8px;bottom:10px;width:94px;height:94px;font-size:38px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#ff7d6e,#c92a48);border:3px solid rgba(255,255,255,.85);z-index:2}
+.ddk #dd,.ddk #ds{width:66px;height:66px;font-size:28px}
+.ddk #dd{right:112px;bottom:10px;background:color-mix(in srgb,var(--dc,#7c5cff) 38%,#1d1838);border-color:var(--dc,#7c5cff)}.ddk #ds{right:66px;bottom:101px}
+/* ⚡ esiste solo da carica */
+.ddk #du{display:none;right:146px;bottom:86px;width:54px;height:54px;font-size:25px}.ddk #du.rdy{display:block;animation:dpop .25s ease-out}@keyframes dpop{from{transform:scale(.3)}}
+.ddk .dsb.due.rdy{box-shadow:0 0 0 2px var(--ac2),0 0 0 7px rgba(255,201,51,.28)}.ddk .dsb.mix{box-shadow:0 0 0 4px #ff9aec!important}
+.ddk.man #da{right:auto;left:8px}.ddk.man #dd{right:auto;left:112px}.ddk.man #ds{right:auto;left:66px}.ddk.man #du{right:auto;left:146px}
+#dk{right:12px;bottom:46px;width:54px;height:54px}#dk.sx{left:12px}
+/* 🧪 sopra la barra della vita, solo quando serve */
+#df{position:absolute;left:12px;bottom:46px;width:54px;height:54px;border-radius:50%;border:3px solid #4ff0a8;background:rgba(18,70,54,.85);font-size:25px;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}#df.sx{left:auto;right:12px}#df[hidden]{display:none}#df.on{transform:scale(.92)}
+#df i{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;border-radius:10px;background:#ffc933;color:#201600;font:700 12.5px/20px system-ui}#df.sos{box-shadow:0 0 0 4px rgba(79,240,168,.45)}.dstage:has(.dpick:not([hidden])) #df{visibility:hidden}
+#dj{position:absolute;left:14px;top:calc(100% - 124px);width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.03);pointer-events:none;box-sizing:border-box;z-index:1}
+#dj i{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:rgba(255,255,255,.2)}
 #dj.on{border-color:rgba(255,255,255,.5)}#dj.on i{background:rgba(255,255,255,.55)}
-#dj.sx:not(.on){left:auto;right:12px}
-@media (max-width:350px){#dj:not(.on){width:72px;height:72px;left:0}.ddk #df{right:auto;left:0;bottom:122px}}
+#dj.sx:not(.on){left:auto;right:14px}
+@media (max-width:350px){#dj:not(.on){width:80px;height:80px;left:2px}#dj.sx:not(.on){right:2px}}
 #dw:has(.dpick:not([hidden])) .ddk,#dw:has(.dpick:not([hidden])) #dj{opacity:.25}
 
-/* vista di lato: due tasti cambiano mestiere, gli altri si tolgono di mezzo */
-.ddk.lato #du,.ddk.lato #d2{display:none}.ddk.lato #dd{width:76px;height:76px;font-size:32px;right:114px;bottom:12px;background:#2f8f9d;border-color:#8ff0ff}.ddk.lato #ds{right:62px;bottom:108px;background:#4a3f8a;font-size:27px}.ddk.lato #ds::before{display:none}.ddk.lato #df{right:200px}
-.ddk.man.lato #dd{right:auto;left:114px}.ddk.man.lato #ds{right:auto;left:62px}.ddk.man.lato #df{right:auto;left:200px}
+/* vista di lato: stessi posti, ⬆️ al posto di 💨 e 💨 al posto della magia */
+.ddk.lato #du{display:none!important}.ddk.lato #dd{background:#2f8f9d;border-color:#8ff0ff}.ddk.lato #ds{background:#4a3f8a;opacity:1}.ddk.lato #ds::before{display:none}

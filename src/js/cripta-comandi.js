@@ -1,15 +1,19 @@
 /* =====================================================================
    🗡️ SOTTERRANEI — comandi: metà schermo per muoversi, metà per agire
-   Sinistra: levetta che nasce sotto il pollice. Destra: ⚔️ grande e gli
-   altri tasti ad arco intorno. Un tocco impreciso va al tasto più vicino.
+   Sinistra: levetta che nasce sotto il pollice. Destra: tre tasti fissi,
+   ⚔️ 💨 e la magia. ⚡ compare solo quando è carica, 🧪 solo se sei ferito.
+   Un tasto solo per due magie: parte la prima pronta, e due tocchi di fila
+   fanno la fusione. Un tocco impreciso va al tasto più vicino.
    Con l'opzione «Tasti a sinistra» tutto si specchia.
    ===================================================================== */
+/* quale magia parte adesso: la prima pronta (non quella appena lanciata), altrimenti quella che torna prima */
+function dunNextSp(D){const P=D.p;if(!P.sp[1])return 0;if(!P.sp[0])return 1;const a=P.scd>0,b=P.sc2>0;if(!a&&!b)return D.lcs&&D.lcs.slot===0&&D.t-D.lcs.t<2.6?1:0;return a&&b?(P.scd<=P.sc2?0:1):a?1:0}
 const DJR=46,DJF=30; // raggio della levetta, spinta per andare al massimo
-function dunDeck(M){const b=(id,c,l,t,s)=>`<button class="${c}" id="${id}" aria-label="${l}"${s||''}>${t}</button>`,S=DSC[M.scat||'ombra'];return `<div class="dbar ddk ${dunOp('man')?'man':''}">${b('df','dmb','Fiaschetta','🧪<i></i>')}${b('du','ddash dult','Abilità speciale','⚡')}${b('ds','ddash dult dsb','Magia 1','🔮')}${b('d2','ddash dult dsb','Magia 2','🔮')}${b('dd','ddash','Scatto: '+S[1],S[0],` style="--dc:${S[3]}"`)}${b('da','','Attacca: tieni premuto per continuare, lascia quando il cerchio è pieno','⚔️')}</div><div id="dj" class="${dunOp('man')?'sx':''}" aria-hidden="true"><i></i></div>`}
+function dunDeck(M){const b=(id,c,l,t,s)=>`<button class="${c}" id="${id}" aria-label="${l}"${s||''}>${t}</button>`,S=DSC[M.scat||'ombra'];return `<div class="dbar ddk ${dunOp('man')?'man':''}">${b('du','ddash dult','Abilità speciale','⚡')}${b('ds','ddash dult dsb','Magia','🔮')}${b('dd','ddash','Scatto: '+S[1],'💨',` style="--dc:${S[3]}"`)}${b('da','','Attacca: tieni premuto per continuare, lascia quando il cerchio è pieno','⚔️')}</div><div id="dj" class="${dunOp('man')?'sx':''}" aria-hidden="true"><i></i></div>`}
 function dunInput(D,pad,cv,s0){const $q=q=>pad.querySelector(q),J=$q('#dj'),K=J.firstChild,ACT={
-   dd:()=>{if(D.sd)dSdJump(D,1);else if(!dunDash(D))D.bd=.3},du:()=>dunUlt(D),ds:()=>{if(D.sd)dSdDash(D);else if(!dunSpell(D)){D.bs=.35;D.bsi=0}},d2:()=>{if(!dunSpell(D,1)){D.bs=.35;D.bsi=1}},df:()=>dunFlask(D),dk:()=>dunCmpAb(D),da:()=>dunAtk(D,1)};
+   dd:()=>{if(D.sd)dSdJump(D,1);else if(!dunDash(D))D.bd=.3},du:()=>dunUlt(D),ds:()=>{if(D.sd)dSdDash(D);else{const i=dunNextSp(D);if(!dunSpell(D,i)){D.bs=.35;D.bsi=i}}},df:()=>dunFlask(D),dk:()=>dunCmpAb(D),da:()=>dunAtk(D,1)};
   const at=e=>{const b=pad.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top,b.width]},held={}; // dito -> tasto che sta premendo
-  const near=e=>{let r=null,bd=1e9;for(const id in ACT){const b=$q('#'+id);if(!b||b.hidden||D.sd&&(id=='du'||id=='d2')||b.classList.contains('nil')&&id!='da')continue;const q=b.getBoundingClientRect();if(!q.width)continue;const d=Math.hypot(e.clientX-q.left-q.width/2,e.clientY-q.top-q.height/2)-q.width/2;if(d<bd){bd=d;r=id}}return bd<20?r:null};
+  const near=e=>{let r=null,bd=1e9;for(const id in ACT){const b=$q('#'+id);if(!b||b.hidden||D.sd&&id=='du'||b.classList.contains('nil')&&id!='da')continue;const q=b.getBoundingClientRect();if(!q.width)continue;const d=Math.hypot(e.clientX-q.left-q.width/2,e.clientY-q.top-q.height/2)-q.width/2;if(d<bd){bd=d;r=id}}return bd<20?r:null};
   const show=j=>{J.classList.toggle('on',!!j);if(!j){J.style.left=J.style.top='';K.style.transform='';return}J.style.left=j.ox-DJR+'px';J.style.top=j.oy-DJR+'px';K.style.transform=`translate(${j.x-j.ox}px,${j.y-j.oy}px)`};
   const start=(e,x,y)=>{D.joy={id:e.pointerId,ox:x,oy:y,x,y};D.jid=e.pointerId;show(D.joy)};
   D.joyOff=()=>show(null);

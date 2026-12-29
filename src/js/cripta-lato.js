@@ -33,7 +33,7 @@ function dSdMake(D){const n=D.n,H=D.H,b=H-WB-96,S=D.sd={S:[],P:[],K:[],A:[],C:[]
 function dSdJump(D,on){const S=D.sd,P=D.p;if(!S||D.dead)return;if(on)S.bf=.13;else if(P.vy<-120&&S.ju)P.vy*=.5;if(!on)S.ju=0}
 function dSdDash(D){const S=D.sd,P=D.p;if(!S||D.pause||D.dead||S.dc>0||P.dash>0)return false;const m=Math.abs(D.jx)>.2;if(m)P.fx=D.jx<0?-1:1;P.dash=P.dT=.18;P.dat=.42;S.dc=.62;S.ds=1;P.inv=Math.max(P.inv,.3);P.vy=0;P.did++;S.nd=(S.nd||0)+1;dunSfx('da');dunPart(D,P.x,P.y+8,'rgba(255,255,255,.5)',6,70);return true}
 /* i due tasti vicini a ⚔️ cambiano mestiere finché la stanza è di lato */
-function dSdUI(D){const on=!!D.sd,k=document.querySelector('.ddk');if(!k||D.sdu===on)return;D.sdu=on;k.classList.toggle('lato',on);const a=$('#dd'),b=$('#ds');if(on){a.textContent='⬆️';a.setAttribute('aria-label','Salta');a.classList.remove('cd','x2');b.innerHTML='💨';b.setAttribute('aria-label','Scatto')}else{a.textContent=DSC[D.p.sc]?DSC[D.p.sc][0]:DSC.ombra[0];a.setAttribute('aria-label','Scatto');b.setAttribute('aria-label','Magia 1');D.spR=1;D.dx0=null}}
+function dSdUI(D){const on=!!D.sd,k=document.querySelector('.ddk');if(!k||D.sdu===on)return;D.sdu=on;k.classList.toggle('lato',on);const a=$('#dd'),b=$('#ds');if(on){a.textContent='⬆️';a.setAttribute('aria-label','Salta');a.classList.remove('cd','x2');b.innerHTML='💨';b.classList.remove('nil','due','mix');b.setAttribute('aria-label','Scatto')}else{a.textContent='💨';a.setAttribute('aria-label','Scatto');b.setAttribute('aria-label','Magia');D.spR=1;D.dx0=null}}
 /* ---------- Passo ---------- */
 const dSdHit=(S,x,y,w,h)=>S.S.find(q=>x+w>q.x&&x-w<q.x+q.w&&y>q.y&&y-h<q.y+q.h);
 function dSdStep(D,dt){const S=D.sd,P=D.p,M=D.meta||{};S.t+=dt;D.fall=0;
