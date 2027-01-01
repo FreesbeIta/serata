@@ -93,6 +93,9 @@ const cubStarsOf=(opt,mv)=>mv<=opt?3:mv<=opt+2?2:1;
 const cubTotal=()=>Object.values(cubSave().stars).reduce((a,b)=>a+b,0);
 
 /* ---------- Mappa dei livelli ---------- */
+/* Livello del giorno: uno per tutti, difficile, non tocca i progressi. La prima volta regala un aiuto */
+const cubDayN=()=>120+soloDayN()%600;
+function cubDayCard(){const C=cubSave(),id=soloDayN(),d=C.day&&C.day.id==id?C.day:null;return `<button class="sday${d?' ok':''}" onclick="cubPlay(cubDayN(),1)"><b>${d?'✅':'📅'}</b><span><strong>Livello del giorno</strong><small>${d?'Fatto con '+'★'.repeat(d.st)+'☆'.repeat(3-d.st)+'. Riprova per le 3 stelle.':'Un livello difficile, uguale per tutti. La prima volta vale 💡 +1 aiuto.'}</small></span></button>`}
 function cubMap(){
   stopAll();CUR=null;INGAME=false;closeSheets();const C=cubSave();
   const lastW=cubWorld(C.max),showW=Math.max(1,Math.floor((C.max-1)/CUB_PER)+2);
@@ -103,7 +106,7 @@ function cubMap(){
      <div class="cublv">${Array.from({length:CUB_PER},(_,k)=>{const n=first+k,st=C.stars[n]||0,op=n<=C.max;
        return `<button ${op?`onclick="cubPlay(${n})"`:'disabled'} class="${n==C.max?'cur':''}${st?' done':''}"><b>${op?n:'🔒'}</b><i>${st?'★'.repeat(st)+'☆'.repeat(3-st):op?'':'&nbsp;'}</i></button>`}).join('')}</div></section>`}
   screen({top:{title:''},body:`<div class="hero sm"><div class="logo">🧊</div><h1>Cubetto</h1><p class="sub">Il cubetto scivola finché non sbatte contro qualcosa. Portalo nel bicchiere 🍸 con meno mosse possibili.</p></div>
-   <div class="cubstat"><span>⭐ <b>${cubTotal()}</b> stelle</span><span>🏁 Livello <b>${C.max}</b></span><span>💡 <b>${C.hints}</b> aiuti</span></div>${html}
+   <div class="cubstat"><span>⭐ <b>${cubTotal()}</b> stelle</span><span>🏁 Livello <b>${C.max}</b></span><span>💡 <b>${C.hints}</b> aiuti</span></div>${cubDayCard()}${html}
    <p class="center muted">I livelli non finiscono mai: ogni 8 si apre un mondo nuovo. I progressi si salvano da soli su questo telefono.</p>`,
    foot:`<button class="btn big" onclick="cubPlay(${C.max})">▶️ ${C.max>1?'Continua dal livello '+C.max:'Inizia'}</button>`});
   setTimeout(()=>{const b=document.querySelector('.cublv .cur');if(b&&C.max>8)b.scrollIntoView({block:'center'})},60);
@@ -111,16 +114,16 @@ function cubMap(){
 
 /* ---------- Partita ---------- */
 let CB=null;
-function cubPlay(n){
+function cubPlay(n,day){
   stopAll();ac();const Lv=cubLevel(n),C=cubSave(),wd=Lv.world;
-  const firstOfWorld=(n-1)%CUB_PER==0&&CUB_W[wd].new&&!C['seen'+wd];
+  const firstOfWorld=!day&&(n-1)%CUB_PER==0&&CUB_W[wd].new&&!C['seen'+wd];
   if(firstOfWorld){const t=CUB_W[wd].new;
     return screen({top:{title:'🧊 Cubetto'},body:`<div class="center"><p class="kicker">Mondo ${wd+1} · ${CUB_W[wd].n}</p><div class="logo xl">${t[0]}</div><h1>${t[1]}</h1><p class="sub">${t[2]}</p></div>`,
       foot:`<button class="btn big" onclick="cubSave().seen${wd}=1;save();cubPlay(${n})">Ho capito, giochiamo</button>`})}
-  CB={n,Lv,pos:Lv.start.slice(),mask:0,moves:0,hist:[],busy:false,hint:null};G=CB;
-  screen({top:{title:'🧊 Livello '+n},body:`<div class="hud"><span>Mosse <b id="cm">0</b></span><span>⭐⭐⭐ in <b>${Lv.opt}</b></span><span>${Lv.full?'🍋 <b id="cl">0/'+Object.keys(Lv.li).length+'</b>':CUB_W[wd].e+' Mondo '+(wd+1)}</span></div>
+  CB={day:!!day,n,Lv,pos:Lv.start.slice(),mask:0,moves:0,hist:[],busy:false,hint:null};G=CB;
+  screen({top:{title:day?'📅 Livello del giorno':'🧊 Livello '+n},body:`<div class="hud"><span>Mosse <b id="cm">0</b></span><span>⭐⭐⭐ in <b>${Lv.opt}</b></span><span>${Lv.full?'🍋 <b id="cl">0/'+Object.keys(Lv.li).length+'</b>':CUB_W[wd].e+' Mondo '+(wd+1)}</span></div>
     <div class="cubwrap" id="cw"><div class="cubboard" id="cb"></div></div>
-    <div class="cubbar"><button onclick="cubUndo()" aria-label="Annulla">↩️<small>Annulla</small></button><button onclick="cubPlay(${n})" aria-label="Ricomincia">🔄<small>Ricomincia</small></button><button onclick="cubHint()" aria-label="Aiuto">💡<small>Aiuto (${cubSave().hints})</small></button><button onclick="cubMap()" aria-label="Livelli">🗺️<small>Livelli</small></button></div>
+    <div class="cubbar"><button onclick="cubUndo()" aria-label="Annulla">↩️<small>Annulla</small></button><button onclick="cubPlay(${n},${day?1:0})" aria-label="Ricomincia">🔄<small>Ricomincia</small></button><button onclick="cubHint()" aria-label="Aiuto">💡<small>Aiuto (${cubSave().hints})</small></button><button onclick="cubMap()" aria-label="Livelli">🗺️<small>Livelli</small></button></div>
     <p class="center muted" style="margin:6px 0 0">Scorri sul tabellone per far scivolare il cubetto.</p>`});
   cubDraw();
   const cw=$('#cw');let sx=0,sy=0,act=false;
@@ -187,6 +190,7 @@ function cubHint(){
   toast(`💡 Prossima mossa: ${lab}`);document.querySelector('.cubbar button:nth-child(3) small').textContent=`Aiuto (${C.hints})`;
 }
 function cubWin(){
+  if(CB.day)return cubDayWin();
   const C=cubSave(),n=CB.n,st=cubStarsOf(CB.Lv.opt,CB.moves),prev=C.stars[n]||0,firstClear=!prev;
   if(st>prev)C.stars[n]=st;if(n>=C.max)C.max=n+1;S.best=S.best||{};S.best.cubetto=C.max-1;
   let bonus='';if(firstClear&&n%4==0){C.hints++;bonus='💡 +1 aiuto'}
@@ -200,3 +204,10 @@ function cubWin(){
     ${bonus?`<p class="pill" style="display:inline-block">${bonus}</p>`:''}${nextNew?`<p class="sub">🔓 Si apre il <b>Mondo ${cubWorld(n+1)+1}: ${CUB_W[cubWorld(n+1)].n}</b></p>`:''}</div>`,
     foot:`<button class="btn big" onclick="cubPlay(${n+1})">▶️ Livello ${n+1}</button><div class="row2"><button class="btn sec" onclick="cubPlay(${n})">🔄 Rigioca</button><button class="btn sec" onclick="cubMap()">🗺️ Livelli</button></div>`}),700);
 }
+
+function cubDayWin(){const C=cubSave(),id=soloDayN(),st=cubStarsOf(CB.Lv.opt,CB.moves),first=!C.day||C.day.id!=id;if(first){C.hints++;C.dayN=(C.dayN||0)+1}C.day={id,st:Math.max(st,first?0:C.day.st)};save();
+  const cu=$('#cu');if(cu)cu.classList.add('win');confetti();tune([523,659,784,1047]);vib([30,30,30]);const mv=CB.moves,opt=CB.Lv.opt,n=CB.n;
+  TB=setTimeout(()=>screen({top:{title:'📅 Livello del giorno'},body:`<div class="center"><div class="logo xl">🍸</div><h1>${['','Fatto!','Bravo!','Perfetto!'][st]}</h1>
+    <div class="cubstars">${[1,2,3].map(k=>`<span class="${k<=st?'on':''}" style="animation-delay:${k*.15}s">★</span>`).join('')}</div>
+    <p class="sub">${mv} mosse · il minimo è ${opt}</p>${first?'<p class="pill" style="display:inline-block">💡 +1 aiuto</p>':''}<p class="muted">Livelli del giorno completati: <b>${C.dayN||1}</b>. Domani ce n'è uno nuovo.</p></div>`,
+    foot:`${st<3?`<button class="btn big" onclick="cubPlay(${n},1)">🔄 Riprova per le 3 stelle</button>`:''}<button class="btn ${st<3?'sec':'big'}" onclick="cubMap()">🗺️ Torna ai livelli</button>`}),700)}

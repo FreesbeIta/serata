@@ -637,3 +637,4 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 .mer{font-weight:700;font-size:18px;color:var(--tx)}.mer.low{color:var(--ac);animation:pop .3s}.mc.sw .mi{animation:msw .5s}@keyframes msw{50%{transform:scale(.7) rotate(12deg);filter:brightness(2)}}
 .rpad{position:relative}.rtgt{display:none;position:absolute;width:86px;height:86px;margin:-43px;border-radius:50%;background:#1fbf75;box-shadow:0 0 0 8px rgba(31,191,117,.3);animation:pop .15s}.rpad.tgt{background:#1a1530}.rpad.tgt .rtgt{display:block}
 .mgrid.sm .mc{aspect-ratio:1}.mgrid.sm .mb{font-size:32px}
+.nchoices button.full.nwc{font-weight:500;font-size:13.5px;min-height:38px;opacity:.8;background:none;border:1px dashed var(--line)}

@@ -650,6 +650,7 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 .mer{font-weight:700;font-size:18px;color:var(--tx)}.mer.low{color:var(--ac);animation:pop .3s}.mc.sw .mi{animation:msw .5s}@keyframes msw{50%{transform:scale(.7) rotate(12deg);filter:brightness(2)}}
 .rpad{position:relative}.rtgt{display:none;position:absolute;width:86px;height:86px;margin:-43px;border-radius:50%;background:#1fbf75;box-shadow:0 0 0 8px rgba(31,191,117,.3);animation:pop .15s}.rpad.tgt{background:#1a1530}.rpad.tgt .rtgt{display:block}
 .mgrid.sm .mc{aspect-ratio:1}.mgrid.sm .mb{font-size:32px}
+.nchoices button.full.nwc{font-weight:500;font-size:13.5px;min-height:38px;opacity:.8;background:none;border:1px dashed var(--line)}
 
 </style>
 </head>
@@ -883,6 +884,39 @@ pat:{short:[["⭕","Mettetevi <b>in cerchio</b> nell'ordine dei nomi. Il telefon
  full:["Si passa sempre nello stesso senso.","Parola ripetuta, fuori tema o silenzio? Paga pegno anche chi l'ha detta.","Il ticchettio accelera, ma non dice quando esplode.","Rifiutare la penitenza costa due sorsi.","Potete togliere le categorie per giocare alla versione classica."],
  tip:"Alzate il volume per sentire il ticchettio."}
 };
+
+</script>
+<script>
+/* =====================================================================
+   Party 18+ — CARTE AGGIUNTE
+   Secondo mazzo: si aggiunge a quello di data.js, stessi livelli
+   (1 soft, 2 piccante, 3 bollente) e stessi segnaposto {A} {B}.
+   ===================================================================== */
+const addTo=(d,o)=>{for(const k in o)d[k].push(...o[k])};
+addTo(OBB,{
+ 1:["Fai la telecronaca sportiva di {A} che beve un sorso","Parla solo in rima fino al tuo prossimo turno","Imita la camminata di {A}: il gruppo deve indovinare chi è","Fai una dichiarazione d'amore drammatica a un oggetto della stanza","Vendi a {A} la tua scarpa come se fosse un'auto di lusso","Fatti un selfie con la faccia più brutta che sai fare: {A} sceglie se pubblicarlo nel gruppo","Canta il ritornello di una canzone sostituendo ogni parola con «miao»","Tieni un discorso da sposo ubriaco in onore di {A}"],
+ 2:["Sussurra all'orecchio di {A} la lista della spesa come se fosse una proposta indecente","Fai una sfilata di intimo immaginaria, con tanto di voce fuori campo","Manda a un contatto scelto da {A} il messaggio «stavo pensando a te» e leggi la risposta","Recita la scena del primo bacio più imbarazzante della tua vita, con {A} come controfigura (senza bacio)","Fai un massaggio alle spalle a {A} per trenta secondi con commento da centro benessere","Descrivi il tuo tipo ideale guardando fisso {A} negli occhi","Balla un lento con {A} su una canzone che non c'entra niente","Fai il verso di come pensi che {A} flirti"],
+ 3:["Mostra al gruppo la tua ultima ricerca su un'app di incontri, o bevi tre sorsi","Scrivi col dito una parola sulla schiena di {A}: se non indovina, bevete entrambi","Racconta la tua peggiore figuraccia a letto come se fosse un telegiornale","Fatti bendare: {A} ti fa assaggiare qualcosa e devi indovinare cos'è","Togli un indumento a tua scelta oppure bevi tre sorsi","Leggi con voce sensuale l'ultima chat con tua madre","Fai a {A} il complimento più spinto che riesci a dire senza ridere","Mima la tua posizione preferita usando solo le mani"]});
+addTo(VER,{
+ 1:["Qual è la bugia più grossa che hai detto per saltare un impegno?","Chi di qui ti ha fatto la prima impressione peggiore, e perché?","Qual è l'ultima cosa che hai cercato su internet di cui ti vergogni un po'?","Hai mai finto di non vedere qualcuno per strada? Chi?","Qual è il regalo più brutto che hai ricevuto, e da chi?","Che soprannome ti davano da piccolo che speravi nessuno scoprisse?","Qual è la cosa più infantile che fai ancora di nascosto?","Se dovessi cancellare un'app dal telefono di {A}, quale sarebbe?"],
+ 2:["Hai mai mandato un messaggio alla persona sbagliata? Cosa c'era scritto?","Qual è la cosa più imbarazzante che hai fatto per piacere a qualcuno?","Chi di qui ha il partner (o l'ex) che sopporti meno?","Hai mai stalkerato un ex sui social fino a mettere un like per sbaglio?","Qual è stato il tuo appuntamento peggiore? Racconta il momento esatto in cui l'hai capito","Hai mai detto «ti amo» senza pensarlo?","Qual è il posto più strano in cui ti sei svegliato?","Di chi in questa stanza leggeresti di nascosto le chat?"],
+ 3:["Qual è la fantasia che non hai mai confessato a un partner?","Hai mai pensato a un'altra persona in un momento intimo? A chi?","Qual è il posto più rischioso in cui l'hai fatto?","Chi è stata la tua peggiore esperienza a letto? Basta l'iniziale","Qual è la cosa più strana che ti eccita?","Hai mai avuto un'avventura di cui nessuno qui sa niente?","Con chi di questa stanza hai fatto almeno un sogno spinto?","Qual è il messaggio più esplicito che hai mai mandato? A grandi linee"]});
+addTo(PROB,{
+ 1:["Chi è il più probabile a piangere guardando una pubblicità?","Chi finirebbe in un reality e verrebbe eliminato alla prima puntata?","Chi è il più probabile a dimenticarsi il proprio compleanno?","Chi si perderebbe con il navigatore acceso?","Chi è il più probabile a litigare con un cameriere?","Chi adotterebbe dieci gatti da un giorno all'altro?","Chi manderebbe un vocale di sei minuti per dire «ok»?","Chi si presenterebbe a un matrimonio con il vestito sbagliato?"],
+ 2:["Chi è il più probabile a tornare con l'ex per la quarta volta?","Chi flirterebbe col medico durante una visita?","Chi è il più probabile a farsi beccare mentre fa il piedino alla persona sbagliata?","Chi finirebbe a letto con qualcuno conosciuto in fila alle poste?","Chi è il più probabile a mandare una foto osé nel gruppo di famiglia?","Chi si innamorerebbe dell'istruttore in palestra dopo una lezione?","Chi ha più conversazioni aperte contemporaneamente sulle app di incontri?","Chi direbbe il nome sbagliato nel momento peggiore?"],
+ 3:["Chi è il più probabile ad avere un cassetto che nessuno deve aprire?","Chi ha fatto la cosa più spinta in un luogo pubblico?","Chi accetterebbe una proposta indecente per una cifra sorprendentemente bassa?","Chi ha la lista più lunga, e chi finge di averla corta?","Chi è il più probabile a finire in una cosa a tre per sbaglio?","Chi fa più rumore, secondo voi?","Chi ha il video che spera non esca mai?","Chi ci proverebbe con il testimone o la testimone di nozze?","Chi è il più probabile ad aver fatto sexting in riunione?","Chi sarebbe il più bravo a fare lo spogliarellista?"]});
+addTo(MAI,{
+ 1:["Non ho mai finto di essere al telefono per evitare qualcuno","Non ho mai mangiato qualcosa caduto per terra","Non ho mai riso a un funerale","Non ho mai rubato qualcosa in un hotel","Non ho mai detto di aver letto un libro che non ho mai aperto","Non ho mai fatto finta di capire una battuta","Non ho mai pianto per un personaggio di una serie","Non ho mai risposto «sto arrivando» da sotto la doccia"],
+ 2:["Non ho mai baciato qualcuno di cui non sapevo il nome","Non ho mai mandato un messaggio da ubriaco di cui mi sono pentito","Non ho mai avuto una cotta per un prof o per un capo","Non ho mai fatto il filo a qualcuno solo per avere qualcosa gratis","Non ho mai finto un impegno per non uscire con qualcuno","Non ho mai baciato due persone nella stessa sera","Non ho mai creato un profilo falso per controllare qualcuno","Non ho mai tenuto nascosta una relazione"],
+ 3:["Non ho mai fatto sesso in ascensore","Non ho mai fatto sesso con qualcuno conosciuto la sera stessa","Non ho mai mandato una foto senza veli","Non ho mai finto di dormire per evitarlo","Non ho mai fatto sesso in un luogo pubblico","Non ho mai avuto un'amicizia con benefici","Non ho mai usato un giocattolo in coppia","Non ho mai fatto sesso con un collega"]});
+addTo(PEN,{
+ 1:["Parla con l'accento scelto da {A} fino al prossimo round","Fai dieci squat mentre il gruppo conta a voce alta","Tieni il bicchiere con due dita fino al tuo prossimo turno","Dì qualcosa di carino a ogni persona del gruppo, guardandola negli occhi"],
+ 2:["Fatti scrivere da {A} una parola sul braccio con una penna","Manda un vocale di dieci secondi di sole risate a un contatto a caso","Fai un complimento piccante a {A}, senza ridere","Siediti sulle ginocchia di {A} fino al prossimo round"],
+ 3:["{A} sceglie una tua foto dalla galleria e la mostra a tutti, oppure bevi tre sorsi","Racconta il tuo sogno più spinto degli ultimi mesi","Fai vedere al gruppo l'ultima persona che hai cercato sui social","Scambiati un indumento con {A} fino alla fine del gioco"]});
+DUEL.push("Chi ci prova di più da ubriaco?","Chi ha fatto più figuracce con i suoceri?","Chi sarebbe più geloso?","Chi risponde prima ai messaggi di un ex?","Chi ha il pigiama più imbarazzante?","Chi sarebbe il peggior coinquilino?","Chi resisterebbe meno senza telefono?","Chi ha baciato più persone in una sera sola?");
+PAT_CAT.push("Una scusa per tornare a casa prima","Un regalo pessimo per San Valentino","Qualcosa che si fa al buio","Una frase da dire a un ex","Un lavoro sexy","Un motivo per cui ti hanno bloccato","Qualcosa che nascondi quando arrivano ospiti","Una canzone per fare l'amore","Un posto dove non dovresti baciarti","Un complimento che suona male");
+JOLLY.push({e:"🎭",t:"In incognito",d:"Fai la carta con l'accento straniero che sceglie {A}.",card:true},{e:"⏱️",t:"A tempo",d:"Hai 30 secondi per completarla: {A} cronometra. Se sfori, bevi.",card:true},{e:"🎁",t:"Regalo",d:"Niente carta: regali il tuo turno a {A}, che beve un sorso per ringraziare.",card:false});
+WHEEL.push({e:"🎭",t:"Imitazione",d:"Imita {A} finché qualcuno non indovina chi stai facendo."},{e:"💃",t:"Ballo",d:"Quindici secondi di ballo sensuale dedicato a {A}."},{e:"🤝",t:"Alleanza",d:"Scegli un alleato: fino al prossimo giro, quando beve uno beve anche l'altro.",noRefuse:true},{e:"📱",t:"Telefono",d:"{A} sceglie una tua app: leggi ad alta voce l'ultima notifica o l'ultimo messaggio."});
 
 </script>
 <script>
@@ -2219,7 +2253,27 @@ const NCARDS=[
 {id:'promemoria',ph:'3',req:'pranzo',e:'⏰',n:'Il telefono',t:'Promemoria: pranzo dalla zia tra 7 ore.',L:['Ignoro',{a:5,c:-5}],R:['Ultimo giro e a casa',{a:-15,c:5}]},
 {id:'calcetto2',ph:'3',req:'calcetto',e:'⚽',n:'Gruppo «Calcetto»',t:'«Allora domani alle 9 ci sei? Manchi solo tu.»',L:['«Ho la febbre»',{f:-10}],R:['«Ci sarò!» (non ci sarai)',{f:5,a:-5}]}
 ];
+NCARDS.push(
+{id:'ev_proposta',ev:1,ph:'23',e:'💍',n:'Evento improvviso',t:'Un tizio si inginocchia in mezzo alla pista e tira fuori un anello.',L:['Applaudo commosso',{c:10}],R:['Grido «Non farlo!»',{rnd:[{p:.5,f:20,msg:'Ridono tutti. Persino la sposa.'},{p:.5,f:-20,c:-10,msg:'Silenzio glaciale. Lei ha detto sì lo stesso.'}]}]},
+{id:'ev_vip',ev:1,ph:'2',e:'🕶️',n:'Evento improvviso',t:'Entra un calciatore famoso con la scorta. Il locale impazzisce.',L:['Lo ignoro con classe',{f:5}],R:['Mi butto per un selfie',{rnd:[{p:.5,f:20,msg:'Ti mette pure il braccio sulla spalla. Foto profilo per dieci anni.'},{p:.5,f:-10,s:-10,msg:'La scorta ti fa volare il telefono. Schermo distrutto.'}]}]},
+{id:'cameriere',ph:'1',e:'🤵',n:'Il cameriere',t:'«Vi porto la degustazione dello chef? Sono solo 45 euro a testa.»',L:['«Solo da bere, grazie»',{f:-5}],R:['«Fai tu»',{s:-25,f:10,c:5}]},
+{id:'collega',ph:'1',e:'👩‍💼',n:'La collega dell\'ufficio',t:'«Anche tu qui? Dai, unisciti al nostro tavolo!»',L:['«Sono con amici»',{c:-5}],R:['«Volentieri»',{c:10,f:5,a:5,set:'collega'}]},
+{id:'collega2',ph:'23',req:'collega',e:'👩‍💼',n:'La collega dell\'ufficio',t:'È sul tavolo a ballare. Ti vede: «Lunedì non è successo niente, chiaro?»',L:['Muto come una tomba',{c:15}],R:['«Ho già il video»',{f:15,c:-15,msg:'Lunedì in ufficio sarà un lunedì interessante.'}]},
+{id:'parcheggio',ph:'12',e:'🅿️',n:'Il parcheggiatore',t:'«Due euro e la macchina te la guardo io.»',L:['«No, grazie»',{rnd:[{p:.6,msg:'Ti guarda male, ma non succede niente.'},{p:.4,s:-20,msg:'Al ritorno manca uno specchietto. Coincidenze.'}]}],R:['Gli do i due euro',{s:-5}]},
+{id:'guardaroba',ph:'2',e:'🧥',n:'La guardarobiera',t:'«Cinque euro a giacca. Il tagliandino non lo perda.»',L:['La tengo addosso',{a:5,f:-5,msg:'Dentro ci sono quaranta gradi. Sudi come in sauna.'}],R:['Lascio la giacca',{s:-5,give:'🧥'}]},
+{id:'guardaroba2',ph:'3',item:'🧥',e:'🧥',n:'La guardarobiera',t:'«Il tagliandino?» Lo cerchi in tutte le tasche. Non c\'è.',L:['Descrivo la giacca per mezz\'ora',{take:'🧥',f:-10,a:-5}],R:['Ne indico una a caso',{take:'🧥',rnd:[{p:.5,f:10,s:20,msg:'Nelle tasche ci sono cinquanta euro. Grazie, sconosciuto.'},{p:.5,f:-15,msg:'Era la giacca del buttafuori. Se n\'è accorto.'}]}]},
+{id:'compleanno',ph:'2',e:'🎂',n:'Un tavolo di sconosciuti',t:'«È il compleanno di Samantha! Canta con noi!»',L:['«Non la conosco»',{f:-5}],R:['«Tanti auguri Samantha!»',{f:10,a:10,c:5}]},
+{id:'barista',ph:'23',e:'🍸',n:'Il barista',t:'«Questo lo offre la casa. Non chiedermi cosa c\'è dentro.»',L:['Passo',{a:-5}],R:['Alla salute',{rnd:[{p:.5,a:15,f:5,msg:'Buonissimo. Non saprai mai cos\'era.'},{p:.5,a:30,msg:'Era benzina alla menta.'}]}]},
+{id:'fotogruppo',ph:'23',e:'🤳',n:'Un gruppo di turisti',t:'«Scusa, ci fai una foto?»',L:['Scatto e saluto',{c:5}],R:['Mi ci metto anch\'io',{rnd:[{p:.6,f:10,c:5,msg:'Ti taggano. Ora hai quattro amici a Stoccarda.'},{p:.4,f:-10,msg:'Nella foto hai gli occhi chiusi e la bocca aperta.'}]}]},
+{id:'gruppo',ph:'12',e:'📲',n:'Il gruppo WhatsApp',t:'«Domani mare alle 8 in punto. Chi c\'è?»',L:['Silenzio la chat',{c:-5}],R:['«Presente!»',{f:5,set:'mare8'}]},
+{id:'mare8',ph:'3',req:'mare8',e:'⏰',n:'La sveglia',t:'Sono quasi le cinque. Tra tre ore devi essere al mare, l\'hai promesso.',L:['Disdico con una scusa',{f:-15,c:-5}],R:['Ci vado diretto, senza dormire',{a:10,f:10,c:10,set:'spiaggia'}]},
+{id:'runner',ph:'3',e:'🏃',n:'Un runner all\'alba',t:'«Buongiorno! Già in piedi a quest\'ora?»',L:['«Ancora in piedi»',{f:10}],R:['Corro con lui',{a:-20,c:-5,msg:'Duecento metri e vedi la luce in fondo al tunnel. Però ti è passata la sbornia.'}]},
+{id:'bancomat',ph:'3',e:'🏧',n:'Il bancomat',t:'«Saldo disponibile: preferisci non saperlo?»',L:['Prelevo venti euro',{s:15,c:-5}],R:['Prelevo cento',{s:40,c:-15,msg:'Il te di domani ti odierà.'}]},
+{id:'panchina',ph:'3',e:'🪑',n:'Una panchina',t:'È lì, vuota, illuminata da un lampione. Sembra comodissima.',L:['Resisto',{f:5}],R:['Solo cinque minuti',{rnd:[{p:.5,a:-20,msg:'Pisolino rigenerante. Ti sveglia un piccione.'},{p:.5,s:-25,f:-10,msg:'Ti svegli senza scarpe.'}]}]}
+);
 const NENDS={
+ spiaggia:{e:'🏖️',t:'Dritto in spiaggia',d:'Alle otto sei al mare, con gli occhiali da sole e la stessa camicia di ieri. Nessuno ci credeva. Nemmeno tu.'},
+ santo:{e:'😇',t:'Il santo',d:'Lucido, col portafoglio pieno e le scarpe pulite. Hai fatto l\'alba senza un rimpianto. I tuoi amici non sanno se ammirarti o preoccuparsi.'},
  a0:{e:'😇',t:'Astemio',d:'Così lucido che alle 23 eri già a casa con una camomilla. Gli amici ti hanno tolto dal gruppo.'},
  a100:{e:'🤢',t:'KO tecnico',d:'Ti risvegli in una fontana, senza scarpe, abbracciato a un cono stradale.'},
  s0:{e:'🧽',t:'Al verde',d:'La carta è stata rifiutata. Hai lavato i piatti del locale fino all\'alba.'},
@@ -2233,7 +2287,7 @@ const NENDS={
  love:{e:'💞',t:'Alba con Giulia',d:'Il sole sorge sul lungomare. Giulia ti appoggia la testa sulla spalla. Altro che Tinder.'},
  zia:{e:'🍝',t:'Pranzo dalla zia',d:'Alle 12 sei dalla zia, puntuale e con gli occhiali da sole. Nessuno sospetta niente.'}
 };
-const NEND_ORDER=['win','king','love','zia','a0','a100','s0','s100','f0','f100','c0','c100'];
+const NEND_ORDER=['win','king','love','zia','spiaggia','santo','a0','a100','s0','s100','f0','f100','c0','c100'];
 
 let N=null;
 const nPhase=t=>t<120?1:t<330?2:3;
@@ -2242,7 +2296,7 @@ function notteEndsGrid(){const E=S.ends||{},n=NEND_ORDER.filter(k=>E[k]).length;
   return `<section class="card"><h3 class="cap">Finali scoperti ${n}/${NEND_ORDER.length}</h3><div class="ends">${NEND_ORDER.map(k=>E[k]?`<div><b>${NENDS[k].e}</b>${NENDS[k].t}</div>`:'<div class="lock"><b>🔒</b>???</div>').join('')}</div></section>`}
 
 function notteStart(){
-  N={st:{a:20,s:60,f:50,c:50},t:0,n:0,flags:new Set(),items:[],used:new Set(),card:null,busy:false,msg:null};G=N;
+  N={wc:1,st:{a:20,s:60,f:50,c:50},t:0,n:0,flags:new Set(),items:[],used:new Set(),card:null,busy:false,msg:null};G=N;
   screen({top:soloTop('notte'),body:`<div class="nstats">${NSTAT.map(([k,e,l])=>`<div class="nst" id="ns_${k}"><span class="dot"></span><div class="bar"><i></i></div><b>${e}</b><small>${l}</small></div>`).join('')}</div>
    <div class="nclock"><span id="nck">🕘 21:00</span><span id="nph">${NPHASE[1]}</span><span id="ninv"></span></div>
    <div class="nwrap" id="nw"></div>
@@ -2266,7 +2320,7 @@ function notteNext(force){
   document.body.dataset.nph=ph;
   $('#nw').innerHTML=`${c.ev?'':'<div class="nback"></div>'}<div class="ncard enter${c.ev?' ev':''}" id="nc">${c.ev?'<span class="evbadge">⚡ EVENTO</span>':''}<span class="clab l">${esc(c.L[0])}</span><span class="clab r">${esc(c.R[0])}</span>
     <div class="who">${c.e}</div><div class="nwho">${esc(c.n)}</div><p>${esc(c.t)}</p><small class="nhint">← scorri o tocca una scelta →</small></div>`;
-  $('#nch').innerHTML=`<button onclick="notteChoose('L')">${esc(c.L[0])}</button><button onclick="notteChoose('R')">${esc(c.R[0])}</button>`;
+  $('#nch').innerHTML=`<button onclick="notteChoose('L')">${esc(c.L[0])}</button><button onclick="notteChoose('R')">${esc(c.R[0])}</button>${N.wc&&!c.ev&&N.n>0?'<button class="full nwc" onclick="notteWc()">🚽 Mi chiudo in bagno e salto questa (una volta a notte)</button>':''}`;
   notteSwipe($('#nc'),side=>notteChoose(side));
 }
 function notteSwipe(el,done){
@@ -2291,7 +2345,7 @@ function notteChoose(side){
   notteDots(null);notteBars();beep(side=='L'?520:660,.05,.08,'triangle');vib(12);
   const ck=$('#nck');if(ck)ck.textContent='🕘 '+nClock(N.t);
   const dead=NSTAT.map(([k])=>k).find(k=>N.st[k]<=0||N.st[k]>=100);
-  const end=dead?dead+(N.st[dead]<=0?'0':'100'):N.t>=540?(N.flags.has('alba')?'love':N.st.f>=70?'king':N.flags.has('pranzo')&&N.st.a<50?'zia':'win'):null;
+  const end=dead?dead+(N.st[dead]<=0?'0':'100'):N.t>=540?(N.flags.has('alba')?'love':N.flags.has('spiaggia')?'spiaggia':N.st.a<=25&&N.st.s>=60?'santo':N.st.f>=70?'king':N.flags.has('pranzo')&&N.st.a<50?'zia':'win'):null;
   setTimeout(()=>{
     N.busy=false;
     if(N.t==480&&!end)toast('⏰ Sono le 5: ultima ora, resisti!');
@@ -2299,6 +2353,8 @@ function notteChoose(side){
     if(eff.msg)notteMsg(c,eff.msg,end);else if(end)notteEnd(end);else notteNext();
   },320);
 }
+/* Una volta a notte puoi sparire in bagno: la carta salta, ma il tempo passa */
+function notteWc(){if(!N||N.busy||!N.wc||!N.card)return;N.wc=0;N.t+=20;N.n++;const ck=$('#nck');if(ck)ck.textContent='🕘 '+nClock(N.t);beep(300,.08,.1);toast('🚽 Venti minuti dopo esci: il problema non c\'è più');if(N.t>=540)return notteChoose('L');notteNext()}
 function notteMsg(c,msg,end){
   N.card=null;
   $('#nw').innerHTML=`<div class="ncard enter res" id="nc"><div class="who">${c.e}</div><p>${esc(msg)}</p></div>`;
@@ -2306,7 +2362,7 @@ function notteMsg(c,msg,end){
   $('#nc').addEventListener('pointerup',()=>end?notteEnd(end):notteNext());
 }
 function notteEnd(k){
-  stopAll();if(!N)return;const E=NENDS[k],win=['win','king','love','zia'].includes(k);
+  stopAll();if(!N)return;const E=NENDS[k],win=['win','king','love','zia','spiaggia','santo'].includes(k);
   S.ends=S.ends||{};const isNew=!S.ends[k];S.ends[k]=1;const rec=soloRecord('notte',N.n);save();
   if(win||isNew)confetti();tune(win?[523,659,784,1047,1319]:[440,392,330,262]);vib(win?[40,40,40]:120);
   const n=N.n,t=nClock(N.t);N=null;
@@ -2415,6 +2471,9 @@ const cubStarsOf=(opt,mv)=>mv<=opt?3:mv<=opt+2?2:1;
 const cubTotal=()=>Object.values(cubSave().stars).reduce((a,b)=>a+b,0);
 
 /* ---------- Mappa dei livelli ---------- */
+/* Livello del giorno: uno per tutti, difficile, non tocca i progressi. La prima volta regala un aiuto */
+const cubDayN=()=>120+soloDayN()%600;
+function cubDayCard(){const C=cubSave(),id=soloDayN(),d=C.day&&C.day.id==id?C.day:null;return `<button class="sday${d?' ok':''}" onclick="cubPlay(cubDayN(),1)"><b>${d?'✅':'📅'}</b><span><strong>Livello del giorno</strong><small>${d?'Fatto con '+'★'.repeat(d.st)+'☆'.repeat(3-d.st)+'. Riprova per le 3 stelle.':'Un livello difficile, uguale per tutti. La prima volta vale 💡 +1 aiuto.'}</small></span></button>`}
 function cubMap(){
   stopAll();CUR=null;INGAME=false;closeSheets();const C=cubSave();
   const lastW=cubWorld(C.max),showW=Math.max(1,Math.floor((C.max-1)/CUB_PER)+2);
@@ -2425,7 +2484,7 @@ function cubMap(){
      <div class="cublv">${Array.from({length:CUB_PER},(_,k)=>{const n=first+k,st=C.stars[n]||0,op=n<=C.max;
        return `<button ${op?`onclick="cubPlay(${n})"`:'disabled'} class="${n==C.max?'cur':''}${st?' done':''}"><b>${op?n:'🔒'}</b><i>${st?'★'.repeat(st)+'☆'.repeat(3-st):op?'':'&nbsp;'}</i></button>`}).join('')}</div></section>`}
   screen({top:{title:''},body:`<div class="hero sm"><div class="logo">🧊</div><h1>Cubetto</h1><p class="sub">Il cubetto scivola finché non sbatte contro qualcosa. Portalo nel bicchiere 🍸 con meno mosse possibili.</p></div>
-   <div class="cubstat"><span>⭐ <b>${cubTotal()}</b> stelle</span><span>🏁 Livello <b>${C.max}</b></span><span>💡 <b>${C.hints}</b> aiuti</span></div>${html}
+   <div class="cubstat"><span>⭐ <b>${cubTotal()}</b> stelle</span><span>🏁 Livello <b>${C.max}</b></span><span>💡 <b>${C.hints}</b> aiuti</span></div>${cubDayCard()}${html}
    <p class="center muted">I livelli non finiscono mai: ogni 8 si apre un mondo nuovo. I progressi si salvano da soli su questo telefono.</p>`,
    foot:`<button class="btn big" onclick="cubPlay(${C.max})">▶️ ${C.max>1?'Continua dal livello '+C.max:'Inizia'}</button>`});
   setTimeout(()=>{const b=document.querySelector('.cublv .cur');if(b&&C.max>8)b.scrollIntoView({block:'center'})},60);
@@ -2433,16 +2492,16 @@ function cubMap(){
 
 /* ---------- Partita ---------- */
 let CB=null;
-function cubPlay(n){
+function cubPlay(n,day){
   stopAll();ac();const Lv=cubLevel(n),C=cubSave(),wd=Lv.world;
-  const firstOfWorld=(n-1)%CUB_PER==0&&CUB_W[wd].new&&!C['seen'+wd];
+  const firstOfWorld=!day&&(n-1)%CUB_PER==0&&CUB_W[wd].new&&!C['seen'+wd];
   if(firstOfWorld){const t=CUB_W[wd].new;
     return screen({top:{title:'🧊 Cubetto'},body:`<div class="center"><p class="kicker">Mondo ${wd+1} · ${CUB_W[wd].n}</p><div class="logo xl">${t[0]}</div><h1>${t[1]}</h1><p class="sub">${t[2]}</p></div>`,
       foot:`<button class="btn big" onclick="cubSave().seen${wd}=1;save();cubPlay(${n})">Ho capito, giochiamo</button>`})}
-  CB={n,Lv,pos:Lv.start.slice(),mask:0,moves:0,hist:[],busy:false,hint:null};G=CB;
-  screen({top:{title:'🧊 Livello '+n},body:`<div class="hud"><span>Mosse <b id="cm">0</b></span><span>⭐⭐⭐ in <b>${Lv.opt}</b></span><span>${Lv.full?'🍋 <b id="cl">0/'+Object.keys(Lv.li).length+'</b>':CUB_W[wd].e+' Mondo '+(wd+1)}</span></div>
+  CB={day:!!day,n,Lv,pos:Lv.start.slice(),mask:0,moves:0,hist:[],busy:false,hint:null};G=CB;
+  screen({top:{title:day?'📅 Livello del giorno':'🧊 Livello '+n},body:`<div class="hud"><span>Mosse <b id="cm">0</b></span><span>⭐⭐⭐ in <b>${Lv.opt}</b></span><span>${Lv.full?'🍋 <b id="cl">0/'+Object.keys(Lv.li).length+'</b>':CUB_W[wd].e+' Mondo '+(wd+1)}</span></div>
     <div class="cubwrap" id="cw"><div class="cubboard" id="cb"></div></div>
-    <div class="cubbar"><button onclick="cubUndo()" aria-label="Annulla">↩️<small>Annulla</small></button><button onclick="cubPlay(${n})" aria-label="Ricomincia">🔄<small>Ricomincia</small></button><button onclick="cubHint()" aria-label="Aiuto">💡<small>Aiuto (${cubSave().hints})</small></button><button onclick="cubMap()" aria-label="Livelli">🗺️<small>Livelli</small></button></div>
+    <div class="cubbar"><button onclick="cubUndo()" aria-label="Annulla">↩️<small>Annulla</small></button><button onclick="cubPlay(${n},${day?1:0})" aria-label="Ricomincia">🔄<small>Ricomincia</small></button><button onclick="cubHint()" aria-label="Aiuto">💡<small>Aiuto (${cubSave().hints})</small></button><button onclick="cubMap()" aria-label="Livelli">🗺️<small>Livelli</small></button></div>
     <p class="center muted" style="margin:6px 0 0">Scorri sul tabellone per far scivolare il cubetto.</p>`});
   cubDraw();
   const cw=$('#cw');let sx=0,sy=0,act=false;
@@ -2509,6 +2568,7 @@ function cubHint(){
   toast(`💡 Prossima mossa: ${lab}`);document.querySelector('.cubbar button:nth-child(3) small').textContent=`Aiuto (${C.hints})`;
 }
 function cubWin(){
+  if(CB.day)return cubDayWin();
   const C=cubSave(),n=CB.n,st=cubStarsOf(CB.Lv.opt,CB.moves),prev=C.stars[n]||0,firstClear=!prev;
   if(st>prev)C.stars[n]=st;if(n>=C.max)C.max=n+1;S.best=S.best||{};S.best.cubetto=C.max-1;
   let bonus='';if(firstClear&&n%4==0){C.hints++;bonus='💡 +1 aiuto'}
@@ -2522,6 +2582,13 @@ function cubWin(){
     ${bonus?`<p class="pill" style="display:inline-block">${bonus}</p>`:''}${nextNew?`<p class="sub">🔓 Si apre il <b>Mondo ${cubWorld(n+1)+1}: ${CUB_W[cubWorld(n+1)].n}</b></p>`:''}</div>`,
     foot:`<button class="btn big" onclick="cubPlay(${n+1})">▶️ Livello ${n+1}</button><div class="row2"><button class="btn sec" onclick="cubPlay(${n})">🔄 Rigioca</button><button class="btn sec" onclick="cubMap()">🗺️ Livelli</button></div>`}),700);
 }
+
+function cubDayWin(){const C=cubSave(),id=soloDayN(),st=cubStarsOf(CB.Lv.opt,CB.moves),first=!C.day||C.day.id!=id;if(first){C.hints++;C.dayN=(C.dayN||0)+1}C.day={id,st:Math.max(st,first?0:C.day.st)};save();
+  const cu=$('#cu');if(cu)cu.classList.add('win');confetti();tune([523,659,784,1047]);vib([30,30,30]);const mv=CB.moves,opt=CB.Lv.opt,n=CB.n;
+  TB=setTimeout(()=>screen({top:{title:'📅 Livello del giorno'},body:`<div class="center"><div class="logo xl">🍸</div><h1>${['','Fatto!','Bravo!','Perfetto!'][st]}</h1>
+    <div class="cubstars">${[1,2,3].map(k=>`<span class="${k<=st?'on':''}" style="animation-delay:${k*.15}s">★</span>`).join('')}</div>
+    <p class="sub">${mv} mosse · il minimo è ${opt}</p>${first?'<p class="pill" style="display:inline-block">💡 +1 aiuto</p>':''}<p class="muted">Livelli del giorno completati: <b>${C.dayN||1}</b>. Domani ce n'è uno nuovo.</p></div>`,
+    foot:`${st<3?`<button class="btn big" onclick="cubPlay(${n},1)">🔄 Riprova per le 3 stelle</button>`:''}<button class="btn ${st<3?'sec':'big'}" onclick="cubMap()">🗺️ Torna ai livelli</button>`}),700)}
 
 </script>
 <script>
@@ -6265,7 +6332,7 @@ REV.push(
    Party 18+ — AVVIO
    Va caricato per ultimo: tutti gli altri script definiscono solo funzioni e dati.
    ===================================================================== */
-const APPV=41; // uguale al numero in sw.js
+const APPV=42; // uguale al numero in sw.js
 S.ok?home():gate();
 /* ---------- Aggiornamento automatico ----------
    Aperta dalla schermata Home, l'app resta in memoria per giorni: a ogni ritorno in primo piano

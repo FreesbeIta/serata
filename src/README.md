@@ -8,6 +8,7 @@ Live: https://freesbeita.github.io/serata/
 - `index.html` – pagina sorgente con gli script in ordine
 - `css/style.css` – stile, mobile-first
 - `js/data.js` – contenuti: carte (OBB, VER, PROB, MAI, DUEL per livelli 1-3), categorie Impostore, regole, elenco giochi
+- `js/dati-extra.js` – secondo mazzo di carte: si aggiunge a `data.js` (stessi livelli e segnaposto)
 - `js/core.js` – stato (`S` salvato in localStorage `p18_S`), schermate, menu, impostazioni, mazzi senza ripetizioni
 - `js/impostore.js`, `obbligo.js`, `lupus.js`, `ruota.js`, `mazzi.js`, `patata.js`, `carte.js` – giochi di gruppo
 - `js/serata.js` – modalità Serata con premi finali

@@ -73,7 +73,27 @@ const NCARDS=[
 {id:'promemoria',ph:'3',req:'pranzo',e:'⏰',n:'Il telefono',t:'Promemoria: pranzo dalla zia tra 7 ore.',L:['Ignoro',{a:5,c:-5}],R:['Ultimo giro e a casa',{a:-15,c:5}]},
 {id:'calcetto2',ph:'3',req:'calcetto',e:'⚽',n:'Gruppo «Calcetto»',t:'«Allora domani alle 9 ci sei? Manchi solo tu.»',L:['«Ho la febbre»',{f:-10}],R:['«Ci sarò!» (non ci sarai)',{f:5,a:-5}]}
 ];
+NCARDS.push(
+{id:'ev_proposta',ev:1,ph:'23',e:'💍',n:'Evento improvviso',t:'Un tizio si inginocchia in mezzo alla pista e tira fuori un anello.',L:['Applaudo commosso',{c:10}],R:['Grido «Non farlo!»',{rnd:[{p:.5,f:20,msg:'Ridono tutti. Persino la sposa.'},{p:.5,f:-20,c:-10,msg:'Silenzio glaciale. Lei ha detto sì lo stesso.'}]}]},
+{id:'ev_vip',ev:1,ph:'2',e:'🕶️',n:'Evento improvviso',t:'Entra un calciatore famoso con la scorta. Il locale impazzisce.',L:['Lo ignoro con classe',{f:5}],R:['Mi butto per un selfie',{rnd:[{p:.5,f:20,msg:'Ti mette pure il braccio sulla spalla. Foto profilo per dieci anni.'},{p:.5,f:-10,s:-10,msg:'La scorta ti fa volare il telefono. Schermo distrutto.'}]}]},
+{id:'cameriere',ph:'1',e:'🤵',n:'Il cameriere',t:'«Vi porto la degustazione dello chef? Sono solo 45 euro a testa.»',L:['«Solo da bere, grazie»',{f:-5}],R:['«Fai tu»',{s:-25,f:10,c:5}]},
+{id:'collega',ph:'1',e:'👩‍💼',n:'La collega dell\'ufficio',t:'«Anche tu qui? Dai, unisciti al nostro tavolo!»',L:['«Sono con amici»',{c:-5}],R:['«Volentieri»',{c:10,f:5,a:5,set:'collega'}]},
+{id:'collega2',ph:'23',req:'collega',e:'👩‍💼',n:'La collega dell\'ufficio',t:'È sul tavolo a ballare. Ti vede: «Lunedì non è successo niente, chiaro?»',L:['Muto come una tomba',{c:15}],R:['«Ho già il video»',{f:15,c:-15,msg:'Lunedì in ufficio sarà un lunedì interessante.'}]},
+{id:'parcheggio',ph:'12',e:'🅿️',n:'Il parcheggiatore',t:'«Due euro e la macchina te la guardo io.»',L:['«No, grazie»',{rnd:[{p:.6,msg:'Ti guarda male, ma non succede niente.'},{p:.4,s:-20,msg:'Al ritorno manca uno specchietto. Coincidenze.'}]}],R:['Gli do i due euro',{s:-5}]},
+{id:'guardaroba',ph:'2',e:'🧥',n:'La guardarobiera',t:'«Cinque euro a giacca. Il tagliandino non lo perda.»',L:['La tengo addosso',{a:5,f:-5,msg:'Dentro ci sono quaranta gradi. Sudi come in sauna.'}],R:['Lascio la giacca',{s:-5,give:'🧥'}]},
+{id:'guardaroba2',ph:'3',item:'🧥',e:'🧥',n:'La guardarobiera',t:'«Il tagliandino?» Lo cerchi in tutte le tasche. Non c\'è.',L:['Descrivo la giacca per mezz\'ora',{take:'🧥',f:-10,a:-5}],R:['Ne indico una a caso',{take:'🧥',rnd:[{p:.5,f:10,s:20,msg:'Nelle tasche ci sono cinquanta euro. Grazie, sconosciuto.'},{p:.5,f:-15,msg:'Era la giacca del buttafuori. Se n\'è accorto.'}]}]},
+{id:'compleanno',ph:'2',e:'🎂',n:'Un tavolo di sconosciuti',t:'«È il compleanno di Samantha! Canta con noi!»',L:['«Non la conosco»',{f:-5}],R:['«Tanti auguri Samantha!»',{f:10,a:10,c:5}]},
+{id:'barista',ph:'23',e:'🍸',n:'Il barista',t:'«Questo lo offre la casa. Non chiedermi cosa c\'è dentro.»',L:['Passo',{a:-5}],R:['Alla salute',{rnd:[{p:.5,a:15,f:5,msg:'Buonissimo. Non saprai mai cos\'era.'},{p:.5,a:30,msg:'Era benzina alla menta.'}]}]},
+{id:'fotogruppo',ph:'23',e:'🤳',n:'Un gruppo di turisti',t:'«Scusa, ci fai una foto?»',L:['Scatto e saluto',{c:5}],R:['Mi ci metto anch\'io',{rnd:[{p:.6,f:10,c:5,msg:'Ti taggano. Ora hai quattro amici a Stoccarda.'},{p:.4,f:-10,msg:'Nella foto hai gli occhi chiusi e la bocca aperta.'}]}]},
+{id:'gruppo',ph:'12',e:'📲',n:'Il gruppo WhatsApp',t:'«Domani mare alle 8 in punto. Chi c\'è?»',L:['Silenzio la chat',{c:-5}],R:['«Presente!»',{f:5,set:'mare8'}]},
+{id:'mare8',ph:'3',req:'mare8',e:'⏰',n:'La sveglia',t:'Sono quasi le cinque. Tra tre ore devi essere al mare, l\'hai promesso.',L:['Disdico con una scusa',{f:-15,c:-5}],R:['Ci vado diretto, senza dormire',{a:10,f:10,c:10,set:'spiaggia'}]},
+{id:'runner',ph:'3',e:'🏃',n:'Un runner all\'alba',t:'«Buongiorno! Già in piedi a quest\'ora?»',L:['«Ancora in piedi»',{f:10}],R:['Corro con lui',{a:-20,c:-5,msg:'Duecento metri e vedi la luce in fondo al tunnel. Però ti è passata la sbornia.'}]},
+{id:'bancomat',ph:'3',e:'🏧',n:'Il bancomat',t:'«Saldo disponibile: preferisci non saperlo?»',L:['Prelevo venti euro',{s:15,c:-5}],R:['Prelevo cento',{s:40,c:-15,msg:'Il te di domani ti odierà.'}]},
+{id:'panchina',ph:'3',e:'🪑',n:'Una panchina',t:'È lì, vuota, illuminata da un lampione. Sembra comodissima.',L:['Resisto',{f:5}],R:['Solo cinque minuti',{rnd:[{p:.5,a:-20,msg:'Pisolino rigenerante. Ti sveglia un piccione.'},{p:.5,s:-25,f:-10,msg:'Ti svegli senza scarpe.'}]}]}
+);
 const NENDS={
+ spiaggia:{e:'🏖️',t:'Dritto in spiaggia',d:'Alle otto sei al mare, con gli occhiali da sole e la stessa camicia di ieri. Nessuno ci credeva. Nemmeno tu.'},
+ santo:{e:'😇',t:'Il santo',d:'Lucido, col portafoglio pieno e le scarpe pulite. Hai fatto l\'alba senza un rimpianto. I tuoi amici non sanno se ammirarti o preoccuparsi.'},
  a0:{e:'😇',t:'Astemio',d:'Così lucido che alle 23 eri già a casa con una camomilla. Gli amici ti hanno tolto dal gruppo.'},
  a100:{e:'🤢',t:'KO tecnico',d:'Ti risvegli in una fontana, senza scarpe, abbracciato a un cono stradale.'},
  s0:{e:'🧽',t:'Al verde',d:'La carta è stata rifiutata. Hai lavato i piatti del locale fino all\'alba.'},
@@ -87,7 +107,7 @@ const NENDS={
  love:{e:'💞',t:'Alba con Giulia',d:'Il sole sorge sul lungomare. Giulia ti appoggia la testa sulla spalla. Altro che Tinder.'},
  zia:{e:'🍝',t:'Pranzo dalla zia',d:'Alle 12 sei dalla zia, puntuale e con gli occhiali da sole. Nessuno sospetta niente.'}
 };
-const NEND_ORDER=['win','king','love','zia','a0','a100','s0','s100','f0','f100','c0','c100'];
+const NEND_ORDER=['win','king','love','zia','spiaggia','santo','a0','a100','s0','s100','f0','f100','c0','c100'];
 
 let N=null;
 const nPhase=t=>t<120?1:t<330?2:3;
@@ -96,7 +116,7 @@ function notteEndsGrid(){const E=S.ends||{},n=NEND_ORDER.filter(k=>E[k]).length;
   return `<section class="card"><h3 class="cap">Finali scoperti ${n}/${NEND_ORDER.length}</h3><div class="ends">${NEND_ORDER.map(k=>E[k]?`<div><b>${NENDS[k].e}</b>${NENDS[k].t}</div>`:'<div class="lock"><b>🔒</b>???</div>').join('')}</div></section>`}
 
 function notteStart(){
-  N={st:{a:20,s:60,f:50,c:50},t:0,n:0,flags:new Set(),items:[],used:new Set(),card:null,busy:false,msg:null};G=N;
+  N={wc:1,st:{a:20,s:60,f:50,c:50},t:0,n:0,flags:new Set(),items:[],used:new Set(),card:null,busy:false,msg:null};G=N;
   screen({top:soloTop('notte'),body:`<div class="nstats">${NSTAT.map(([k,e,l])=>`<div class="nst" id="ns_${k}"><span class="dot"></span><div class="bar"><i></i></div><b>${e}</b><small>${l}</small></div>`).join('')}</div>
    <div class="nclock"><span id="nck">🕘 21:00</span><span id="nph">${NPHASE[1]}</span><span id="ninv"></span></div>
    <div class="nwrap" id="nw"></div>
@@ -120,7 +140,7 @@ function notteNext(force){
   document.body.dataset.nph=ph;
   $('#nw').innerHTML=`${c.ev?'':'<div class="nback"></div>'}<div class="ncard enter${c.ev?' ev':''}" id="nc">${c.ev?'<span class="evbadge">⚡ EVENTO</span>':''}<span class="clab l">${esc(c.L[0])}</span><span class="clab r">${esc(c.R[0])}</span>
     <div class="who">${c.e}</div><div class="nwho">${esc(c.n)}</div><p>${esc(c.t)}</p><small class="nhint">← scorri o tocca una scelta →</small></div>`;
-  $('#nch').innerHTML=`<button onclick="notteChoose('L')">${esc(c.L[0])}</button><button onclick="notteChoose('R')">${esc(c.R[0])}</button>`;
+  $('#nch').innerHTML=`<button onclick="notteChoose('L')">${esc(c.L[0])}</button><button onclick="notteChoose('R')">${esc(c.R[0])}</button>${N.wc&&!c.ev&&N.n>0?'<button class="full nwc" onclick="notteWc()">🚽 Mi chiudo in bagno e salto questa (una volta a notte)</button>':''}`;
   notteSwipe($('#nc'),side=>notteChoose(side));
 }
 function notteSwipe(el,done){
@@ -145,7 +165,7 @@ function notteChoose(side){
   notteDots(null);notteBars();beep(side=='L'?520:660,.05,.08,'triangle');vib(12);
   const ck=$('#nck');if(ck)ck.textContent='🕘 '+nClock(N.t);
   const dead=NSTAT.map(([k])=>k).find(k=>N.st[k]<=0||N.st[k]>=100);
-  const end=dead?dead+(N.st[dead]<=0?'0':'100'):N.t>=540?(N.flags.has('alba')?'love':N.st.f>=70?'king':N.flags.has('pranzo')&&N.st.a<50?'zia':'win'):null;
+  const end=dead?dead+(N.st[dead]<=0?'0':'100'):N.t>=540?(N.flags.has('alba')?'love':N.flags.has('spiaggia')?'spiaggia':N.st.a<=25&&N.st.s>=60?'santo':N.st.f>=70?'king':N.flags.has('pranzo')&&N.st.a<50?'zia':'win'):null;
   setTimeout(()=>{
     N.busy=false;
     if(N.t==480&&!end)toast('⏰ Sono le 5: ultima ora, resisti!');
@@ -153,6 +173,8 @@ function notteChoose(side){
     if(eff.msg)notteMsg(c,eff.msg,end);else if(end)notteEnd(end);else notteNext();
   },320);
 }
+/* Una volta a notte puoi sparire in bagno: la carta salta, ma il tempo passa */
+function notteWc(){if(!N||N.busy||!N.wc||!N.card)return;N.wc=0;N.t+=20;N.n++;const ck=$('#nck');if(ck)ck.textContent='🕘 '+nClock(N.t);beep(300,.08,.1);toast('🚽 Venti minuti dopo esci: il problema non c\'è più');if(N.t>=540)return notteChoose('L');notteNext()}
 function notteMsg(c,msg,end){
   N.card=null;
   $('#nw').innerHTML=`<div class="ncard enter res" id="nc"><div class="who">${c.e}</div><p>${esc(msg)}</p></div>`;
@@ -160,7 +182,7 @@ function notteMsg(c,msg,end){
   $('#nc').addEventListener('pointerup',()=>end?notteEnd(end):notteNext());
 }
 function notteEnd(k){
-  stopAll();if(!N)return;const E=NENDS[k],win=['win','king','love','zia'].includes(k);
+  stopAll();if(!N)return;const E=NENDS[k],win=['win','king','love','zia','spiaggia','santo'].includes(k);
   S.ends=S.ends||{};const isNew=!S.ends[k];S.ends[k]=1;const rec=soloRecord('notte',N.n);save();
   if(win||isNew)confetti();tune(win?[523,659,784,1047,1319]:[440,392,330,262]);vib(win?[40,40,40]:120);
   const n=N.n,t=nClock(N.t);N=null;
