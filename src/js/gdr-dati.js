@@ -125,7 +125,7 @@ function rStats(R,useW2){
     vamp:.06*(af.vampiro||0)+.05*B('amaro'),reg:.03*(af.rigenera||0)+.03*B('sidro'),en:(1+.3*(af.energia||0)+.06*T('maestro')+.02*R.g)*(1+.2*C('sciamano')),gold:1+.2*(af.fortuna||0)+.35*B('spritz')+.1*R.asc+.2*C('ladro'),
     red:Math.pow(.86,B('mirto'))/(1+.03*R.s)*(1-.08*C('guardiano')),pot:.45+.04*T('alchimista')+.2*B('acqua')+.12*C('oste'),spec:(1+.4*B('tequila')+.01*R.g+.12*C('sciamano'))*(ma>=10?1.2:1),e0:Math.min(100,45*B('rum')),hunt:1+.05*T('cacciatore'),def:Math.max(.15,.4-.04*T('scudiero')),pet:1+.1*T('domatore')+.02*R.g,ps:1+.15*C('guardiano'),bers:.35*C('berserker'),cmb:.05+.02*C('duellante'),tech:ma>=2,tcost:ma>=5?40:50,poi:1+.35*C('oste')};
   st.atk*=1+.03*(R.up.armi||0);st.hp*=1+.03*(R.up.cucina||0);
-  [w].concat(gear).forEach(i=>i.u&&RUQ[i.u].f(st));if(R.run&&rFmod(R.run.f)=='nebbia')st.win*=.88;st.hp=Math.round(st.hp);return st;
+  [w].concat(gear).forEach(i=>i.u&&RUQ[i.u].f(st));if(R.run&&R.run.rl&&typeof RRL!='undefined')R.run.rl.forEach(k=>RRL[k]&&RRL[k][3](st));if(R.run&&rFmod(R.run.f)=='nebbia')st.win*=.88;st.hp=Math.round(st.hp);return st;
 }
 const REL=[{t:'feroce',at:1.25},{t:'corazzato',hp:1.35},{t:'fulmineo',sp:.82},{t:'velenoso',mv:'veleno'},{t:'furioso',mv:'forte'},{t:'gigante',hp:1.6,sp:1.12},{t:'manolesta',mv:'furto'}];
 /* h = piccante (0-3): nemici più forti, premi più ricchi */
@@ -167,7 +167,7 @@ function rForge(R,id){const i=rById(R,id),c=rForgeP(i);if(i.p>=PMAX||R.gold<c)re
 function rHero0(name,k){const R={name,lv:1,xp:0,pts:0,f:0,v:0,d:0,s:0,g:0,ver:3,gold:30,inv:[],eq:{},pot:2,mast:{},max:1,run:null,mkt:{idx:{},stock:[]},kills:0,deaths:0,nid:1};rMig(R);
   const w=rNew(R,k,1,0),a=rNew(R,'armatura',1,0);R.inv.push(w,a);R.eq={w:w.id,w2:null,a:a.id,m:null};rStock(R);return R}
 function rXp(R,x){R.xp+=x;let up=0;while(R.xp>=rNeed(R.lv)){R.xp-=rNeed(R.lv);R.lv++;R.pts+=2;if(R.lv%3==0)R.tp++;up++}return up}
-function rDoors(){const W=[['lotta',43],['elite',16],['tesoro',10],['evento',16],['riposo',10],['bottega',7]],tot=W.reduce((s,x)=>s+x[1],0);
+function rDoors(){const W=[['lotta',43],['elite',16],['tesoro',10],['evento',16],['riposo',10],['bottega',7],['scasso',8]],tot=W.reduce((s,x)=>s+x[1],0);
   const one=()=>{let x=Math.random()*tot;for(const [k,p] of W){if((x-=p)<0)return k}return 'lotta'};
   const a=Math.random()<.75?'lotta':'elite';let b=one();if(b==a)b=a=='lotta'?'elite':'lotta';return shuf([a,b])}
 

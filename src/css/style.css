@@ -589,3 +589,40 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 #dw:has(.dpick:not([hidden])) .ddk,#dw:has(.dpick:not([hidden])) #dj,#app:has(.dpick:not([hidden])) .top{visibility:hidden}
 /* vista di lato: stessi posti, ⬆️ al posto di 💨 e 💨 al posto della magia */
 .ddk.lato #du{display:none!important}.ddk.lato #dd{background:#2f8f9d;border-color:#8ff0ff}.ddk.lato #ds{background:#4a3f8a;opacity:1}.ddk.lato #ds::before{display:none}
+
+/* ---------- Cantina Maledetta: scene disegnate, effetti, cimeli ---------- */
+.rsc{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}.rsc svg{width:100%;height:100%;display:block}
+.rsc .fl{animation:rfl 1.7s ease-in-out infinite alternate}@keyframes rfl{to{opacity:.55}}.rsc .dr{animation:rdr 5s ease-in-out infinite alternate}@keyframes rdr{to{transform:translateY(-9px)}}.rsc .wv{animation:rwv 6s linear infinite}@keyframes rwv{to{transform:translateX(40px)}}
+.rar.sc{height:236px;background:#120d20}.rar.sc::after{display:none}.rar.sc>*:not(.rsc){z-index:2}.rar.sc .rtop{position:relative}.rar.sc .rtop small{text-shadow:0 1px 4px #000}.rar.sc .ren{bottom:24px;right:30px}.rar.sc .rme{bottom:14px}.rar.sc .rpet{bottom:16px}
+.rsd{position:absolute;bottom:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(3px)}.rsd.e{right:30px;width:104px}.rsd.h{left:22px;width:78px}
+.ren.elite{filter:drop-shadow(0 0 14px rgba(255,201,51,.75)) drop-shadow(0 10px 14px rgba(0,0,0,.5))}.ren.boss{filter:drop-shadow(0 0 18px rgba(255,61,104,.8)) drop-shadow(0 10px 14px rgba(0,0,0,.5));font-size:108px}
+.rar .ren.in{animation:rin .5s cubic-bezier(.2,1.4,.4,1),rbob 2.4s .5s ease-in-out infinite}@keyframes rin{from{transform:translateX(90px) scale(.6);opacity:0}}
+.rib{position:absolute;right:132px;bottom:92px;width:42px;height:42px;border-radius:50% 50% 50% 6px;background:rgba(20,14,40,.85);border:2px solid rgba(255,255,255,.35);display:none;align-items:center;justify-content:center;font-size:21px}.rib.on{display:flex;animation:ribp .35s cubic-bezier(.2,1.5,.4,1)}@keyframes ribp{from{transform:scale(.3)}}
+.rib.forte{border-color:#ff3d68;box-shadow:0 0 0 4px rgba(255,61,104,.3);animation:ribp .35s,ribw .6s .35s ease-in-out infinite alternate}@keyframes ribw{to{transform:scale(1.12)}}.rib.cura{border-color:#4ff0a8}.rib.scudo{border-color:#4fc3f7}.rib.veleno,.rib.furto{border-color:#ffc933}
+.rfx{position:absolute;right:20px;bottom:18px;width:130px;height:130px;pointer-events:none;z-index:3}.rfx svg{width:100%;height:100%;overflow:visible}.rfx path,.rfx circle{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #fff)}
+.rfx.sl path,.rfx.sl2 path{stroke-dasharray:140;stroke-dashoffset:140;animation:rsl .32s ease-out forwards}.rfx .b{stroke-width:3;animation-delay:.07s!important;opacity:.8}.rfx.sl2{transform:scaleX(-1)}@keyframes rsl{60%{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:-140;opacity:0}}
+.rfx.im path{fill:#fff;stroke:#ffc933;stroke-width:3;transform-origin:50% 50%;animation:rim .35s ease-out forwards}@keyframes rim{from{transform:scale(.2) rotate(-30deg)}60%{opacity:1}to{transform:scale(1.25) rotate(10deg);opacity:0}}
+.rfx.ar path{stroke:#ffe08a;animation:rar2 .3s ease-out forwards}@keyframes rar2{from{transform:translateX(-150px)}70%{opacity:1}to{opacity:0}}
+.rfx.mg circle{stroke:#c79bff;transform-origin:50% 50%;animation:rmg .45s ease-out forwards}@keyframes rmg{from{transform:scale(.2)}70%{opacity:1}to{transform:scale(1.5);opacity:0}}
+.rfx.ko,.rfx.pt{display:block}.rfx.ko i,.rfx.pt i{position:absolute;left:50%;top:50%;font-style:normal;font-size:22px;animation:rko .7s ease-out forwards}.rfx.pt i{font-size:15px}@keyframes rko{from{transform:translate(-50%,-50%) scale(.4)}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1);opacity:0}}
+.rar.hurt{animation:rhurt .35s}@keyframes rhurt{30%{box-shadow:inset 0 0 0 200px rgba(255,40,70,.28)}}
+.rpv{position:relative;height:190px;border-radius:22px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line)}.rpv .ren{position:absolute;left:0;right:0;bottom:12px;animation:rbob 2.4s ease-in-out infinite}
+.rzone{position:relative;overflow:hidden}.rzone>*:not(.rsc){position:relative;text-shadow:0 2px 8px #000}.rzone .rsc{opacity:.75}
+.rrm{position:relative;overflow:hidden}.rrm>*:not(.rsc){position:relative}.rrm .rsc{opacity:.5}.rrm .rinf{text-shadow:0 1px 4px #000}
+.rtw{padding:0;overflow:hidden}.rtws{position:relative;height:170px}.rtwh{position:absolute;left:40px;bottom:2px;width:78px}.rtwh .rhero{width:78px}.rtwp{position:absolute;left:118px;bottom:8px;font-size:30px;animation:rbob 2.4s ease-in-out infinite}.rtw .rinf{padding:12px 16px 14px}
+.rst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.rst span{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:11px;background:var(--card2);font-size:15px}.rst b{font-size:15.5px}
+.rrl{border:1px solid #c79bff;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.rsc .fl,.rsc .dr,.rsc .wv,.rpv .ren,.rtwp{animation:none}}
+
+/* ---------- giro di migliorie: carte, patata, impostore, giochi da solo ---------- */
+.tcard{animation:deal .45s cubic-bezier(.2,1.25,.4,1);box-shadow:0 9px 0 -5px rgba(255,255,255,.08),0 18px 0 -10px rgba(255,255,255,.045),0 22px 40px rgba(0,0,0,.35);margin-bottom:24px}
+@keyframes deal{from{transform:translateY(46px) rotate(-5deg) scale(.9);opacity:0}}
+.badge.stk{display:inline-block;margin-top:6px;background:rgba(255,122,69,.2);color:#ffb38f;border:1px solid rgba(255,122,69,.5)}.say.fire{border-color:#ffc933;background:rgba(255,201,51,.14);animation:pop .45s ease}
+.bombz{position:relative}.bombz::before{content:'';position:absolute;left:50%;top:46%;width:150vw;height:150vw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,61,60,.55),transparent 62%);opacity:calc(var(--ht,0)*.9);pointer-events:none;animation:bht var(--sp,.6s) ease-in-out infinite alternate;z-index:-1}@keyframes bht{to{transform:translate(-50%,-50%) scale(1.12)}}
+.ptw{min-height:30px;font-size:19px;font-weight:700;color:var(--ac2);opacity:0}.ptw.on{animation:ptw 2.6s ease forwards}@keyframes ptw{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.15)}22%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.idrum{width:100%;min-height:56vh;border:0;border-radius:26px;background:radial-gradient(circle at 50% 40%,#3a2470,#120d20 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;overflow:hidden}.idrum b{font-size:96px;animation:shake .16s infinite}.idrum span{font-size:28px;font-weight:700}
+.idrum i{position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--ac2);transform-origin:0 50%;animation:idr 1.9s linear forwards}@keyframes idr{from{transform:scaleX(0)}}
+.hole.hit{animation:hhit .22s ease-out}@keyframes hhit{40%{transform:scale(.86);filter:brightness(1.8)}}
+.mc.no .mi{animation:mno .4s .25s}@keyframes mno{25%{transform:rotateY(180deg) translateX(6px)}75%{transform:rotateY(180deg) translateX(-6px)}}.mc.d .mi{animation:mok .4s}@keyframes mok{50%{transform:rotateY(180deg) scale(1.12)}100%{transform:rotateY(180deg)}}
+.rpad.fake{background:#d98a1f}
+@media(prefers-reduced-motion:reduce){.tcard,.idrum b,.bombz::before{animation:none}}

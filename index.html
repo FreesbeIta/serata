@@ -603,6 +603,43 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 /* vista di lato: stessi posti, ⬆️ al posto di 💨 e 💨 al posto della magia */
 .ddk.lato #du{display:none!important}.ddk.lato #dd{background:#2f8f9d;border-color:#8ff0ff}.ddk.lato #ds{background:#4a3f8a;opacity:1}.ddk.lato #ds::before{display:none}
 
+/* ---------- Cantina Maledetta: scene disegnate, effetti, cimeli ---------- */
+.rsc{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}.rsc svg{width:100%;height:100%;display:block}
+.rsc .fl{animation:rfl 1.7s ease-in-out infinite alternate}@keyframes rfl{to{opacity:.55}}.rsc .dr{animation:rdr 5s ease-in-out infinite alternate}@keyframes rdr{to{transform:translateY(-9px)}}.rsc .wv{animation:rwv 6s linear infinite}@keyframes rwv{to{transform:translateX(40px)}}
+.rar.sc{height:236px;background:#120d20}.rar.sc::after{display:none}.rar.sc>*:not(.rsc){z-index:2}.rar.sc .rtop{position:relative}.rar.sc .rtop small{text-shadow:0 1px 4px #000}.rar.sc .ren{bottom:24px;right:30px}.rar.sc .rme{bottom:14px}.rar.sc .rpet{bottom:16px}
+.rsd{position:absolute;bottom:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(3px)}.rsd.e{right:30px;width:104px}.rsd.h{left:22px;width:78px}
+.ren.elite{filter:drop-shadow(0 0 14px rgba(255,201,51,.75)) drop-shadow(0 10px 14px rgba(0,0,0,.5))}.ren.boss{filter:drop-shadow(0 0 18px rgba(255,61,104,.8)) drop-shadow(0 10px 14px rgba(0,0,0,.5));font-size:108px}
+.rar .ren.in{animation:rin .5s cubic-bezier(.2,1.4,.4,1),rbob 2.4s .5s ease-in-out infinite}@keyframes rin{from{transform:translateX(90px) scale(.6);opacity:0}}
+.rib{position:absolute;right:132px;bottom:92px;width:42px;height:42px;border-radius:50% 50% 50% 6px;background:rgba(20,14,40,.85);border:2px solid rgba(255,255,255,.35);display:none;align-items:center;justify-content:center;font-size:21px}.rib.on{display:flex;animation:ribp .35s cubic-bezier(.2,1.5,.4,1)}@keyframes ribp{from{transform:scale(.3)}}
+.rib.forte{border-color:#ff3d68;box-shadow:0 0 0 4px rgba(255,61,104,.3);animation:ribp .35s,ribw .6s .35s ease-in-out infinite alternate}@keyframes ribw{to{transform:scale(1.12)}}.rib.cura{border-color:#4ff0a8}.rib.scudo{border-color:#4fc3f7}.rib.veleno,.rib.furto{border-color:#ffc933}
+.rfx{position:absolute;right:20px;bottom:18px;width:130px;height:130px;pointer-events:none;z-index:3}.rfx svg{width:100%;height:100%;overflow:visible}.rfx path,.rfx circle{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #fff)}
+.rfx.sl path,.rfx.sl2 path{stroke-dasharray:140;stroke-dashoffset:140;animation:rsl .32s ease-out forwards}.rfx .b{stroke-width:3;animation-delay:.07s!important;opacity:.8}.rfx.sl2{transform:scaleX(-1)}@keyframes rsl{60%{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:-140;opacity:0}}
+.rfx.im path{fill:#fff;stroke:#ffc933;stroke-width:3;transform-origin:50% 50%;animation:rim .35s ease-out forwards}@keyframes rim{from{transform:scale(.2) rotate(-30deg)}60%{opacity:1}to{transform:scale(1.25) rotate(10deg);opacity:0}}
+.rfx.ar path{stroke:#ffe08a;animation:rar2 .3s ease-out forwards}@keyframes rar2{from{transform:translateX(-150px)}70%{opacity:1}to{opacity:0}}
+.rfx.mg circle{stroke:#c79bff;transform-origin:50% 50%;animation:rmg .45s ease-out forwards}@keyframes rmg{from{transform:scale(.2)}70%{opacity:1}to{transform:scale(1.5);opacity:0}}
+.rfx.ko,.rfx.pt{display:block}.rfx.ko i,.rfx.pt i{position:absolute;left:50%;top:50%;font-style:normal;font-size:22px;animation:rko .7s ease-out forwards}.rfx.pt i{font-size:15px}@keyframes rko{from{transform:translate(-50%,-50%) scale(.4)}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1);opacity:0}}
+.rar.hurt{animation:rhurt .35s}@keyframes rhurt{30%{box-shadow:inset 0 0 0 200px rgba(255,40,70,.28)}}
+.rpv{position:relative;height:190px;border-radius:22px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line)}.rpv .ren{position:absolute;left:0;right:0;bottom:12px;animation:rbob 2.4s ease-in-out infinite}
+.rzone{position:relative;overflow:hidden}.rzone>*:not(.rsc){position:relative;text-shadow:0 2px 8px #000}.rzone .rsc{opacity:.75}
+.rrm{position:relative;overflow:hidden}.rrm>*:not(.rsc){position:relative}.rrm .rsc{opacity:.5}.rrm .rinf{text-shadow:0 1px 4px #000}
+.rtw{padding:0;overflow:hidden}.rtws{position:relative;height:170px}.rtwh{position:absolute;left:40px;bottom:2px;width:78px}.rtwh .rhero{width:78px}.rtwp{position:absolute;left:118px;bottom:8px;font-size:30px;animation:rbob 2.4s ease-in-out infinite}.rtw .rinf{padding:12px 16px 14px}
+.rst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.rst span{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:11px;background:var(--card2);font-size:15px}.rst b{font-size:15.5px}
+.rrl{border:1px solid #c79bff;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.rsc .fl,.rsc .dr,.rsc .wv,.rpv .ren,.rtwp{animation:none}}
+
+/* ---------- giro di migliorie: carte, patata, impostore, giochi da solo ---------- */
+.tcard{animation:deal .45s cubic-bezier(.2,1.25,.4,1);box-shadow:0 9px 0 -5px rgba(255,255,255,.08),0 18px 0 -10px rgba(255,255,255,.045),0 22px 40px rgba(0,0,0,.35);margin-bottom:24px}
+@keyframes deal{from{transform:translateY(46px) rotate(-5deg) scale(.9);opacity:0}}
+.badge.stk{display:inline-block;margin-top:6px;background:rgba(255,122,69,.2);color:#ffb38f;border:1px solid rgba(255,122,69,.5)}.say.fire{border-color:#ffc933;background:rgba(255,201,51,.14);animation:pop .45s ease}
+.bombz{position:relative}.bombz::before{content:'';position:absolute;left:50%;top:46%;width:150vw;height:150vw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,61,60,.55),transparent 62%);opacity:calc(var(--ht,0)*.9);pointer-events:none;animation:bht var(--sp,.6s) ease-in-out infinite alternate;z-index:-1}@keyframes bht{to{transform:translate(-50%,-50%) scale(1.12)}}
+.ptw{min-height:30px;font-size:19px;font-weight:700;color:var(--ac2);opacity:0}.ptw.on{animation:ptw 2.6s ease forwards}@keyframes ptw{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.15)}22%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.idrum{width:100%;min-height:56vh;border:0;border-radius:26px;background:radial-gradient(circle at 50% 40%,#3a2470,#120d20 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;overflow:hidden}.idrum b{font-size:96px;animation:shake .16s infinite}.idrum span{font-size:28px;font-weight:700}
+.idrum i{position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--ac2);transform-origin:0 50%;animation:idr 1.9s linear forwards}@keyframes idr{from{transform:scaleX(0)}}
+.hole.hit{animation:hhit .22s ease-out}@keyframes hhit{40%{transform:scale(.86);filter:brightness(1.8)}}
+.mc.no .mi{animation:mno .4s .25s}@keyframes mno{25%{transform:rotateY(180deg) translateX(6px)}75%{transform:rotateY(180deg) translateX(-6px)}}.mc.d .mi{animation:mok .4s}@keyframes mok{50%{transform:rotateY(180deg) scale(1.12)}100%{transform:rotateY(180deg)}}
+.rpad.fake{background:#d98a1f}
+@media(prefers-reduced-motion:reduce){.tcard,.idrum b,.bombz::before{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1136,7 +1173,10 @@ function vsel(i){
 function vnone(){G.none=!G.none;G.sel.clear();document.querySelectorAll('.vote button').forEach(b=>b.classList.remove('on'));$('#vnone').classList.toggle('on',G.none);updVok()}
 function updVok(){const b=$('#vok'),k=G.exp,ok=G.none||G.sel.size==k;b.disabled=!ok;
   b.textContent=G.none?'Confermo: nessun impostore':ok?(k==1?'Confermo: è '+G.names[[...G.sel][0]]:'Confermo questi '+k+' nomi'):'Scegli '+(k>1?k+' nomi':'un nome')}
-function impCheck(){
+/* Rullo di tamburi prima del verdetto: si salta con un tocco */
+function impCheck(){const go=()=>{clearTimeout(TB);clearTimeout(TK);impCheck0()};G.go=go;let i=0;const tk=()=>{beep(180+i*14,.05,.12,'square');vib(12);i++;TK=setTimeout(tk,Math.max(60,190-i*9))};
+  screen({top:impTop(),body:`${phase(3)}<button class="idrum" onclick="G.go()"><b>🥁</b><span>E il verdetto è…</span><i></i></button>`});tk();TB=setTimeout(go,1900)}
+function impCheck0(){
   const sel=[...G.sel];
   if(G.ni==0)return impEnd(G.none?'none-ok':'none-bad',sel);
   if(G.none)return impEnd('imp',[],false,true);
@@ -1184,8 +1224,8 @@ function impEnd(w,sel,guessed,votedNone){
 const odvTop=()=>({title:'Obbligo o Verità',help:'odv'});
 function odvStart(){G={names:S.players.slice(),i:0};odvTurn()}
 function odvTurn(){
-  G.swap=false;const n=G.names[G.i],nx=G.names[(G.i+1)%G.names.length];
-  screen({top:odvTop(),body:`<div class="center">${av(n,'xl')}<p class="muted" style="margin:0">Tocca a</p><div class="name">${esc(n)}</div><p class="sub" style="margin-bottom:10px">Scegli cosa pescare</p></div>
+  G.swap=false;const n=G.names[G.i],nx=G.names[(G.i+1)%G.names.length],sk=(G.stk||{})[n]||0,fr=G.fire;G.fire=null;
+  screen({top:odvTop(),body:`<div class="center">${av(n,'xl')}<p class="muted" style="margin:0">Tocca a</p><div class="name">${esc(n)}</div>${sk?`<span class="badge stk">🔥 ${sk} di fila senza passare</span>`:''}<p class="sub" style="margin-bottom:10px">Scegli cosa pescare</p></div>${fr?`<div class="say fire">🥂 <b>${esc(fr)}</b> ne ha fatte 3 di fila senza mai passare: <b>brindano tutti gli altri!</b></div>`:''}
    <div class="choice"><button class="ch-o" onclick="odvCard('o')"><b>🔥</b><span>Obbligo</span><small>Una sfida da fare subito</small></button><button class="ch-v" onclick="odvCard('v')"><b>💬</b><span>Verità</span><small>Una domanda a cui rispondere sinceramente</small></button></div>
    <button class="link" onclick="odvCard(Math.random()<.5?'o':'v')">🎲 Non so scegliere: decida il destino</button>
    <p class="center muted">Dopo tocca a <b>${esc(nx)}</b></p>`});
@@ -1205,8 +1245,8 @@ function odvCard(t,swp){
    foot:`<button class="btn big" onclick="odvDone()">✅ Fatto, prossimo</button><button class="btn sec" onclick="odvPass()">🍺 Passo e bevo un sorso</button>`});
   if(j){vib([40,40,40]);tune([660,880,1320])}
 }
-function odvDone(){if(G.hasCard)stat(G.t=='o'?'brave':'honest',G.names[G.i]);odvNext()}
-function odvPass(){const n=G.names[G.i];drink(n);stat('ref',n);toast('🍺 '+n+' beve un sorso');odvNext()}
+function odvDone(){const n=G.names[G.i];if(G.hasCard){stat(G.t=='o'?'brave':'honest',n);G.stk=G.stk||{};G.stk[n]=(G.stk[n]||0)+1;if(G.stk[n]%3==0){G.fire=n;G.names.forEach(o=>o!=n&&drink(o));tune([523,659,784])}}odvNext()}
+function odvPass(){const n=G.names[G.i];if(G.stk)G.stk[n]=0;drink(n);stat('ref',n);toast('🍺 '+n+' beve un sorso');odvNext()}
 function odvNext(){G.i=(G.i+1)%G.names.length;if(serStep())return;odvTurn()}
 
 </script>
@@ -1659,19 +1699,23 @@ function patReady(){
    foot:`<button class="btn big" onclick="patRun()">🔥 Accendi la miccia</button>`});
 }
 function patRun(){
-  ac();G.st=Date.now();G.last=0;G.passes=0;G.cat=S.patCat?draw('pcat',PAT_CAT):null;
-  const n=G.names[G.h],nx=G.names[(G.h+1)%G.names.length];
+  ac();G.st=Date.now();G.last=0;G.passes=0;G.dir=1;G.skip=0;G.cat=S.patCat?draw('pcat',PAT_CAT):null;
+  const n=G.names[G.h],nx=G.names[patNx()];
   screen({top:{title:'Patata bollente'},body:`<div class="center bombz${G.cat?' withcat':''}">
-   ${G.cat?`<div class="cat-big"><small>Prima di passare, di' a voce</small>${esc(G.cat)}</div>`:''}
+   ${G.cat?`<div class="cat-big"><small>Prima di passare, di' a voce</small><span id="pcat">${esc(G.cat)}</span></div>`:''}<div class="ptw" id="ptw"></div>
    <div class="bomb" id="bo">💣</div><p class="muted" style="margin:0">Ce l'ha</p><div class="name" id="ph">${esc(n)}</div></div>`,
    foot:`<button class="btn pass" onclick="patPass()">${G.cat?'Detto! ':''}Passa a<br><span id="pn2">${esc(nx)}</span> →</button>`});
-  const tick=()=>{const el=(Date.now()-G.st)/1000,iv=Math.max(140,650-el*30);beep(Math.floor(el*4)%2?700:900,.04,.12);document.documentElement.style.setProperty('--sp',(iv/1000*.9)+'s');TK=setTimeout(tick,iv)};
+  const tick=()=>{const el=(Date.now()-G.st)/1000,iv=Math.max(140,650-el*30);beep(Math.floor(el*4)%2?700:900,.04,.12);document.documentElement.style.setProperty('--sp',(iv/1000*.9)+'s');{const z=document.querySelector('.bombz');if(z)z.style.setProperty('--ht',Math.min(1,el/18).toFixed(2))}TK=setTimeout(tick,iv)};
   tick();TB=setTimeout(patBoom,10000+Math.random()*15000);
 }
+const patNx=()=>{const n=G.names.length;return ((G.h+(G.dir||1)*(G.skip?2:1))%n+n)%n};
 function patPass(){
   const now=Date.now();if(now-G.last<300)return;G.last=now;G.passes++;
-  G.h=(G.h+1)%G.names.length;vib(20);beep(1400,.03,.1);
-  $('#ph').textContent=G.names[G.h];$('#pn2').textContent=G.names[(G.h+1)%G.names.length];
+  G.h=patNx();G.skip=0;vib(20);beep(1400,.03,.1);
+  /* colpi di scena: il giro si inverte, salta un giocatore o cambia la categoria */
+  if(G.passes>=2&&G.names.length>2&&Math.random()<.15){const k=pick(G.cat?['inv','salta','cat']:['inv','salta']),w=$('#ptw');if(k=='inv')G.dir=-G.dir;if(k=='salta')G.skip=1;if(k=='cat'){G.cat=draw('pcat',PAT_CAT);$('#pcat').textContent=G.cat}
+    w.textContent=k=='inv'?'🔄 Si inverte il giro!':k=='salta'?'⏭️ Il prossimo passaggio salta un giocatore!':'🎯 Cambio categoria!';w.classList.remove('on');void w.offsetWidth;w.classList.add('on');tune([880,660,990]);vib([30,30,30])}
+  $('#ph').textContent=G.names[G.h];$('#pn2').textContent=G.names[patNx()];
   const b=$('#bo');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');
 }
 function patBoom(){
@@ -1837,12 +1881,12 @@ const SOLO=[
  {k:'gdr',e:'🍷',t:'Cantina Maledetta',u:'piani',hi:true,feat:true,d:'GDR: fai crescere il tuo eroe e scendi in una cantina senza fine.',how:''},
  {k:'cubetto',e:'🧊',t:'Cubetto',u:'livelli',hi:true,feat:true,d:'Livelli infiniti: fai scivolare il cubetto di ghiaccio fino al bicchiere.',how:''},
  {k:'notte',e:'🌙',t:'Notte brava',u:'scelte',hi:true,feat:true,d:'Una notte, mille scelte sbagliate. Arriva vivo alle 6 di mattina.',how:'Leggi la situazione e scorri la carta a destra o a sinistra, oppure tocca una scelta. Ogni decisione cambia 🍺 Alcol, 💸 Soldi, 😎 Fama e ❤️ Cuore: se uno arriva a zero o al massimo, la serata finisce male. Mentre trascini, i pallini mostrano quali valori cambieranno. Alcune persone ritornano più tardi, gli oggetti nello 🎒 zaino aprono strade nuove e certe scelte sono un azzardo. Ci sono 12 finali da scoprire.'},
- {k:'torre',e:'🧱',t:'Torre',u:'piani',hi:true,d:'Impila i blocchi al momento giusto e costruisci più in alto che puoi.',how:'Il blocco scorre avanti e indietro: tocca lo schermo per farlo cadere. Quello che sporge viene tagliato, quindi il blocco si restringe. Tre incastri perfetti di fila lo fanno ricrescere.'},
+ {k:'torre',e:'🧱',t:'Torre',u:'piani',hi:true,d:'Impila i blocchi al momento giusto e costruisci più in alto che puoi.',how:'Il blocco scorre avanti e indietro: tocca lo schermo per farlo cadere. Quello che sporge viene tagliato, quindi il blocco si restringe. Tre incastri perfetti di fila lo fanno ricrescere. Ogni 8 piani arriva un blocco d\'oro: se lo centri, la torre torna larga.'},
  {k:'occhio',e:'🎨',t:'Occhio di falco',u:'livelli',hi:true,d:'Trova il quadrato di un colore diverso. Hai 60 secondi.',how:'Tutti i quadrati sono dello stesso colore tranne uno, appena più chiaro: toccalo. A ogni livello i quadrati aumentano e la differenza si riduce. Ogni errore costa 3 secondi.'},
- {k:'talpa',e:'😈',t:'Acchiappa il diavoletto',u:'punti',hi:true,d:'Colpisci i diavoletti che spuntano dai buchi, evita le bombe.',how:'Hai 30 secondi. 😈 vale 1 punto, 🍑 vale 3, 💣 ne toglie 3. Più passa il tempo, più vanno veloci.'},
- {k:'g2048',e:'🔢',t:'2048',u:'punti',hi:true,d:'Scorri e unisci i numeri uguali fino ad arrivare a 2048.',how:'Scorri con il dito in una direzione: tutte le tessere si spostano. Due tessere uguali che si toccano diventano una sola, col doppio del valore. Perdi quando la griglia è piena e non ci sono più mosse.'},
+ {k:'talpa',e:'😈',t:'Acchiappa il diavoletto',u:'punti',hi:true,d:'Colpisci i diavoletti che spuntano dai buchi, evita le bombe.',how:'Hai 30 secondi. 😈 vale 1 punto, 🍑 vale 3, 💣 ne toglie 3. 👑 vale 5 ma scappa subito, ⏱️ regala 3 secondi. Cinque colpi buoni di fila raddoppiano i punti. Più passa il tempo, più vanno veloci.'},
+ {k:'g2048',e:'🔢',t:'2048',u:'punti',hi:true,d:'Scorri e unisci i numeri uguali fino ad arrivare a 2048.',how:'Scorri con il dito in una direzione: tutte le tessere si spostano. Due tessere uguali che si toccano diventano una sola, col doppio del valore. Perdi quando la griglia è piena e non ci sono più mosse. Hai due «Annulla» per partita.'},
  {k:'memory',e:'🧠',t:'Memory',u:'mosse',hi:false,d:'Trova tutte le coppie con meno mosse possibili.',how:'Gira due carte alla volta. Se sono uguali restano scoperte, altrimenti si richiudono. Vince chi trova le 8 coppie con meno mosse: qui il record è il numero più basso.'},
- {k:'riflessi',e:'⚡',t:'Riflessi',u:'ms',hi:false,d:'Tocca appena lo schermo diventa verde. Quanto sei veloce?',how:'Lo schermo diventa rosso: aspetta. Quando diventa verde tocca il più veloce possibile. Cinque prove, conta la media in millisecondi: più basso è, meglio è. Se tocchi sul rosso ripeti la prova.'}
+ {k:'riflessi',e:'⚡',t:'Riflessi',u:'ms',hi:false,d:'Tocca appena lo schermo diventa verde. Quanto sei veloce?',how:'Lo schermo diventa rosso: aspetta. Quando diventa verde tocca il più veloce possibile. Cinque prove, conta la media in millisecondi: più basso è, meglio è. Se tocchi sul rosso ripeti la prova. Occhio alle finte: ogni tanto lo schermo diventa arancione, ma non è il verde.'}
 ];
 const SG={};SOLO.forEach(g=>SG[g.k]=g);
 const bestOf=k=>(S.best||{})[k];
@@ -1885,7 +1929,7 @@ function torreStart(){
   const cv=$('#cv'),W=cv.clientWidth||340,H=cv.clientHeight||480,d=window.devicePixelRatio||1;
   cv.width=W*d;cv.height=H*d;const x=cv.getContext&&cv.getContext('2d');if(!x)return;x.scale(d,d);
   const BH=Math.round(H/17),base=W*.62;
-  const T={blocks:[{x:(W-base)/2,w:base}],cur:null,dir:1,sp:W/200,cam:0,deb:[],over:false,combo:0,perf:0,hue:Math.random()*360,flash:0};G=T;
+  const T={blocks:[{x:(W-base)/2,w:base}],cur:null,dir:1,sp:W/200,cam:0,deb:[],over:false,combo:0,perf:0,hue:Math.random()*360,flash:0,stars:Array.from({length:46},()=>[Math.random()*W,Math.random()*H*3,Math.random()*1.6+.5])};G=T;const gold=i=>i>0&&i%8==0;
   const newCur=()=>{const p=T.blocks[T.blocks.length-1],left=T.blocks.length%2==0;T.cur={x:left?-p.w*.2:W-p.w*.8,w:p.w};T.dir=left?1:-1};
   newCur();
   const sy=i=>H-(i+1)*BH+T.cam;
@@ -1901,15 +1945,18 @@ function torreStart(){
       T.deb.push(c.x<p.x?{x:c.x,w:p.x-c.x,lvl:T.blocks.length,dy:0,vy:0}:{x:r,w:c.x+c.w-r,lvl:T.blocks.length,dy:0,vy:0});
       T.blocks.push({x:l,w:ov});beep(420,.05,.1);
     }
+    /* ogni 8 piani un blocco d'oro: se lo centri bene la torre torna larga */
+    if(gold(T.blocks.length-1)){const nb=T.blocks[T.blocks.length-1];if(ov>=p.w*.8){nb.x=Math.max(0,Math.min(W-base,nb.x+nb.w/2-base/2));nb.w=base;T.flash=1;tune([659,880,1175]);$('#tc').textContent='🥇 Blocco d\'oro: torre larga!'}else $('#tc').textContent='Blocco d\'oro mancato'}else if(gold(T.blocks.length))$('#tc').textContent='🥇 Arriva il blocco d\'oro: centralo!';
     $('#ts').textContent=T.blocks.length-1;T.sp=Math.min(T.sp*1.03,W/55);newCur();
   };
   cv.addEventListener('pointerdown',e=>{e.preventDefault();drop()});
-  const col=(i,dl)=>`hsl(${(T.hue+i*9)%360},72%,${56+(dl||0)}%)`;
+  const col=(i,dl)=>gold(i)?`hsl(46,95%,${58+(dl||0)}%)`:`hsl(${(T.hue+i*9)%360},72%,${56+(dl||0)}%)`;
   const rect=(i,bx,bw,y)=>{x.fillStyle=col(i);x.fillRect(bx,y,bw,BH-2);x.fillStyle=col(i,14);x.fillRect(bx,y,bw,4);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(bx,y+BH-6,bw,4)};
   const loop=()=>{
     if(T.cur){T.cur.x+=T.sp*T.dir;const lo=-T.cur.w*.2,hi=W-T.cur.w*.8;if(T.cur.x>hi){T.cur.x=hi;T.dir=-1}if(T.cur.x<lo){T.cur.x=lo;T.dir=1}}
     const tgt=Math.max(0,(T.blocks.length+1)*BH-H*.55);T.cam+=(tgt-T.cam)*.1;
     const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,`hsl(${(T.hue+T.blocks.length*9+180)%360},45%,14%)`);g.addColorStop(1,'#100c1f');x.fillStyle=g;x.fillRect(0,0,W,H);
+    {const a=Math.min(1,T.blocks.length/14);x.fillStyle='#fff';for(const s of T.stars){const y=((s[1]+T.cam*.35)%(H*3))-H;if(y>0&&y<H){x.globalAlpha=a*(.35+.5*Math.abs(Math.sin(performance.now()/700+s[0])));x.fillRect(s[0],y,s[2],s[2])}}x.globalAlpha=1}
     T.blocks.forEach((b,i)=>{const y=sy(i);if(y<H&&y>-BH)rect(i,b.x,b.w,y)});
     if(T.cur)rect(T.blocks.length,T.cur.x,T.cur.w,sy(T.blocks.length));
     T.deb=T.deb.filter(b=>{b.vy+=.6;b.dy+=b.vy;const y=sy(b.lvl)+b.dy;x.globalAlpha=.85;rect(b.lvl,b.x,b.w,y);x.globalAlpha=1;return y<H+60});
@@ -1923,11 +1970,11 @@ function torreStart(){
 function occhioStart(){
   const O={L:1,t:60};G=O;
   screen({top:soloTop('occhio'),body:`<div class="hud"><span>Livello <b id="ol">1</b></span><span id="ot">60</span>${hudBest('occhio')}</div>
-   <div class="tbar2"><i id="ob"></i></div><div class="ogrid" id="og"></div><p class="center muted">Tocca il quadrato più chiaro. Errore: −3 secondi.</p>`});
+   <div class="tbar2"><i id="ob"></i></div><div class="ogrid" id="og"></div><p class="center muted">Tocca il quadrato più chiaro. Se sei veloce guadagni 1 secondo, se sbagli ne perdi 3.</p>`});
   const draw=()=>{const n=Math.min(8,2+Math.floor(O.L/2)),h=Math.floor(Math.random()*360),s=55+Math.random()*25,l=42+Math.random()*12,dl=Math.max(3.5,26-O.L*1.4),odd=Math.floor(Math.random()*n*n),g=$('#og');
-    g.style.gridTemplateColumns=`repeat(${n},1fr)`;g.innerHTML=Array.from({length:n*n},(_,i)=>`<button aria-label="Quadrato" style="background:hsl(${h},${s.toFixed(0)}%,${(i==odd?l+dl:l).toFixed(1)}%)" data-o="${i==odd?1:0}"></button>`).join('')};
+    O.ts=Date.now();g.style.gridTemplateColumns=`repeat(${n},1fr)`;g.innerHTML=Array.from({length:n*n},(_,i)=>`<button aria-label="Quadrato" style="background:hsl(${h},${s.toFixed(0)}%,${(i==odd?l+dl:l).toFixed(1)}%)" data-o="${i==odd?1:0}"></button>`).join('')};
   $('#og').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||O.t<=0)return;e.preventDefault();
-    if(b.dataset.o=='1'){O.L++;$('#ol').textContent=O.L;beep(600+O.L*25,.05,.1,'triangle');vib(10);draw()}
+    if(b.dataset.o=='1'){if(Date.now()-O.ts<1300&&O.L>1){O.t=Math.min(60,O.t+1);floatTxt(b,'⚡ +1s',true)}O.L++;$('#ol').textContent=O.L;beep(600+O.L*25,.05,.1,'triangle');vib(10);draw()}
     else{O.t=Math.max(0,O.t-3);shake($('#og'));beep(180,.15,.15,'sawtooth');vib(80)}});
   draw();let last=Date.now();
   TI=setInterval(()=>{const now=Date.now();O.t-=(now-last)/1000;last=now;const b=$('#ob');if(b){b.style.width=Math.max(0,O.t/60*100)+'%';b.classList.toggle('low',O.t<10);$('#ot').textContent='⏱ '+Math.max(0,Math.ceil(O.t))}
@@ -1939,36 +1986,37 @@ function talpaStart(){
   const P={sc:0,holes:Array(9).fill(null),next:0,st:Date.now()};G=P;
   screen({top:soloTop('talpa'),body:`<div class="hud"><span>Punti <b id="ps">0</b></span><span id="pt">⏱ 30</span>${hudBest('talpa')}</div>
    <div class="holes" id="hs">${Array.from({length:9},(_,i)=>`<button class="hole" id="h${i}" aria-label="Buco"><span></span></button>`).join('')}</div>
-   <p class="center muted">😈 +1 · 🍑 +3 · 💣 −3</p>`});
-  const ITEMS=[['😈',1,.68],['🍑',3,.1],['💣',-3,.22]];
+   <p class="center muted">😈 +1 · 🍑 +3 · 👑 +5 · ⏱️ +3 secondi · 💣 −3</p><p class="center" id="pc" style="min-height:24px;margin:0;font-weight:600;color:var(--ac2)"></p>`});
+  const ITEMS=[['😈',1,.6],['🍑',3,.1],['💣',-3,.2],['👑',5,.05],['⏱️',0,.05]];P.cb=0;
   const set=(i,it)=>{P.holes[i]=it;const h=$('#h'+i);if(!h)return;if(it)h.firstChild.textContent=it.e;h.classList.toggle('up',!!it)};
   $('#hs').addEventListener('pointerdown',e=>{const b=e.target.closest('.hole');if(!b)return;e.preventDefault();const i=+b.id.slice(1),it=P.holes[i];if(!it)return;
-    P.sc=Math.max(0,P.sc+it.v);$('#ps').textContent=P.sc;floatTxt(b,(it.v>0?'+':'')+it.v,it.v>0);set(i,null);
+    if(it.v<0)P.cb=0;else P.cb++;const mu=it.v>0&&P.cb>=5?2:1,pt=it.v*mu;if(it.e=='⏱️')P.st+=3000;P.sc=Math.max(0,P.sc+pt);$('#ps').textContent=P.sc;floatTxt(b,it.e=='⏱️'?'+3s':(pt>0?'+':'')+pt+(mu>1?' ×2':''),it.v>=0);set(i,null);b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');{const c=$('#pc');if(c)c.textContent=P.cb>=5?'🔥 Serie ×2':P.cb>=2?'Serie '+P.cb:''}
     if(it.v<0){beep(150,.25,.2,'sawtooth');vib([60,40,60]);shake($('#hs'))}else{beep(it.v>1?1200:800,.06,.12,'triangle');vib(15)}});
   TI=setInterval(()=>{const now=Date.now(),el=(now-P.st)/1000,left=Math.max(0,30-el),t=$('#pt');if(t)t.textContent='⏱ '+Math.ceil(left);
     P.holes.forEach((h,i)=>{if(h&&now>h.until)set(i,null)});
     if(now>=P.next){const free=P.holes.map((h,i)=>h?-1:i).filter(i=>i>=0);
-      if(free.length){let r=Math.random(),it=ITEMS[0];for(const c of ITEMS){if(r<c[2]){it=c;break}r-=c[2]}set(pick(free),{e:it[0],v:it[1],until:now+Math.max(560,1150-el*20)})}
+      if(free.length){let r=Math.random(),it=ITEMS[0];for(const c of ITEMS){if(r<c[2]){it=c;break}r-=c[2]}set(pick(free),{e:it[0],v:it[1],until:now+Math.max(560,1150-el*20)*(it[0]=='👑'?.7:1)})}
       P.next=now+Math.max(380,850-el*16)}
     if(left<=0){clearInterval(TI);soloOver('talpa',P.sc,P.sc>=40?'Mani velocissime 🔥':P.sc>=25?'Bel colpo d\'occhio':'I diavoletti ringraziano 😈')}},50);
 }
 
 /* ---------- 🔢 2048 ---------- */
 function g2048Start(){
-  const Z={b:Array(16).fill(0),sc:0,won:false};G=Z;
+  const Z={b:Array(16).fill(0),sc:0,won:false,un:2,prev:null};G=Z;
   screen({top:soloTop('g2048'),body:`<div class="hud"><span>Punti <b id="zs">0</b></span>${hudBest('g2048')}</div>
    <div class="zboard" id="zb"></div><p class="center muted">Scorri con il dito: i numeri uguali si uniscono.</p>`,
-   foot:`<button class="btn sec" onclick="g2048Start()">🔄 Ricomincia</button>`});
+   foot:`<div class="row2"><button class="btn sec" id="zu" disabled onclick="G.undo&&G.undo()">↩️ Annulla (2)</button><button class="btn sec" onclick="g2048Start()">🔄 Ricomincia</button></div>`});
+  const ub=()=>{const u=$('#zu');if(u){u.textContent='↩️ Annulla ('+Z.un+')';u.disabled=!Z.un||!Z.prev}};Z.undo=()=>{if(!Z.un||!Z.prev)return;clearTimeout(TB);Z.b=Z.prev.b;Z.sc=Z.prev.sc;Z.prev=null;Z.un--;render();ub();beep(400,.06,.1,'triangle')};
   const add=()=>{const f=Z.b.map((v,i)=>v?-1:i).filter(i=>i>=0);if(!f.length)return -1;const i=pick(f);Z.b[i]=Math.random()<.9?2:4;return i};
   const render=(nw,mg)=>{$('#zb').innerHTML=Z.b.map((v,i)=>`<div class="z${v?' z'+(v>2048?'big':v):''}${i===nw?' n':''}${mg&&mg.has(i)?' m':''}">${v||''}</div>`).join('');$('#zs').textContent=Z.sc};
   const canMove=()=>Z.b.some((v,i)=>!v||(i%4<3&&v==Z.b[i+1])||(i<12&&v==Z.b[i+4]));
   const move=dir=>{
     const lines=[];for(let k=0;k<4;k++){let l=dir=='L'||dir=='R'?[0,1,2,3].map(c=>k*4+c):[0,1,2,3].map(r=>r*4+k);if(dir=='R'||dir=='D')l=l.reverse();lines.push(l)}
-    let moved=false;const mg=new Set();
+    let moved=false;const mg=new Set(),p0={b:Z.b.slice(),sc:Z.sc};
     lines.forEach(l=>{const vals=l.map(i=>Z.b[i]).filter(v=>v),out=[];let j=0;
       while(j<vals.length){if(j+1<vals.length&&vals[j]==vals[j+1]){out.push(vals[j]*2);Z.sc+=vals[j]*2;mg.add(l[out.length-1]);j+=2}else{out.push(vals[j]);j++}}
       l.forEach((i,p)=>{const v=out[p]||0;if(Z.b[i]!==v)moved=true;Z.b[i]=v})});
-    if(!moved)return;const nw=add();render(nw,mg);
+    if(!moved){Z.sc=p0.sc;return}Z.prev=p0;const nw=add();render(nw,mg);ub();
     if(mg.size){beep(500+Math.min(800,Math.log2(Math.max(...[...mg].map(i=>Z.b[i])))*60),.05,.1,'triangle');vib(10)}
     if(!Z.won&&Z.b.some(v=>v>=2048)){Z.won=true;confetti();toast('2048! Puoi continuare per fare più punti')}
     if(!canMove())TB=setTimeout(()=>soloOver('g2048',Z.sc,'Tessera più alta: '+Math.max(...Z.b)),700);
@@ -1997,7 +2045,7 @@ function memStart(){
     M.moves++;$('#mm').textContent=M.moves;const [a,c]=M.open;
     if(M.cards[a]===M.cards[c]){M.done.add(a);M.done.add(c);M.open=[];[a,c].forEach(k=>$('#m'+k).classList.add('d'));tune([660,880]);vib(15);
       if(M.done.size==16){const s=Math.round((Date.now()-M.st)/1000);TB=setTimeout(()=>soloOver('memory',M.moves,'Finito in '+s+' secondi'+(M.moves<=12?' · memoria di ferro 🧠':'')),700)}}
-    else{M.lock=true;TB=setTimeout(()=>{[a,c].forEach(k=>{const el=$('#m'+k);if(el)el.classList.remove('o')});M.open=[];M.lock=false},750)}
+    else{M.lock=true;[a,c].forEach(k=>$('#m'+k).classList.add('no'));TB=setTimeout(()=>{[a,c].forEach(k=>{const el=$('#m'+k);if(el)el.classList.remove('o','no')});M.open=[];M.lock=false},750)}
   });
 }
 
@@ -2008,11 +2056,13 @@ function riflStart(){
    <button class="rpad wait" id="rp"><b id="rt">Tocca per iniziare</b><small id="rs">Quando lo schermo diventa verde, tocca il più veloce possibile</small></button>
    <div class="rlist" id="rl"></div>`});
   const pad=$('#rp'),txt=(a,b)=>{$('#rt').textContent=a;$('#rs').textContent=b};
-  const arm=()=>{R.state='wait';pad.className='rpad red';txt('Aspetta il verde…','Non toccare ancora');
-    TB=setTimeout(()=>{R.state='go';R.t0=performance.now();pad.className='rpad green';txt('TOCCA!','');beep(1000,.05,.1)},1500+Math.random()*2500)};
+  const arm=()=>{R.state='wait';pad.className='rpad red';txt('Aspetta il verde…','Non toccare ancora');const d=1500+Math.random()*2500;
+    /* ogni tanto una finta: lo schermo cambia colore ma non è verde */
+    if(R.i>0&&Math.random()<.45){R.tf=setTimeout(()=>{if(G!==R||R.state!='wait')return;pad.className='rpad fake';txt('Non ancora!','È una finta');beep(520,.05,.08);R.tf=setTimeout(()=>{if(G===R&&R.state=='wait'){pad.className='rpad red';txt('Aspetta il verde…','Non toccare ancora')}},430)},450+Math.random()*(d-1050))}
+    TB=setTimeout(()=>{R.state='go';R.t0=performance.now();pad.className='rpad green';txt('TOCCA!','');beep(1000,.05,.1)},d)};
   pad.addEventListener('pointerdown',e=>{e.preventDefault();
     if(R.state=='idle'||R.state=='show')return arm();
-    if(R.state=='wait'){clearTimeout(TB);R.state='show';pad.className='rpad wait';txt('Troppo presto! 😅','Tocca per riprovare questa prova');vib(80);beep(180,.2,.15,'sawtooth');return}
+    if(R.state=='wait'){clearTimeout(TB);clearTimeout(R.tf);R.state='show';pad.className='rpad wait';txt('Troppo presto! 😅','Tocca per riprovare questa prova');vib(80);beep(180,.2,.15,'sawtooth');return}
     if(R.state!='go')return;
     const ms=Math.round(performance.now()-R.t0);R.res.push(ms);R.i++;vib(20);$('#rl').innerHTML=R.res.map(v=>`<span>${v} ms</span>`).join('');
     if(R.i>=5){const avg=Math.round(R.res.reduce((a,b)=>a+b,0)/5);R.state='end';txt(avg+' ms','Media delle 5 prove');
@@ -5455,7 +5505,7 @@ function rStats(R,useW2){
     vamp:.06*(af.vampiro||0)+.05*B('amaro'),reg:.03*(af.rigenera||0)+.03*B('sidro'),en:(1+.3*(af.energia||0)+.06*T('maestro')+.02*R.g)*(1+.2*C('sciamano')),gold:1+.2*(af.fortuna||0)+.35*B('spritz')+.1*R.asc+.2*C('ladro'),
     red:Math.pow(.86,B('mirto'))/(1+.03*R.s)*(1-.08*C('guardiano')),pot:.45+.04*T('alchimista')+.2*B('acqua')+.12*C('oste'),spec:(1+.4*B('tequila')+.01*R.g+.12*C('sciamano'))*(ma>=10?1.2:1),e0:Math.min(100,45*B('rum')),hunt:1+.05*T('cacciatore'),def:Math.max(.15,.4-.04*T('scudiero')),pet:1+.1*T('domatore')+.02*R.g,ps:1+.15*C('guardiano'),bers:.35*C('berserker'),cmb:.05+.02*C('duellante'),tech:ma>=2,tcost:ma>=5?40:50,poi:1+.35*C('oste')};
   st.atk*=1+.03*(R.up.armi||0);st.hp*=1+.03*(R.up.cucina||0);
-  [w].concat(gear).forEach(i=>i.u&&RUQ[i.u].f(st));if(R.run&&rFmod(R.run.f)=='nebbia')st.win*=.88;st.hp=Math.round(st.hp);return st;
+  [w].concat(gear).forEach(i=>i.u&&RUQ[i.u].f(st));if(R.run&&R.run.rl&&typeof RRL!='undefined')R.run.rl.forEach(k=>RRL[k]&&RRL[k][3](st));if(R.run&&rFmod(R.run.f)=='nebbia')st.win*=.88;st.hp=Math.round(st.hp);return st;
 }
 const REL=[{t:'feroce',at:1.25},{t:'corazzato',hp:1.35},{t:'fulmineo',sp:.82},{t:'velenoso',mv:'veleno'},{t:'furioso',mv:'forte'},{t:'gigante',hp:1.6,sp:1.12},{t:'manolesta',mv:'furto'}];
 /* h = piccante (0-3): nemici più forti, premi più ricchi */
@@ -5497,7 +5547,7 @@ function rForge(R,id){const i=rById(R,id),c=rForgeP(i);if(i.p>=PMAX||R.gold<c)re
 function rHero0(name,k){const R={name,lv:1,xp:0,pts:0,f:0,v:0,d:0,s:0,g:0,ver:3,gold:30,inv:[],eq:{},pot:2,mast:{},max:1,run:null,mkt:{idx:{},stock:[]},kills:0,deaths:0,nid:1};rMig(R);
   const w=rNew(R,k,1,0),a=rNew(R,'armatura',1,0);R.inv.push(w,a);R.eq={w:w.id,w2:null,a:a.id,m:null};rStock(R);return R}
 function rXp(R,x){R.xp+=x;let up=0;while(R.xp>=rNeed(R.lv)){R.xp-=rNeed(R.lv);R.lv++;R.pts+=2;if(R.lv%3==0)R.tp++;up++}return up}
-function rDoors(){const W=[['lotta',43],['elite',16],['tesoro',10],['evento',16],['riposo',10],['bottega',7]],tot=W.reduce((s,x)=>s+x[1],0);
+function rDoors(){const W=[['lotta',43],['elite',16],['tesoro',10],['evento',16],['riposo',10],['bottega',7],['scasso',8]],tot=W.reduce((s,x)=>s+x[1],0);
   const one=()=>{let x=Math.random()*tot;for(const [k,p] of W){if((x-=p)<0)return k}return 'lotta'};
   const a=Math.random()<.75?'lotta':'elite';let b=one();if(b==a)b=a=='lotta'?'elite':'lotta';return shuf([a,b])}
 
@@ -5623,11 +5673,14 @@ function rgNew(k){
 function rgCreate(){S.rpg=rHero0(($('#rn').value||'').trim()||'Eroe',RNW);save();rgTown()}
 
 /* ---------- Paese ---------- */
+/* In paese l'eroe sta davanti alla taverna */
+function rgTownHead(R){const st=rStats(R);return `<section class="card rtw"><div class="rtws">${rTownSvg()}<div class="rtwh">${rHeroSvg(R)}</div>${R.pet?`<b class="rtwp">${RPT[R.pet][0]}</b>`:''}</div><div class="rinf"><h2>${esc(R.name)} <small>${R.cls?RCL[R.cls][0]+' ':''}Liv. ${R.lv}${R.asc?' · 🔄'+R.asc:''}</small></h2>${rBar(R.xp,rNeed(R.lv),'#7c5cff',`Esperienza ${Math.floor(R.xp/rNeed(R.lv)*100)}%`)}
+   <div class="rst"><span>⚔️<b>${rFmt(st.atk)}</b></span><span>❤️<b>${rFmt(st.hp)}</b></span><span>🛡️<b>${Math.round((1-st.red)*100)}%</b></span><span>🪙<b>${rFmt(R.gold)}</b></span><span>🧪<b>${R.pot}</b></span><span>💠<b>${R.ess}</b></span></div></div></section>`}
 function rgHead(R){const st=rStats(R);return `<section class="card rcard">${rHeroSvg(R)}<div class="rinf"><h2>${esc(R.name)} <small>${R.cls?RCL[R.cls][0]+' ':''}Liv. ${R.lv}${R.asc?' · 🔄'+R.asc:''}</small></h2>${rBar(R.xp,rNeed(R.lv),'#7c5cff',`Esperienza ${Math.floor(R.xp/rNeed(R.lv)*100)}%`)}
    <p>⚔️ <b>${rFmt(st.atk)}</b> ❤️ <b>${rFmt(st.hp)}</b> 🛡️ <b>${Math.round((1-st.red)*100)}%</b></p><p>🪙 <b>${rFmt(R.gold)}</b> 🧪 <b>${R.pot}</b> 💠 <b>${R.ess}</b> 🕯️ <b>${R.max}</b></p></div></section>`}
 function rgTown(keep){
   stopAll();const R=rgR(),run=R.run;R.chain=null;const tr=rTroCheck(R);if(tr.length){save();toast('🏆 Trofeo: '+tr.map(t=>t[0]).join(', '))}const fm=RFM[rFmod(R.max)],mi=Math.ceil(R.max/5)*5,qd=R.qs.filter(q=>q.p>=q.n).length,sp=R.pts+R.tp+(R.lv>=10&&!R.cls?1:0),rk=rRiskT(R,R.max);
-  screen({keep:keep===true,top:{title:'🍷 Cantina Maledetta'},body:`${rgHead(R)}
+  screen({keep:keep===true,top:{title:'🍷 Cantina Maledetta'},body:`${rgTownHead(R)}
    ${R.day.d!==rDay(Date.now())?`<button class="rit rbv" style="--rc:#ffc933" onclick="rgDaily()"><b class="re">🎁</b><span><strong>Regalo del giorno</strong><small>Oro, essenze e ogni 3 giorni un oggetto. Torna ogni giorno: cresce.</small></span></button>`:''}<div class="rmenu"><button onclick="rgBag()"><b>🎒</b>Zaino<small>${R.inv.length}/${rInvMax(R)}</small></button><button onclick="rgMarket()"><b>🏪</b>Mercato<small>Compra e vendi</small></button>
    <button onclick="rgForge()"><b>⚒️</b>Fabbro<small>Potenzia</small></button><button onclick="rgSkills()" class="${sp?'hot':''}"><b>📈</b>Abilità<small>${sp?sp+' punti':'A posto'}</small></button>
    <button onclick="rgQuests()" class="${qd?'hot':''}"><b>📜</b>Missioni<small>${qd?qd+' da ritirare':'3 attive'}</small></button><button onclick="rgPets()"><b>🐾</b>Compagni<small>${Object.keys(R.pets).length}/${Object.keys(RPT).length}</small></button>
@@ -5696,19 +5749,19 @@ function rgPt(k){const R=rgR();if(!R.pts)return;R.pts--;R[k]++;R.news=0;save();b
 function rgResetAsk(){sheet(`<h2>Nuovo eroe?</h2><p class="muted center">${esc(rgR().name)}, livello ${rgR().lv}, andrà perso per sempre.</p><button class="btn" onclick="S.rpg=null;save();closeSheets();rgNew()">Sì, ricomincia</button><button class="btn sec" onclick="closeSheets()">No, lo tengo</button>`)}
 
 /* ---------- Discesa ---------- */
-function rgDive(f,c){const R=rgR();R.run={f,r:1,hp:1,doors:rDoors(),en:null,b:c?c.b:{},ch:c?c.ch:0,heat:R.max>=5?R.heat||0:0,pick:rDrinks(),p2:rFmod(f)=='doppia'};const m=rStats(R).hp;R.run.hp=c?Math.min(m,c.hp+m*.3):m;R.chain=null;save();
-  const z=Math.floor((f-1)/5);if(!R.seen['z'+z]){R.seen['z'+z]=1;save();const b=rBio(f);screen({top:{title:`🕯️ Piano ${f}`},body:`<div class="rzone" style="--bc:${b.c}"><p class="kicker">Zona ${z+1}</p><h1>${b.t}</h1><p class="sub">${b.s}</p></div>`,foot:'<button class="btn big" onclick="rgRoom()">Avanti</button>'});RBACK=rgTown;return}rgRoom()}
+function rgDive(f,c){const R=rgR();R.run={rl:c&&c.rl||[],f,r:1,hp:1,doors:rDoors(),en:null,b:c?c.b:{},ch:c?c.ch:0,heat:R.max>=5?R.heat||0:0,pick:rDrinks(),p2:rFmod(f)=='doppia'};const m=rStats(R).hp;R.run.hp=c?Math.min(m,c.hp+m*.3):m;R.chain=null;save();
+  const z=Math.floor((f-1)/5);if(!R.seen['z'+z]){R.seen['z'+z]=1;save();const b=rBio(f);screen({top:{title:`🕯️ Piano ${f}`},body:`<div class="rzone" style="--bc:${b.c}">${rScene(f)}<p class="kicker">Zona ${z+1}</p><h1>${b.t}</h1><p class="sub">${b.s}</p></div>`,foot:'<button class="btn big" onclick="rgRoom()">Avanti</button>'});RBACK=rgTown;return}rgRoom()}
 function rgDeep(){const c=rgR().chain;if(!c)return rgTown();rgDive(c.f,c)}
 /* Bevanda: una all'inizio di ogni piano e una dopo ogni élite */
 function rgDrinkPick(){const R=rgR(),u=R.run;screen({top:{title:`🍹 Piano ${u.f}`},body:`<div class="center"><div class="logo">🍹</div><h1>Cosa bevi?</h1><p class="sub">L'effetto dura finché non risali in paese. Si sommano.</p></div>${u.pick.map(k=>`<button class="rit rbv" style="--rc:#ffc933" onclick="rgSip('${k}')"><b class="re">${RBV[k][0]}</b><span><strong>${RBV[k][1]}${u.b[k]?' ×'+(u.b[k]+1):''}</strong><small>${RBV[k][2]}</small></span></button>`).join('')}`});RBACK=rgTown}
 function rgSip(k){const R=rgR(),u=R.run,m=rStats(R).hp;u.b[k]=(u.b[k]||0)+1;u.pick=u.p2?rDrinks():null;u.p2=false;const n=rStats(R).hp;u.hp=Math.max(1,Math.min(n,u.hp+Math.max(0,n-m)));if(Object.values(u.b).reduce((a,b)=>a+b,0)>=5)R.cnt.bev5=1;save();beep(500,.15,.1,'sine');rgRoom()}
 const rgBevs=u=>Object.keys(u.b||{}).length?`<div class="rtr" style="margin-top:8px">${Object.entries(u.b).map(([k,n])=>`<span title="${RBV[k][2]}">${RBV[k][0]}${n>1?'×'+n:''}</span>`).join('')}</div>`:'';
-const RDO={lotta:['⚔️','Rumori sospetti','Un nemico'],elite:['👑','Una presenza forte','Nemico élite, bottino doppio'],tesoro:['🎁','Qualcosa luccica','Un tesoro'],evento:['❓','Una voce nel buio','Può andare bene o male'],riposo:['🔥','Un fuoco acceso','Recupera il 40% della vita'],bottega:['🛒','Una lanterna accesa','Contrabbandiere: pozioni e oggetti']};
+const RDO={lotta:['⚔️','Rumori sospetti','Un nemico'],elite:['👑','Una presenza forte','Nemico élite, bottino doppio'],scasso:['🔒','Un forziere blindato','Prova di abilità con la tua arma'],tesoro:['🎁','Qualcosa luccica','Un tesoro'],evento:['❓','Una voce nel buio','Può andare bene o male'],riposo:['🔥','Un fuoco acceso','Recupera il 40% della vita'],bottega:['🛒','Una lanterna accesa','Contrabbandiere: pozioni e oggetti']};
 function rgRoom(){
-  stopAll();const R=rgR(),u=R.run;if(!u)return rgTown();if(!u.b)u.b={};if(u.pick)return rgDrinkPick();if(u.shop)return rgShop();if(u.en)return rgPre();if(u.ar)return rgArRoom();
+  stopAll();const R=rgR(),u=R.run;if(!u)return rgTown();if(!u.b)u.b={};if(u.rp)return rgRelPick();if(u.pick)return rgDrinkPick();if(u.lk)return rgLock();if(u.shop)return rgShop();if(u.en)return rgPre();if(u.ar)return rgArRoom();
   const st=rStats(R),b=rBio(u.f),boss=u.r==ROOMS,riv=u.r==3&&rRivF(u.f)&&!R.seen['rv'+u.f];
   screen({top:{title:`🕯️ Piano ${u.f} · ${b.t}`},body:`<div class="rpath">${Array.from({length:ROOMS},(_,i)=>`<i class="${i+1<u.r?'ok':i+1==u.r?'cur':''}">${i+1==ROOMS?'💀':i+1<u.r?'✓':i+1}</i>`).join('')}</div>
-   <section class="card rcard">${rHeroSvg(R)}<div class="rinf"><h2>${esc(R.name)}</h2>${rBar(u.hp,st.hp,'#ff3d68')}<p>🪙 <b>${rFmt(R.gold)}</b> 🧪 <b>${R.pot}</b></p>${R.pot&&u.hp<st.hp*.99?'<button class="rmini" onclick="rgDrink()">🧪 Bevi una pozione</button>':''}${rgBevs(u)}</div></section>
+   <section class="card rcard rrm">${rScene(u.f)}${rHeroSvg(R)}<div class="rinf"><h2>${esc(R.name)}</h2>${rBar(u.hp,st.hp,'#ff3d68')}<p>🪙 <b>${rFmt(R.gold)}</b> 🧪 <b>${R.pot}</b></p>${R.pot&&u.hp<st.hp*.99?'<button class="rmini" onclick="rgDrink()">🧪 Bevi una pozione</button>':''}${rgBevs(u)}${rgRels(u)}</div></section>
    ${RFM[rFmod(u.f)]?`<p class="center" style="margin:0 0 10px">${RFM[rFmod(u.f)][0]} <b>${RFM[rFmod(u.f)][1]}</b>: ${RFM[rFmod(u.f)][2]}</p>`:''}<h3 class="cap">${riv?'Qualcuno ti sbarra la strada':boss?'In fondo al corridoio':'Scegli una porta'}</h3>
    ${riv?`<button class="rdoor boss" style="--bc:#5b4a1a" onclick="rgEnter('rivale')"><b>🧐</b><span><strong>Gino, il rivale</strong><small>Cerca la tua stessa bottiglia. Se lo batti lascia un oggetto epico.</small></span></button>`:boss?`<button class="rdoor boss" style="--bc:${b.c}" onclick="rgEnter('boss')"><b>${rBoss(u.f).e}</b><span><strong>${rBoss(u.f).t}</strong><small>Il boss del piano. Teme ${RT[rBoss(u.f).w].e}</small></span></button>`:`<div class="rdoors">${u.doors.map(d=>`<button class="rdoor" style="--bc:${b.c}" onclick="rgEnter('${d}')"><b>${RDO[d][0]}</b><strong>${RDO[d][1]}</strong><small>${RDO[d][2]}</small></button>`).join('')}</div>`}`,
    foot:`<div class="row2"><button class="btn sec" onclick="RSUB=true;rgBag()">🎒 Zaino</button><button class="btn sec" onclick="rgQuit()">🏠 Risali</button></div>`});RBACK=rgTown;
@@ -5722,12 +5775,13 @@ function rgStep(){const u=rgR().run;u.r++;u.doors=rDoors();rDrift(rgR())} // la 
 function rgEnter(d){
   const R=rgR(),u=R.run,m=rStats(R).hp;
   if(d=='rivale'){u.en=rRival(R,u.f);save();return rgPre()}
+  if(d=='scasso'){u.lk=1;save();return rgLock()}
   if(d=='bottega'){u.shop={it:rDrop(R,u.f,.1)};save();return rgShop()}
   if(d=='lotta'||d=='elite'||d=='boss'){u.en=rEnemy(u.f,d,u.heat);save();return rgPre()}
   if(d=='riposo'){u.hp=Math.min(m,u.hp+m*.4);rgStep();tune([392,494,587]);return rgMsg('🔥','Ti riposi','Ti scaldi accanto al fuoco e recuperi il 40% della vita.',`<section class="card">${rBar(u.hp,m,'#ff3d68')}</section>`)}
   if(d=='tesoro'){const i=rDrop(R,u.f,.05),g=Math.round(12*rG(u.f)*(.8+Math.random()*.4));R.gold+=g;const n=rgAdd(R,i),c=pick(Object.keys(RCI)),cg=(R.bag[c]||0)<3;if(cg)R.bag[c]=(R.bag[c]||0)+1;rgStep();tune([659,784,1047]);return rgMsg('🎁','Tesoro!',`Trovi 🪙 ${rFmt(g)}, un oggetto${cg?' e '+RCI[c][0]+' '+RCI[c][1].toLowerCase():''}. ${n}`,rItem(R,i,'void 0'))}
   if(u.ev==null)u.ev=Math.floor(Math.random()*REV.length);save();const E=REV[u.ev%REV.length];
-  screen({top:{title:`🕯️ Piano ${u.f}`},body:`<div class="center"><div class="logo xl">${E.e}</div><h1>${E.t}</h1><p class="sub">${E.d(R)}</p></div>`,foot:E.o.map((o,i)=>`<button class="btn ${i?'sec':'big'}" ${o.c&&!o.c(R)?'disabled':''} onclick="rgEv(${i})">${typeof o.t=='function'?o.t(R):o.t}</button>`).join('')});RBACK=rgTown;
+  screen({top:{title:`🕯️ Piano ${u.f}`},body:`<div class="rpv">${rScene(u.f)}<div class="ren">${E.e}</div></div><div class="center"><h1 style="font-size:27px">${E.t}</h1><p class="sub">${E.d(R)}</p></div>`,foot:E.o.map((o,i)=>`<button class="btn ${i?'sec':'big'}" ${o.c&&!o.c(R)?'disabled':''} onclick="rgEv(${i})">${typeof o.t=='function'?o.t(R):o.t}</button>`).join('')});RBACK=rgTown;
 }
 function rgEv(i){const R=rgR(),u=R.run,o=REV[u.ev%REV.length].o[i],m=rStats(R).hp;delete u.ev;rCount(R,'evento');const r=o.f(R,u,m);if(r=='lotta'){u.en=rEnemy(u.f,'elite',u.heat);save();toast('Era una trappola!');return rgPre()}
   u.hp=Math.max(1,Math.min(rStats(R).hp,u.hp));rgStep();rgMsg(r[0],r[1],r[2],r[3])}
@@ -5858,7 +5912,7 @@ function rTick(fn){const t0=performance.now(),b=BF,s=b.s;const f=t=>{if(BF!==b||
 function rgPre(){
   stopAll();const R=rgR(),u=R.run,en=u.en,q=rEq(R),st=rStats(R);
   const line=(i,l)=>i?`<div class="rvs"><span>${RKE(i.k)} ${rName(i)}<small>${l}</small></span>${rMul(i.k,en)>1?'<em class="up">Efficace ×1,4</em>':rMul(i.k,en)<1?'<em class="dn">Debole ×0,75</em>':'<em>Normale</em>'}</div>`:'';
-  screen({top:{title:u.ar?`🏟️ Arena · ondata ${u.w}`:`🕯️ Piano ${u.f} · stanza ${u.r}`},body:`<div class="center"><div class="ren big">${en.e}</div><h1 style="font-size:28px">${en.t}</h1><p class="sub">${en.h>1?en.h+' colpi per turno':'1 colpo per turno'} · ❤️ ${rFmt(en.max)}</p>${en.kind=='boss'?`<p><i>${rBoss(u.f).q}</i></p>`:''}${en.rv?`<p><i>${RIV[(R.cnt.riv||0)%RIV.length]}</i></p>`:''}${R.kills?'':'<p class="muted">Prima lotta? Usa lo stile 🎯 Preciso finché non prendi la mano.</p>'}</div>
+  screen({top:{title:u.ar?`🏟️ Arena · ondata ${u.w}`:`🕯️ Piano ${u.f} · stanza ${u.r}`},body:`<div class="rpv">${rScene(u.f)}<div class="ren ${en.kind}">${en.e}</div></div><div class="center"><h1 style="font-size:28px">${en.t}</h1><p class="sub">${en.h>1?en.h+' colpi per turno':'1 colpo per turno'} · ❤️ ${rFmt(en.max)}</p>${en.kind=='boss'?`<p><i>${rBoss(u.f).q}</i></p>`:''}${en.rv?`<p><i>${RIV[(R.cnt.riv||0)%RIV.length]}</i></p>`:''}${R.kills?'':'<p class="muted">Prima lotta? Usa lo stile 🎯 Preciso finché non prendi la mano.</p>'}</div>
    <section class="card">${(en.mv||[]).length?`<p style="margin:0 0 8px">Sa fare: ${en.mv.map(m=>RINT[m][0]+' '+{forte:'colpo caricato',scudo:'guardia alta',cura:'cura',veleno:'veleno',furto:'furto'}[m]).join(' · ')}</p>`:''}<p style="margin:0 0 8px">Teme <b>${RT[en.w].e} ${RT[en.w].t}</b>, resiste a <b>${RT[en.r].e} ${RT[en.r].t}</b></p>${line(q.w,'in mano')}${line(q.w2,'di riserva')}</section>
    <section class="card">${rBar(u.hp,st.hp,'#ff3d68')}<p class="muted" style="margin:8px 0 0">${RT[q.w.k].how}</p></section>`,
    foot:`<button class="btn big" onclick="rgFight()">⚔️ Combatti</button><div class="row2"><button class="btn sec" onclick="RSUB=true;rgBag()">🎒 Zaino</button>${u.ar?'<button class="btn sec" onclick="rgArEnd()">🏳️ Ritirati</button>':en.kind=='boss'?'<button class="btn sec" onclick="rgQuit()">🏠 Risali</button>':'<button class="btn sec" onclick="rgFlee()">🏃 Evita (−15% vita)</button>'}</div>`});RBACK=rgTown;
@@ -5870,7 +5924,7 @@ function rgFight(){
   stopAll();ac();const R=rgR(),u=R.run;if(!u||!u.en)return rgRoom();
   BF={R,u,en:Object.assign({},u.en),hp:u.hp,en0:0,s:0,int:'att',pv:0,cmb:0,ps:0,nb:0,vuln:false,sty:BF&&BF.sty||'normale',def:1,rage:false,pd:false,turn:0,two:false,stun:false,poison:0,free:false,pot:R.pot};G=BF;BF.free=rEq(R).w.k=='arco';BF.en0=rStats(R).e0;if(R.sty)BF.sty=R.sty;
   const b=rBio(u.f);
-  screen({top:{title:`${BF.en.t}`},body:`<div class="rar" id="rar" style="--bc:${b.c}"><div class="rtop" id="reb"></div><div class="rcb" id="rcb"></div><div class="ren" id="ren">${BF.en.e}</div><div class="rme" id="rme">${rHeroSvg(R)}</div>${R.pet?`<div class="rpet" id="rpet">${RPT[R.pet][0]}</div>`:''}</div>
+  screen({top:{title:`${BF.en.t}`},body:`<div class="rar sc" id="rar" style="--bc:${b.c}">${rScene(u.f)}<div class="rtop" id="reb"></div><div class="rcb" id="rcb"></div><i class="rsd e"></i><i class="rsd h"></i><div class="rib" id="rib"></div><div class="ren ${BF.en.kind} in" id="ren">${BF.en.e}</div><div class="rme" id="rme">${rHeroSvg(R)}</div>${R.pet?`<div class="rpet" id="rpet">${RPT[R.pet][0]}</div>`:''}</div>
    <div class="rpb" id="rpb"></div><div class="rgp" id="rgp"></div>`});
   RBACK=()=>sheet(`<h2>Lasciare la lotta?</h2><p class="muted center">Il nemico ti aspetta: la riprendi dall'inizio.</p><button class="btn" onclick="closeSheets();rgTown()">Esci</button><button class="btn sec" onclick="closeSheets()">Resto</button>`);
   rgTurn();
@@ -5880,7 +5934,7 @@ function rgBars(){const st=rBst();$('#reb').innerHTML=rBar(BF.en.hp,BF.en.max,'#
   $('#rpb').innerHTML=rBar(BF.hp,st.hp,'#ff3d68',(BF.pv?'☠️ ':'❤️ ')+rFmt(Math.max(0,BF.hp))+' / '+rFmt(st.hp))+rBar(BF.en0,100,'#ffc933',BF.en0>=100?'⚡ Speciale pronto':'⚡ '+Math.floor(BF.en0)+'%')}
 function rgPop(sel,t,good){const e=$(sel);if(e)floatTxt(e,t,good)}
 function rgTurn(){
-  const st=rBst();BF.turn++;BF.act=false;BF.def=1;BF.pd=false;if(BF.turn>1&&st.reg)BF.hp=Math.min(st.hp,BF.hp+st.hp*st.reg);if(BF.pv){BF.pv--;BF.hp=Math.max(1,BF.hp-st.hp*.04)}BF.int=rIntent(BF.en,BF.turn);rgMenu()}
+  const st=rBst();BF.turn++;BF.act=false;BF.def=1;BF.pd=false;if(BF.turn>1&&st.reg)BF.hp=Math.min(st.hp,BF.hp+st.hp*st.reg);if(BF.pv){BF.pv--;BF.hp=Math.max(1,BF.hp-st.hp*.04)}BF.int=rIntent(BF.en,BF.turn);{const e=$('#rib');if(e){e.textContent=RINT[BF.int][0];e.className='rib on '+BF.int}}rgMenu()}
 function rgMenu(){
   const st=rBst();BF.hp=Math.min(BF.hp,st.hp);rgBars();$('#rgp').onpointerdown=null;$('#rgp').classList.remove('mg');const w=st.w,q=rEq(BF.R),o=BF.two?q.w:q.w2;
   $('#rgp').innerHTML=`<div class="rint ${BF.int}"><b>${RINT[BF.int][0]}</b><span>${RINT[BF.int][1]}</span></div><div class="rsy">${Object.keys(RSY).map(k=>`<button class="${BF.sty==k?'on':''}" onclick="rgSty('${k}')">${RSY[k][0]} ${RSY[k][1]}</button>`).join('')}</div><button class="btn big" onclick="rgAtk()">${RKE(w.k)} Attacca</button>
@@ -5919,7 +5973,7 @@ function rgSpec(){
 function rgDmg(h,msg){
   const st=rBst();BF.en.hp-=h.d;if(st.vamp)BF.hp=Math.min(st.hp,BF.hp+Math.min(h.d*st.vamp,st.hp*.12));if(h.c){rCount(BF.R,'crit');rgAnim('#rar','crt')}{const C=BF.R.cnt;C.maxhit=Math.max(C.maxhit||0,h.d);C.maxcmb=Math.max(C.maxcmb||0,BF.cmb)}rgAnim('#rme','lun');
   let ex=0;if(BF.poison){BF.poison--;ex=Math.round(st.atk*.4*st.poi);BF.en.hp-=ex}
-  rgBars();BF.en.hp<=0?$('#ren').classList.add('dead'):shake($('#ren'));rgPop('#rar',(h.c?'💥 ':'−')+rFmt(h.d)+(ex?' ☠️'+rFmt(ex):''),true);beep(h.c?260:200,.12,.18,'sawtooth');vib(h.c?[30,20,40]:20);
+  rgBars();rgFxHit(st.w.k,h.c);if(BF.en.hp<=0){$('#ren').classList.add('dead');rgFx('ko');const e=$('#rib');if(e)e.className='rib'}else shake($('#ren'));rgPop('#rar',(h.c?'💥 ':'−')+rFmt(h.d)+(ex?' ☠️'+rFmt(ex):''),true);beep(h.c?260:200,.12,.18,'sawtooth');vib(h.c?[30,20,40]:20);
   $('#rgp').innerHTML=`<p class="rh">${msg}${h.c?' Critico!':''}${BF.stun?' 💫 Stordito!':''}</p>`;
   rLater(850,rgAfter);
 }
@@ -5955,9 +6009,10 @@ function rgDef(n){
 function rgHurt(r,n){
   const st=rBst(),en=BF.en,I=BF.int,mu=I=='forte'?1.7*Math.max(1,en.h*.9):I=='scudo'?.6:1;let blk=BF.R.pet=='cane'&&r>0&&Math.random()<.12*rPPow(BF.R,st);if(blk)r=0;const d=Math.round(en.at*mu*r*BF.def*st.red*(.9+Math.random()*.2));rgAnim('#ren','lunl');let msg=r==0?'✨ Parata perfetta!':r<1?'🛡️ Parato in parte':'💢 Colpito!';BF.hp-=d;
   if(blk){msg='🐕 Il cane blocca il colpo!';beep(500,.1,.12,'triangle')}
-  else if(r==0){rCount(BF.R,'parry');BF.en0=Math.min(100,BF.en0+8);beep(1100,.08,.12,'triangle');if(st.w.k=='spada'){const c=Math.round(st.atk*.35);en.hp-=c;msg+=' Contrattacchi: '+rFmt(c);shake($('#ren'))}}
-  else{beep(140,.2,.2,'square');vib(r<1?20:[50,30,50]);shake($('#rar'));rgPop('#rme','−'+rFmt(d),false);if(st.af.spine)en.hp-=Math.round(d*.25)}
-  if(r==1&&BF.def==1&&BF.cmb){BF.cmb=Math.floor(BF.cmb/2);msg+=' Combo dimezzata'}if(r<1&&!blk)msg+=rgPs((r==0?20:5)*st.ps);
+  else if(r==0){rCount(BF.R,'parry');BF.en0=Math.min(100,BF.en0+8);beep(1100,.08,.12,'triangle');if(st.w.k=='spada'){const c=Math.round(st.atk*.35);en.hp-=c;msg+=' Contrattacchi: '+rFmt(c);shake($('#ren'))}if(st.mir){const c=Math.round(en.at*mu*st.mir);en.hp-=c;msg+=' 🪞 Rimandi '+rFmt(c);rgFx('mg');shake($('#ren'))}if(st.tap){BF.en0=Math.min(100,BF.en0+8);BF.hp=Math.min(st.hp,BF.hp+st.hp*.03)}rgFx('pt')}
+  else{beep(140,.2,.2,'square');vib(r<1?20:[50,30,50]);shake($('#rar'));rgAnim('#rar','hurt');rgPop('#rme','−'+rFmt(d),false);if(st.af.spine)en.hp-=Math.round(d*.25)}
+  if(r==1&&BF.def==1&&BF.cmb&&!st.keep){BF.cmb=Math.floor(BF.cmb/2);msg+=' Combo dimezzata'}if(r<1&&!blk)msg+=rgPs((r==0?20:5)*st.ps);
+  if(BF.hp<=0&&st.osso&&!BF.oss){BF.oss=1;BF.hp=1;msg+=' 🦴 L\'osso ti salva!';tune([392,523])}
   if(I=='veleno'&&r==1){BF.pv=3;msg+=' ☠️ Sei avvelenato'}if(I=='furto'&&r>0){const g=Math.min(BF.R.gold,Math.round(3*rG(en.f)));BF.R.gold-=g;if(g)msg+=' Ti ruba 🪙 '+rFmt(g)}
   rgBars();$('#rgp').innerHTML=`<p class="rh">${msg}</p>`;
   rLater(650,()=>{if(BF.hp<=0)return rgDead();if(en.hp<=0)return rgWin();if(BF.brk){BF.brk=false;BF.stun=false;return rgTurn()}n>1?rgDef(n-1):rgTurn()});
@@ -6026,7 +6081,7 @@ function rgWin(){
   R.kills++;R.bes[en.n||en.t]=(R.bes[en.n||en.t]||0)+1;rCount(R,'kill');rCount(R,'arma',k);if(el)rCount(R,'elite');if(boss)rCount(R,'boss');if(R.pet)R.pets[R.pet]++;R.mast[k]=(R.mast[k]||0)+1;const cb=1+.1*Math.min(5,u.ch||0),gold=Math.round(en.gold*st.gold*cb*(R.pet=='scimmia'?1+.15*rPPow(R,st):1));R.gold+=gold;const up=rXp(R,Math.round(en.xp*cb));u.hp=up?rStats(R).hp:Math.max(1,Math.min(rStats(R).hp,BF.hp));u.en=null;
   if(en.rv){R.seen['rv'+u.f]=1;rCount(R,'riv')}if(boss)R.ess+=2*(R.up.altare||0);if(boss&&u.heat>=3)R.cnt.hot3=1;
   let it=null,note='';if(boss||el||Math.random()<.35){it=en.rv?rNew(R,pick(RK.concat(RGK)),u.f+1,2):boss?rBossDrop(R,u.f):rDrop(R,u.f,el?.05:0);note=rgAdd(R,it)}
-  const f=u.f,newF=boss&&f>=R.max;if(boss){R.max=Math.max(R.max,f+1);S.best=S.best||{};S.best.gdr=R.max;R.chain={f:f+1,b:u.b||{},hp:u.hp,ch:(u.ch||0)+1};R.run=null;R.mkt.sold=0;rStock(R);rDrift(R)}else{rgStep();if(el)u.pick=rDrinks()}
+  const f=u.f,newF=boss&&f>=R.max;if(boss){R.max=Math.max(R.max,f+1);S.best=S.best||{};S.best.gdr=R.max;R.chain={f:f+1,rl:u.rl||[],b:u.b||{},hp:u.hp,ch:(u.ch||0)+1};R.run=null;R.mkt.sold=0;rStock(R);rDrift(R)}else{rgStep();if(el){u.pick=rDrinks();if((u.rl||[]).length<RRLMAX)u.rp=rRelPick(u)}}
   const mile=newF?rMile(R,f):null,mn=mile?rgAdd(R,mile):'';const pet=rPetCheck(R),tr=rTroCheck(R);
   BF=null;save();tune(boss?[523,659,784,1047]:[523,659,784]);if(boss||up)confetti();
   screen({top:{title:'Vittoria'},body:`<div class="center"><div class="logo xl">${boss?'🏆':'⚔️'}</div><h1>${boss?'Piano <span>'+f+'</span> superato!':'Nemico battuto'}</h1><p class="sub">🪙 +${rFmt(gold)} · ✨ +${rFmt(en.xp)} esperienza${boss&&R.up.altare?' · 💠 +'+2*R.up.altare:''}</p>${en.rv?'<p><i>«Non finisce qui! Ci rivediamo più sotto.»</i></p>':''}</div>
@@ -6034,7 +6089,7 @@ function rgWin(){
    ${pet?`<section class="card rlv"><b>${RPT[pet][0]} ${RPT[pet][1]}</b><p>Si unisce a te! ${RPT[pet][3]}.</p></section>`:''}${tr.map(t=>`<section class="card"><b>${t[1]} Trofeo: ${t[0]}</b><p class="muted" style="margin:4px 0 0">+1% danni e vita per sempre, +3 💠</p></section>`).join('')}
    ${mile?`<h3 class="cap">🎁 Forziere del piano ${f}</h3>${rItem(R,mile,'void 0')}<p class="muted">E 10 💠. ${mn}</p>`:''}
    ${it?`<h3 class="cap">Bottino</h3>${rItem(R,it,note?'void 0':`RSUB=${!boss};rgBag();rgItem(${it.id})`)}${note?`<p class="muted">${note}</p>`:'<p class="muted">Toccalo per confrontarlo ed equipaggiarlo.</p>'}`:''}${newF&&f%5==0?`<p class="center">Si apre una nuova zona: <b>${rBio(f+1).t}</b></p>`:''}`,
-   foot:boss?`<button class="btn big" onclick="rgTown()">🏠 Torna in paese</button><button class="btn sec" onclick="rgDeep()">🍷 Continua: piano ${f+1}, tieni le bevande e +${Math.min(5,(u.ch||0)+1)*10}% premi</button>`:`<button class="btn big" onclick="rgRoom()">Avanti</button>`});RBACK=rgTown;
+   foot:boss?`<button class="btn big" onclick="rgTown()">🏠 Torna in paese</button><button class="btn sec" onclick="rgDeep()">🍷 Continua: piano ${f+1}, tieni bevande e cimeli, +${Math.min(5,(u.ch||0)+1)*10}% premi</button>`:`<button class="btn big" onclick="rgRoom()">Avanti</button>`});RBACK=rgTown;
 }
 function rgDead(){
   if(rgR().run&&rgR().run.ar)return rgArEnd(true);
@@ -6046,10 +6101,100 @@ function rgDead(){
 </script>
 <script>
 /* =====================================================================
+   🍷 CANTINA MALEDETTA — scene disegnate ed effetti, cimeli, forzieri
+   blindati. rScene(piano) disegna l'ambiente di ogni zona, rTownSvg il
+   paese. I cimeli (RRL) si trovano battendo le élite e durano finché non
+   risali. Il forziere blindato si apre col minigioco della tua arma.
+   ===================================================================== */
+const rBioI=f=>Math.floor((f-1)/5)%RBIO.length;
+let RSID=0;
+const RSCN=[{a:'#5a2c16',b:'#1c0f0a',f:'#2f1c10',l:'#ffb24a'},{a:'#333c6a',b:'#10121f',f:'#1d2036',l:'#a9c6ff'},{a:'#23573a',b:'#0c1a12',f:'#16301f',l:'#8dff9a'},{a:'#7a2014',b:'#1a0807',f:'#2e110b',l:'#ff8a3a'},
+ {a:'#45207a',b:'#0a0618',f:'#1d1136',l:'#c79bff'},{a:'#6a1238',b:'#16060f',f:'#3d0b22',l:'#ff9ab8'},{a:'#4a6a1c',b:'#10180a',f:'#27340f',l:'#ffe27a'},{a:'#8a661c',b:'#1a1408',f:'#3f3010',l:'#ffe9a8'}];
+const RSM=[
+ /* le botti */ P=>{let s='<rect x="0" y="0" width="360" height="14" fill="#1a0e08"/>';for(const x of [40,150,260])s+=`<rect x="${x}" y="0" width="12" height="178" fill="#24130a" opacity=".8"/>`;
+   for(let r=0;r<2;r++)for(let i=0;i<5;i++){const x=20+i*80+(r?40:0),y=146-r*50;s+=`<g transform="translate(${x} ${y})"><ellipse rx="34" ry="31" fill="#6b3a1c"/><ellipse rx="34" ry="31" fill="none" stroke="#2a1508" stroke-width="3"/><ellipse rx="22" ry="20" fill="#7d4723"/><path d="M-32-10h64M-32 10h64" stroke="#3a2010" stroke-width="4"/><circle r="4" fill="#2a1508"/></g>`}
+   return s+`<path d="M180 14v34" stroke="#111" stroke-width="2"/><circle class="fl" cx="180" cy="58" r="42" fill="${P.l}" opacity=".16"/><rect x="172" y="48" width="16" height="20" rx="3" fill="#ffd27a"/>`},
+ /* le cripte */ P=>{let s='';for(let i=0;i<4;i++){const x=6+i*90;s+=`<path d="M${x} 178V92Q${x+38} 24 ${x+76} 92V178Z" fill="#0b0d18"/><path d="M${x} 178V92Q${x+38} 24 ${x+76} 92V178" fill="none" stroke="#4a5590" stroke-width="4"/><rect x="${x+34}" y="150" width="8" height="18" fill="#e8e0c8"/><ellipse class="fl" cx="${x+38}" cy="144" rx="4" ry="8" fill="${P.l}"/><circle class="fl" cx="${x+38}" cy="144" r="26" fill="${P.l}" opacity=".12"/>`}
+   return s+'<path d="M0 0L60 0L0 60Z" fill="none" stroke="#8890c0" stroke-width="1" opacity=".4"/><path d="M0 0L44 30M0 0L24 48M14 0Q22 20 0 26M30 0Q38 34 0 46" fill="none" stroke="#8890c0" stroke-width="1" opacity=".4"/>'},
+ /* la muffa */ P=>{let s='';for(const [x,h,w] of [[36,96,52],[118,62,34],[214,118,64],[312,78,44]])s+=`<rect x="${x-6}" y="${178-h}" width="12" height="${h}" rx="6" fill="#cfd8b0" opacity=".85"/><path d="M${x-w} ${182-h}Q${x} ${150-h*1.5} ${x+w} ${182-h}Z" fill="#2f7a4a"/><circle class="fl" cx="${x-w*.4}" cy="${170-h}" r="6" fill="${P.l}"/><circle class="fl" cx="${x+w*.3}" cy="${164-h}" r="8" fill="${P.l}"/><circle cx="${x}" cy="${158-h}" r="4" fill="${P.l}" opacity=".7"/>`;
+   for(let i=0;i<14;i++)s+=`<circle class="dr" style="animation-delay:-${i*.7}s" cx="${(i*53)%360}" cy="${30+(i*37)%130}" r="${1.5+i%3}" fill="${P.l}" opacity=".5"/>`;return s},
+ /* le fiamme */ P=>{let s='<path d="M0 40H130V90H250V30H360" fill="none" stroke="#3a1a12" stroke-width="12"/><path d="M0 40H130V90H250V30H360" fill="none" stroke="#6a3020" stroke-width="4"/><circle cx="190" cy="118" r="44" fill="#2a1410" stroke="#8a4a2a" stroke-width="5"/><circle class="fl" cx="190" cy="124" r="30" fill="#ff7a2a" opacity=".55"/><rect x="182" y="58" width="16" height="24" fill="#8a4a2a"/>';
+   for(let i=0;i<9;i++){const x=10+i*42;s+=`<path class="fl" style="animation-delay:-${i*.3}s" d="M${x} 180Q${x-10} 150 ${x+6} 128Q${x+4} 150 ${x+20} 140Q${x+30} 160 ${x+22} 180Z" fill="${i%2?'#ff5a1a':'#ffb02a'}" opacity=".75"/>`}return s},
+ /* il vuoto */ P=>{let s='';for(let i=0;i<40;i++)s+=`<circle class="${i%5?'':'fl'}" cx="${(i*89)%360}" cy="${(i*47)%170}" r="${.8+i%3*.6}" fill="#fff" opacity="${.3+i%4*.2}"/>`;
+   s+=`<circle cx="270" cy="62" r="34" fill="#1a0f30" stroke="${P.l}" stroke-width="2"/><ellipse cx="270" cy="62" rx="58" ry="12" fill="none" stroke="${P.l}" stroke-width="3" opacity=".7" transform="rotate(-18 270 62)"/>`;
+   for(const [x,y,r] of [[40,70,-12],[120,120,8],[200,150,-6]])s+=`<g class="dr" style="animation-delay:-${x/40}s"><path d="M${x} ${y}h44v10h-14v10h-14v10h-16Z" fill="#2c1c50" stroke="#6a4aa8" stroke-width="2" transform="rotate(${r} ${x+20} ${y+14})"/></g>`;return s},
+ /* il mare di vino */ P=>{let s=`<circle cx="70" cy="50" r="26" fill="#ffd9e4"/><circle cx="82" cy="44" r="24" fill="${P.a}"/>`;for(let i=0;i<4;i++){const y=96+i*22;s+=`<path class="wv" style="animation-delay:-${i*1.3}s" d="M-40 ${y}Q-20 ${y-12} 0 ${y}T40 ${y}T80 ${y}T120 ${y}T160 ${y}T200 ${y}T240 ${y}T280 ${y}T320 ${y}T360 ${y}T400 ${y}V190H-40Z" fill="${['#8a1c48','#7a153f','#6a1036','#5a0c2e'][i]}"/>`}
+   return s+'<g class="dr"><path d="M236 112l34 0l-8 12h-18Z" fill="#3a2010"/><path d="M252 112V78l20 26Z" fill="#f2e6d0"/></g>'},
+ /* il giardino */ P=>{let s=`<circle class="fl" cx="290" cy="46" r="54" fill="${P.l}" opacity=".18"/><circle cx="290" cy="46" r="26" fill="${P.l}"/>`;for(let i=0;i<5;i++){const x=16+i*82;s+=`<rect x="${x}" y="40" width="8" height="138" fill="#3a2a12"/><path d="M${x+4} 60Q${x+44} 30 ${x+86} 60" fill="none" stroke="#3f7a1c" stroke-width="6"/><path d="M${x+4} 60Q${x+44} 30 ${x+86} 60" fill="none" stroke="#8fd04a" stroke-width="2" stroke-dasharray="3 9"/>`;
+    for(let k=0;k<6;k++)s+=`<circle cx="${x+34+k%3*9-(k>2?-4:0)}" cy="${62+Math.floor(k/3)*9+(k>2?2:0)}" r="5.5" fill="#6a2a8a"/>`;s+=`<circle cx="${x+43}" cy="82" r="5.5" fill="#6a2a8a"/>`}return s},
+ /* il palazzo */ P=>{let s=`<path d="M0 0H360V26Q300 60 180 34Q60 60 0 26Z" fill="#7a1430"/><path d="M180 0v34" stroke="#d8b040" stroke-width="3"/><path d="M140 44h80M150 44v12M180 44v18M210 44v12" stroke="#d8b040" stroke-width="3"/><circle class="fl" cx="180" cy="60" r="46" fill="${P.l}" opacity=".2"/>`;for(const x of [150,180,210])s+=`<circle class="fl" cx="${x}" cy="${x==180?66:60}" r="5" fill="#fff4c8"/>`;
+   for(const x of [26,104,236,314])s+=`<rect x="${x}" y="40" width="20" height="138" fill="#c8a040"/><rect x="${x+6}" y="40" width="4" height="138" fill="#f2d888" opacity=".6"/><rect x="${x-6}" y="34" width="32" height="10" rx="3" fill="#e0b850"/><rect x="${x-6}" y="170" width="32" height="10" rx="3" fill="#e0b850"/>`;return s}];
+/* Ambiente del piano f. o.h = altezza del pavimento (per schermate basse) */
+function rScene(f){const i=rBioI(f),P=RSCN[i],id='rs'+(RSID++);
+  return `<div class="rsc"><svg viewBox="0 0 360 222" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.a}"/><stop offset="1" stop-color="${P.b}"/></linearGradient><radialGradient id="${id}b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${P.l}" stop-opacity=".3"/><stop offset="1" stop-color="${P.l}" stop-opacity="0"/></radialGradient></defs>
+   <rect width="360" height="222" fill="url(#${id}a)"/>${RSM[i](P)}<rect x="0" y="176" width="360" height="46" fill="${P.f}"/><rect x="0" y="176" width="360" height="3" fill="${P.l}" opacity=".25"/>${i==7?Array.from({length:10},(_,k)=>`<path d="M${k*40-20} 222L${k*40+6} 179H${k*40+26}L${k*40+20} 222Z" fill="#000" opacity=".25"/>`).join(''):Array.from({length:7},(_,k)=>`<path d="M${k*56+10} 190h30M${k*56+34} 206h26" stroke="#000" stroke-width="2" opacity=".25"/>`).join('')}
+   <ellipse cx="180" cy="196" rx="200" ry="30" fill="url(#${id}b)"/></svg></div>`}
+/* Il paese: la taverna di sera, con la botola della cantina */
+function rTownSvg(){const h=new Date().getHours(),n=h>=20||h<6,du=h>=17&&h<20,sky=n?['#141a44','#2a1a4a']:du?['#5a2a6a','#e0703a']:['#2f6aa8','#f0b070'],id='rt'+(RSID++);let st='';if(n)for(let i=0;i<26;i++)st+=`<circle class="${i%4?'':'fl'}" cx="${(i*71)%360}" cy="${(i*29)%80}" r="${.8+i%3*.5}" fill="#fff" opacity=".8"/>`;
+  return `<div class="rsc"><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="360" height="190" fill="url(#${id})"/>${st}
+   ${n?'<circle cx="62" cy="40" r="17" fill="#fff6d8"/><circle cx="70" cy="35" r="15" fill="#1c1c48"/>':`<circle cx="62" cy="${du?70:38}" r="19" fill="#ffe08a"/><circle class="fl" cx="62" cy="${du?70:38}" r="40" fill="#ffe08a" opacity=".2"/>`}
+   <path d="M0 120Q60 84 130 112T270 100T360 112V190H0Z" fill="${n?'#1a1838':du?'#4a2450':'#3f6a4a'}"/>
+   <g><rect x="176" y="70" width="150" height="84" fill="#5a3a24"/><path d="M164 74L251 22L338 74Z" fill="#7a2a2a"/><path d="M164 74L251 22L338 74" fill="none" stroke="#3a1414" stroke-width="4"/><rect x="290" y="26" width="16" height="30" fill="#4a2a1a"/>
+    ${[0,1,2].map(i=>`<circle class="dr" style="animation-delay:-${i*2}s" cx="${298+i*5}" cy="${16-i*9}" r="${6+i*2}" fill="#fff" opacity="${.3-i*.08}"/>`).join('')}
+    <path d="M176 100h150M176 128h150M214 70v84M288 70v84" stroke="#3a2414" stroke-width="3" opacity=".6"/>
+    <path d="M236 154V118Q251 100 266 118V154Z" fill="#2a1a10"/><circle cx="260" cy="138" r="2.5" fill="#ffc933"/>
+    ${[[190,86],[296,86],[190,116],[296,116]].map(([x,y])=>`<rect x="${x}" y="${y}" width="20" height="18" rx="3" fill="#ffd27a"/><rect class="fl" x="${x-6}" y="${y-6}" width="32" height="30" rx="8" fill="#ffd27a" opacity=".22"/><path d="M${x+10} ${y}v18M${x} ${y+9}h20" stroke="#5a3a24" stroke-width="2"/>`).join('')}
+    <path d="M176 84h-22" stroke="#2a1a10" stroke-width="4"/><rect x="140" y="86" width="30" height="26" rx="5" fill="#2a1a10" stroke="#ffc933" stroke-width="2"/><text x="155" y="105" font-size="17" text-anchor="middle">🍷</text></g>
+   <rect x="0" y="152" width="360" height="38" fill="${n?'#221c3a':du?'#3a2438':'#5a4a34'}"/><path d="M0 153h360" stroke="#000" opacity=".3" stroke-width="2"/>
+   <g><ellipse class="fl" cx="118" cy="164" rx="34" ry="12" fill="#ffb24a" opacity=".35"/><path d="M96 160h44l-6 14h-32Z" fill="#1a0f0a"/><path d="M96 160h44" stroke="#8a5a2a" stroke-width="3"/><text x="118" y="158" font-size="15" text-anchor="middle">🕯️</text></g>
+   <path d="M346 152V96" stroke="#1a1410" stroke-width="4"/><circle class="fl" cx="346" cy="92" r="20" fill="#ffd27a" opacity=".25"/><rect x="340" y="84" width="12" height="14" rx="3" fill="#ffd27a"/></svg></div>`}
+
+/* ---------- Effetti in lotta ---------- */
+const RFXK={martello:'im',guanti:'im',ascia:'sl2',arco:'ar',bastone:'mg',liuto:'mg',catena:'sl2'};
+function rgFx(k,ko){const a=$('#rar');if(!a)return;const e=document.createElement('div');e.className='rfx '+k;
+  e.innerHTML=k=='sl'||k=='sl2'?'<svg viewBox="0 0 100 100"><path d="M8 84Q46 58 92 10" /><path class="b" d="M14 92Q58 66 96 26"/></svg>':k=='im'?'<svg viewBox="0 0 100 100"><path d="M50 4L60 36L94 30L68 52L88 84L54 66L34 96L36 60L4 52L38 40Z"/></svg>':k=='ar'?'<svg viewBox="0 0 100 100"><path d="M0 50H78M62 36L82 50L62 64"/></svg>':k=='mg'?'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30"/><circle class="b" cx="50" cy="50" r="16"/></svg>':'';
+  if(k=='ko'||k=='pt')e.innerHTML=Array.from({length:k=='ko'?12:6},(_,i)=>{const g=i/(k=='ko'?12:6)*6.283,d=40+Math.random()*50;return `<i style="--x:${Math.round(Math.cos(g)*d)}px;--y:${Math.round(Math.sin(g)*d-20)}px;animation-delay:${i*12}ms">${k=='ko'?(ko||['🪙','✨','💥'][i%3]):'✨'}</i>`}).join('');
+  a.appendChild(e);setTimeout(()=>e.remove(),800)}
+const rgFxHit=(w,c)=>{rgFx(RFXK[w]||'sl');if(c)rgFx('pt')};
+
+/* ---------- Cimeli: li lasciano le élite, durano fino alla risalita ---------- */
+const RRLMAX=4;
+const RRL={dado:['🎲','Dado truccato','+12% critico',st=>st.crit=Math.min(.8,st.crit+.12)],calice:['🏆','Calice scheggiato','Recuperi il 6% del danno che fai',st=>st.vamp+=.06],
+ occhio:['🧿','Occhio di vetro','Zone verdi più larghe del 15%',st=>st.win=Math.min(1.8,st.win*1.15)],tamburo:['🥁','Tamburo di guerra','La guardia nemica si spezza il 30% prima',st=>st.ps*=1.3],
+ candela:['🕯️','Candela eterna','Inizi ogni lotta con 30 di energia in più',st=>st.e0=Math.min(100,st.e0+30)],calamita:['🧲','Calamita','+30% oro trovato',st=>st.gold+=.3],
+ incudine:['🪨','Scheggia d\'incudine','+12% danni',st=>st.atk*=1.12],guscio:['🐢','Guscio','−12% danni subiti',st=>st.red*=.88],
+ specchio:['🪞','Specchio rotto','La parata perfetta rimanda indietro metà del colpo',st=>st.mir=.5],osso:['🦴','Osso portafortuna','Una volta per lotta resti in piedi con 1 di vita',st=>st.osso=1],
+ campana:['🔔','Campanella','La combo non si dimezza quando vieni colpito',st=>st.keep=1],tappo:['🍾','Tappo d\'oro','Ogni parata perfetta: +8 energia e +3% vita',st=>st.tap=1]};
+const rRelPick=u=>shuf(Object.keys(RRL).filter(k=>!(u.rl||[]).includes(k))).slice(0,2);
+function rgRelPick(){const R=rgR(),u=R.run;screen({top:{title:`🗝️ Piano ${u.f}`},body:`<div class="center"><div class="logo">🗝️</div><h1>Un cimelio!</h1><p class="sub">L'élite lo teneva stretto. Ne porti fino a ${RRLMAX}: durano finché non risali in paese.</p></div>${u.rp.map(k=>`<button class="rit rbv" style="--rc:#c79bff" onclick="rgRelGo('${k}')"><b class="re">${RRL[k][0]}</b><span><strong>${RRL[k][1]}</strong><small>${RRL[k][2]}</small></span></button>`).join('')}`});RBACK=rgTown}
+function rgRelGo(k){const R=rgR(),u=R.run;if(!u||!u.rp)return rgRoom();u.rl=(u.rl||[]).concat(k);u.rp=null;R.cnt.rel=(R.cnt.rel||0)+1;save();tune([523,784,1047]);rgRoom()}
+const rgRels=u=>(u.rl||[]).length?`<div class="rtr" style="margin-top:6px">${u.rl.map(k=>`<span class="rrl" title="${RRL[k][2]}" onclick="toast('${RRL[k][0]} ${RRL[k][1].replace(/'/g,'’')}: ${RRL[k][2]}')">${RRL[k][0]}</span>`).join('')}</div>`:'';
+
+/* ---------- Forziere blindato: lo apri col minigioco della tua arma ---------- */
+function rgLock(){const R=rgR(),u=R.run,k=rEq(R).w.k;stopAll();
+  screen({top:{title:`🔒 Piano ${u.f}`},body:`<div class="rpv">${rScene(u.f)}<div class="ren">🧰</div></div><div class="center"><h1 style="font-size:26px">Forziere blindato</h1><p class="sub">La serratura è dura. Forzala con ${RT[k].e}: più sei preciso, più è ricco. Hai un tentativo solo.</p></div><div class="rgp" id="rgp" style="min-height:200px"><button class="btn big" onclick="rgLockGo()">${RT[k].e} Forza la serratura</button><p class="muted center" style="margin:12px 0 0">${RT[k].how}</p></div>`,foot:`<button class="btn sec" onclick="rgLockEnd(-1)">Lascia stare</button>`});RBACK=rgTown}
+function rgLockGo(){const R=rgR(),u=R.run,st=rStats(R);if(!u||!u.lk)return;ac();BF={R,u,s:0,lock:1};G=BF;const b=BF;$('#rgp').classList.add('mg');let done=false;BF.fin=q=>{if(done||BF!==b)return;done=true;b.s++;cancelAnimationFrame(RAF);rgLockEnd(Math.max(.1,Math.min(1.25,q)))};RMINI[st.w.k]($('#rgp'),st.win,BF.fin)}
+function rgLockEnd(q){const R=rgR(),u=R.run;if(!u||!u.lk)return;stopAll();BF=null;delete u.lk;rgStep();if(q<0){save();return rgRoom()}
+  const g=Math.round(rG(u.f)*(q>=1.05?22:q>=.7?13:q>=.4?9:3)*(.85+Math.random()*.3));R.gold+=g;let it=null,n='';if(q>=.7){it=rDrop(R,u.f,q>=1.05?.3:.06);n=rgAdd(R,it)}if(q>=1.05){R.ess+=2;R.cnt.lock=(R.cnt.lock||0)+1}
+  tune(q>=.7?[659,784,1047]:[392,330]);if(q>=1.05)confetti();
+  rgMsg(q>=1.05?'🎉':q>=.7?'🎁':q>=.4?'🪙':'💨',q>=1.05?'Scatto perfetto!':q>=.7?'Si apre!':q>=.4?'Si apre a metà':'Serratura rotta',q>=1.05?`Il forziere si spalanca: 🪙 ${rFmt(g)}, 2 💠 e un oggetto scelto. ${n}`:q>=.7?`Dentro trovi 🪙 ${rFmt(g)} e un oggetto. ${n}`:q>=.4?`Riesci a infilare la mano: 🪙 ${rFmt(g)}. L'oggetto resta incastrato.`:`La serratura si spezza. Dal fondo rotolano fuori 🪙 ${rFmt(g)}.`,it?rItem(R,it,'void 0'):'')}
+
+/* ---------- Altri incontri ---------- */
+REV.push(
+ {e:'🧪',t:'L\'alchimista alticcio',d:()=>'«Provalo! L\'ho quasi finito di inventare.» Il liquido cambia colore ogni secondo.',o:[{t:'Bevi d\'un fiato',f:(R,u,m)=>{if(Math.random()<.55){const k=pick(['f','d','g','s']);R[k]++;return ['✨','Funziona!','+1 '+RST[k][1]+' per sempre.']}u.hp-=m*.25;return ['🥴','Quasi','Ti gira la testa: perdi il 25% della vita.']}},{t:'«Magari la prossima»',f:()=>['🚶','Prudente','Lui alza le spalle e se lo beve da solo.']}]},
+ {e:'🃏',t:'Il baro',d:R=>`«Tre carte, una regina. Trovala e raddoppi.» Posta: 🪙 ${rFmt(Math.min(R.gold,rMendP(R)))}.`,o:[0,1,2].map(i=>({t:['Carta a sinistra','Carta al centro','Carta a destra'][i],c:R=>R.gold>0,f:(R,u)=>{const p=Math.round(Math.min(R.gold,rMendP(R)));if(Math.random()<.36){R.gold+=p*2;return ['👸','La regina!','Vinci 🪙 '+rFmt(p*2)+'. Il baro impreca.']}R.gold-=p;return ['🂠','Carta sbagliata','Perdi 🪙 '+rFmt(p)+'. La regina era nella manica.']}}))},
+ {e:'🐈‍⬛',t:'Il gatto nero',d:()=>'Ti guarda, miagola una volta e si infila in un cunicolo strettissimo.',o:[{t:'Seguilo',f:(R,u)=>{if(Math.random()<.38)return 'lotta';const i=rDrop(R,u.f,.12),n=rgAdd(R,i);return ['🎁','Sapeva la strada','Ti porta a un ripostiglio dimenticato. '+n,rItem(R,i,'void 0')]}},{t:'Cambia corridoio',f:()=>['🚶','Superstizioso','Non si sa mai.']}]},
+ {e:'⚖️',t:'La bilancia dell\'oste',d:()=>'Due piatti d\'ottone. Una scritta: «Dai qualcosa, prendi qualcosa».',o:[{t:'Offri una pozione',c:R=>R.pot>0,f:R=>{R.pot--;R.ess+=3;return ['💠','Scambio equo','La pozione svanisce. Sul piatto restano 3 essenze.']}},{t:'Offri il 20% della vita',f:(R,u,m)=>{u.hp-=m*.2;const g=Math.round(16*rG(u.f));R.gold+=g;return ['🪙','Scambio equo','Una fitta, poi 🪙 '+rFmt(g)+' tintinnano sul piatto.']}},{t:'Non toccare niente',f:()=>['🚶','Saggio','La bilancia cigola, delusa.']}]},
+ {e:'🗝️',t:'Il cimelio dimenticato',d:()=>'Su un piedistallo c\'è qualcosa che luccica. Nessuna trappola in vista. Cioè: nessuna che si veda.',o:[{t:'Prendilo',f:(R,u)=>{if((u.rl||[]).length>=RRLMAX){R.ess+=3;return ['💠','Hai le tasche piene','Non puoi portarne altri: lo sbricioli in 3 essenze.']}if(Math.random()<.3)return 'lotta';const k=rRelPick(u)[0];u.rl=(u.rl||[]).concat(k);return [RRL[k][0],RRL[k][1],RRL[k][2]+'. Dura finché non risali.']}},{t:'Lascialo lì',f:()=>['🚶','Sospettoso','Ti allontani camminando all\'indietro.']}]},
+ {e:'🛏️',t:'La branda del cantiniere',d:()=>'Una branda, una coperta e un cartello: «Torno subito». Dal 1742.',o:[{t:'Dormi profondamente',f:(R,u,m)=>{u.hp=m;const g=Math.round(R.gold*.1);R.gold-=g;return ['😴','Che dormita','Vita piena. Al risveglio mancano 🪙 '+rFmt(g)+': qualcuno ti ha frugato le tasche.']}},{t:'Riposa con un occhio aperto',f:(R,u,m)=>{u.hp+=m*.25;return ['😌','Mezzo sonno','Recuperi il 25% della vita e tieni stretta la borsa.']}}]});
+
+</script>
+<script>
+/* =====================================================================
    Party 18+ — AVVIO
    Va caricato per ultimo: tutti gli altri script definiscono solo funzioni e dati.
    ===================================================================== */
-const APPV=39; // uguale al numero in sw.js
+const APPV=40; // uguale al numero in sw.js
 S.ok?home():gate();
 /* ---------- Aggiornamento automatico ----------
    Aperta dalla schermata Home, l'app resta in memoria per giorni: a ogni ritorno in primo piano

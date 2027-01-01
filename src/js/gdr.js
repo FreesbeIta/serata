@@ -35,11 +35,14 @@ function rgNew(k){
 function rgCreate(){S.rpg=rHero0(($('#rn').value||'').trim()||'Eroe',RNW);save();rgTown()}
 
 /* ---------- Paese ---------- */
+/* In paese l'eroe sta davanti alla taverna */
+function rgTownHead(R){const st=rStats(R);return `<section class="card rtw"><div class="rtws">${rTownSvg()}<div class="rtwh">${rHeroSvg(R)}</div>${R.pet?`<b class="rtwp">${RPT[R.pet][0]}</b>`:''}</div><div class="rinf"><h2>${esc(R.name)} <small>${R.cls?RCL[R.cls][0]+' ':''}Liv. ${R.lv}${R.asc?' · 🔄'+R.asc:''}</small></h2>${rBar(R.xp,rNeed(R.lv),'#7c5cff',`Esperienza ${Math.floor(R.xp/rNeed(R.lv)*100)}%`)}
+   <div class="rst"><span>⚔️<b>${rFmt(st.atk)}</b></span><span>❤️<b>${rFmt(st.hp)}</b></span><span>🛡️<b>${Math.round((1-st.red)*100)}%</b></span><span>🪙<b>${rFmt(R.gold)}</b></span><span>🧪<b>${R.pot}</b></span><span>💠<b>${R.ess}</b></span></div></div></section>`}
 function rgHead(R){const st=rStats(R);return `<section class="card rcard">${rHeroSvg(R)}<div class="rinf"><h2>${esc(R.name)} <small>${R.cls?RCL[R.cls][0]+' ':''}Liv. ${R.lv}${R.asc?' · 🔄'+R.asc:''}</small></h2>${rBar(R.xp,rNeed(R.lv),'#7c5cff',`Esperienza ${Math.floor(R.xp/rNeed(R.lv)*100)}%`)}
    <p>⚔️ <b>${rFmt(st.atk)}</b> ❤️ <b>${rFmt(st.hp)}</b> 🛡️ <b>${Math.round((1-st.red)*100)}%</b></p><p>🪙 <b>${rFmt(R.gold)}</b> 🧪 <b>${R.pot}</b> 💠 <b>${R.ess}</b> 🕯️ <b>${R.max}</b></p></div></section>`}
 function rgTown(keep){
   stopAll();const R=rgR(),run=R.run;R.chain=null;const tr=rTroCheck(R);if(tr.length){save();toast('🏆 Trofeo: '+tr.map(t=>t[0]).join(', '))}const fm=RFM[rFmod(R.max)],mi=Math.ceil(R.max/5)*5,qd=R.qs.filter(q=>q.p>=q.n).length,sp=R.pts+R.tp+(R.lv>=10&&!R.cls?1:0),rk=rRiskT(R,R.max);
-  screen({keep:keep===true,top:{title:'🍷 Cantina Maledetta'},body:`${rgHead(R)}
+  screen({keep:keep===true,top:{title:'🍷 Cantina Maledetta'},body:`${rgTownHead(R)}
    ${R.day.d!==rDay(Date.now())?`<button class="rit rbv" style="--rc:#ffc933" onclick="rgDaily()"><b class="re">🎁</b><span><strong>Regalo del giorno</strong><small>Oro, essenze e ogni 3 giorni un oggetto. Torna ogni giorno: cresce.</small></span></button>`:''}<div class="rmenu"><button onclick="rgBag()"><b>🎒</b>Zaino<small>${R.inv.length}/${rInvMax(R)}</small></button><button onclick="rgMarket()"><b>🏪</b>Mercato<small>Compra e vendi</small></button>
    <button onclick="rgForge()"><b>⚒️</b>Fabbro<small>Potenzia</small></button><button onclick="rgSkills()" class="${sp?'hot':''}"><b>📈</b>Abilità<small>${sp?sp+' punti':'A posto'}</small></button>
    <button onclick="rgQuests()" class="${qd?'hot':''}"><b>📜</b>Missioni<small>${qd?qd+' da ritirare':'3 attive'}</small></button><button onclick="rgPets()"><b>🐾</b>Compagni<small>${Object.keys(R.pets).length}/${Object.keys(RPT).length}</small></button>
@@ -108,19 +111,19 @@ function rgPt(k){const R=rgR();if(!R.pts)return;R.pts--;R[k]++;R.news=0;save();b
 function rgResetAsk(){sheet(`<h2>Nuovo eroe?</h2><p class="muted center">${esc(rgR().name)}, livello ${rgR().lv}, andrà perso per sempre.</p><button class="btn" onclick="S.rpg=null;save();closeSheets();rgNew()">Sì, ricomincia</button><button class="btn sec" onclick="closeSheets()">No, lo tengo</button>`)}
 
 /* ---------- Discesa ---------- */
-function rgDive(f,c){const R=rgR();R.run={f,r:1,hp:1,doors:rDoors(),en:null,b:c?c.b:{},ch:c?c.ch:0,heat:R.max>=5?R.heat||0:0,pick:rDrinks(),p2:rFmod(f)=='doppia'};const m=rStats(R).hp;R.run.hp=c?Math.min(m,c.hp+m*.3):m;R.chain=null;save();
-  const z=Math.floor((f-1)/5);if(!R.seen['z'+z]){R.seen['z'+z]=1;save();const b=rBio(f);screen({top:{title:`🕯️ Piano ${f}`},body:`<div class="rzone" style="--bc:${b.c}"><p class="kicker">Zona ${z+1}</p><h1>${b.t}</h1><p class="sub">${b.s}</p></div>`,foot:'<button class="btn big" onclick="rgRoom()">Avanti</button>'});RBACK=rgTown;return}rgRoom()}
+function rgDive(f,c){const R=rgR();R.run={rl:c&&c.rl||[],f,r:1,hp:1,doors:rDoors(),en:null,b:c?c.b:{},ch:c?c.ch:0,heat:R.max>=5?R.heat||0:0,pick:rDrinks(),p2:rFmod(f)=='doppia'};const m=rStats(R).hp;R.run.hp=c?Math.min(m,c.hp+m*.3):m;R.chain=null;save();
+  const z=Math.floor((f-1)/5);if(!R.seen['z'+z]){R.seen['z'+z]=1;save();const b=rBio(f);screen({top:{title:`🕯️ Piano ${f}`},body:`<div class="rzone" style="--bc:${b.c}">${rScene(f)}<p class="kicker">Zona ${z+1}</p><h1>${b.t}</h1><p class="sub">${b.s}</p></div>`,foot:'<button class="btn big" onclick="rgRoom()">Avanti</button>'});RBACK=rgTown;return}rgRoom()}
 function rgDeep(){const c=rgR().chain;if(!c)return rgTown();rgDive(c.f,c)}
 /* Bevanda: una all'inizio di ogni piano e una dopo ogni élite */
 function rgDrinkPick(){const R=rgR(),u=R.run;screen({top:{title:`🍹 Piano ${u.f}`},body:`<div class="center"><div class="logo">🍹</div><h1>Cosa bevi?</h1><p class="sub">L'effetto dura finché non risali in paese. Si sommano.</p></div>${u.pick.map(k=>`<button class="rit rbv" style="--rc:#ffc933" onclick="rgSip('${k}')"><b class="re">${RBV[k][0]}</b><span><strong>${RBV[k][1]}${u.b[k]?' ×'+(u.b[k]+1):''}</strong><small>${RBV[k][2]}</small></span></button>`).join('')}`});RBACK=rgTown}
 function rgSip(k){const R=rgR(),u=R.run,m=rStats(R).hp;u.b[k]=(u.b[k]||0)+1;u.pick=u.p2?rDrinks():null;u.p2=false;const n=rStats(R).hp;u.hp=Math.max(1,Math.min(n,u.hp+Math.max(0,n-m)));if(Object.values(u.b).reduce((a,b)=>a+b,0)>=5)R.cnt.bev5=1;save();beep(500,.15,.1,'sine');rgRoom()}
 const rgBevs=u=>Object.keys(u.b||{}).length?`<div class="rtr" style="margin-top:8px">${Object.entries(u.b).map(([k,n])=>`<span title="${RBV[k][2]}">${RBV[k][0]}${n>1?'×'+n:''}</span>`).join('')}</div>`:'';
-const RDO={lotta:['⚔️','Rumori sospetti','Un nemico'],elite:['👑','Una presenza forte','Nemico élite, bottino doppio'],tesoro:['🎁','Qualcosa luccica','Un tesoro'],evento:['❓','Una voce nel buio','Può andare bene o male'],riposo:['🔥','Un fuoco acceso','Recupera il 40% della vita'],bottega:['🛒','Una lanterna accesa','Contrabbandiere: pozioni e oggetti']};
+const RDO={lotta:['⚔️','Rumori sospetti','Un nemico'],elite:['👑','Una presenza forte','Nemico élite, bottino doppio'],scasso:['🔒','Un forziere blindato','Prova di abilità con la tua arma'],tesoro:['🎁','Qualcosa luccica','Un tesoro'],evento:['❓','Una voce nel buio','Può andare bene o male'],riposo:['🔥','Un fuoco acceso','Recupera il 40% della vita'],bottega:['🛒','Una lanterna accesa','Contrabbandiere: pozioni e oggetti']};
 function rgRoom(){
-  stopAll();const R=rgR(),u=R.run;if(!u)return rgTown();if(!u.b)u.b={};if(u.pick)return rgDrinkPick();if(u.shop)return rgShop();if(u.en)return rgPre();if(u.ar)return rgArRoom();
+  stopAll();const R=rgR(),u=R.run;if(!u)return rgTown();if(!u.b)u.b={};if(u.rp)return rgRelPick();if(u.pick)return rgDrinkPick();if(u.lk)return rgLock();if(u.shop)return rgShop();if(u.en)return rgPre();if(u.ar)return rgArRoom();
   const st=rStats(R),b=rBio(u.f),boss=u.r==ROOMS,riv=u.r==3&&rRivF(u.f)&&!R.seen['rv'+u.f];
   screen({top:{title:`🕯️ Piano ${u.f} · ${b.t}`},body:`<div class="rpath">${Array.from({length:ROOMS},(_,i)=>`<i class="${i+1<u.r?'ok':i+1==u.r?'cur':''}">${i+1==ROOMS?'💀':i+1<u.r?'✓':i+1}</i>`).join('')}</div>
-   <section class="card rcard">${rHeroSvg(R)}<div class="rinf"><h2>${esc(R.name)}</h2>${rBar(u.hp,st.hp,'#ff3d68')}<p>🪙 <b>${rFmt(R.gold)}</b> 🧪 <b>${R.pot}</b></p>${R.pot&&u.hp<st.hp*.99?'<button class="rmini" onclick="rgDrink()">🧪 Bevi una pozione</button>':''}${rgBevs(u)}</div></section>
+   <section class="card rcard rrm">${rScene(u.f)}${rHeroSvg(R)}<div class="rinf"><h2>${esc(R.name)}</h2>${rBar(u.hp,st.hp,'#ff3d68')}<p>🪙 <b>${rFmt(R.gold)}</b> 🧪 <b>${R.pot}</b></p>${R.pot&&u.hp<st.hp*.99?'<button class="rmini" onclick="rgDrink()">🧪 Bevi una pozione</button>':''}${rgBevs(u)}${rgRels(u)}</div></section>
    ${RFM[rFmod(u.f)]?`<p class="center" style="margin:0 0 10px">${RFM[rFmod(u.f)][0]} <b>${RFM[rFmod(u.f)][1]}</b>: ${RFM[rFmod(u.f)][2]}</p>`:''}<h3 class="cap">${riv?'Qualcuno ti sbarra la strada':boss?'In fondo al corridoio':'Scegli una porta'}</h3>
    ${riv?`<button class="rdoor boss" style="--bc:#5b4a1a" onclick="rgEnter('rivale')"><b>🧐</b><span><strong>Gino, il rivale</strong><small>Cerca la tua stessa bottiglia. Se lo batti lascia un oggetto epico.</small></span></button>`:boss?`<button class="rdoor boss" style="--bc:${b.c}" onclick="rgEnter('boss')"><b>${rBoss(u.f).e}</b><span><strong>${rBoss(u.f).t}</strong><small>Il boss del piano. Teme ${RT[rBoss(u.f).w].e}</small></span></button>`:`<div class="rdoors">${u.doors.map(d=>`<button class="rdoor" style="--bc:${b.c}" onclick="rgEnter('${d}')"><b>${RDO[d][0]}</b><strong>${RDO[d][1]}</strong><small>${RDO[d][2]}</small></button>`).join('')}</div>`}`,
    foot:`<div class="row2"><button class="btn sec" onclick="RSUB=true;rgBag()">🎒 Zaino</button><button class="btn sec" onclick="rgQuit()">🏠 Risali</button></div>`});RBACK=rgTown;
@@ -134,12 +137,13 @@ function rgStep(){const u=rgR().run;u.r++;u.doors=rDoors();rDrift(rgR())} // la 
 function rgEnter(d){
   const R=rgR(),u=R.run,m=rStats(R).hp;
   if(d=='rivale'){u.en=rRival(R,u.f);save();return rgPre()}
+  if(d=='scasso'){u.lk=1;save();return rgLock()}
   if(d=='bottega'){u.shop={it:rDrop(R,u.f,.1)};save();return rgShop()}
   if(d=='lotta'||d=='elite'||d=='boss'){u.en=rEnemy(u.f,d,u.heat);save();return rgPre()}
   if(d=='riposo'){u.hp=Math.min(m,u.hp+m*.4);rgStep();tune([392,494,587]);return rgMsg('🔥','Ti riposi','Ti scaldi accanto al fuoco e recuperi il 40% della vita.',`<section class="card">${rBar(u.hp,m,'#ff3d68')}</section>`)}
   if(d=='tesoro'){const i=rDrop(R,u.f,.05),g=Math.round(12*rG(u.f)*(.8+Math.random()*.4));R.gold+=g;const n=rgAdd(R,i),c=pick(Object.keys(RCI)),cg=(R.bag[c]||0)<3;if(cg)R.bag[c]=(R.bag[c]||0)+1;rgStep();tune([659,784,1047]);return rgMsg('🎁','Tesoro!',`Trovi 🪙 ${rFmt(g)}, un oggetto${cg?' e '+RCI[c][0]+' '+RCI[c][1].toLowerCase():''}. ${n}`,rItem(R,i,'void 0'))}
   if(u.ev==null)u.ev=Math.floor(Math.random()*REV.length);save();const E=REV[u.ev%REV.length];
-  screen({top:{title:`🕯️ Piano ${u.f}`},body:`<div class="center"><div class="logo xl">${E.e}</div><h1>${E.t}</h1><p class="sub">${E.d(R)}</p></div>`,foot:E.o.map((o,i)=>`<button class="btn ${i?'sec':'big'}" ${o.c&&!o.c(R)?'disabled':''} onclick="rgEv(${i})">${typeof o.t=='function'?o.t(R):o.t}</button>`).join('')});RBACK=rgTown;
+  screen({top:{title:`🕯️ Piano ${u.f}`},body:`<div class="rpv">${rScene(u.f)}<div class="ren">${E.e}</div></div><div class="center"><h1 style="font-size:27px">${E.t}</h1><p class="sub">${E.d(R)}</p></div>`,foot:E.o.map((o,i)=>`<button class="btn ${i?'sec':'big'}" ${o.c&&!o.c(R)?'disabled':''} onclick="rgEv(${i})">${typeof o.t=='function'?o.t(R):o.t}</button>`).join('')});RBACK=rgTown;
 }
 function rgEv(i){const R=rgR(),u=R.run,o=REV[u.ev%REV.length].o[i],m=rStats(R).hp;delete u.ev;rCount(R,'evento');const r=o.f(R,u,m);if(r=='lotta'){u.en=rEnemy(u.f,'elite',u.heat);save();toast('Era una trappola!');return rgPre()}
   u.hp=Math.max(1,Math.min(rStats(R).hp,u.hp));rgStep();rgMsg(r[0],r[1],r[2],r[3])}

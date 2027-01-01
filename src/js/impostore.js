@@ -116,7 +116,10 @@ function vsel(i){
 function vnone(){G.none=!G.none;G.sel.clear();document.querySelectorAll('.vote button').forEach(b=>b.classList.remove('on'));$('#vnone').classList.toggle('on',G.none);updVok()}
 function updVok(){const b=$('#vok'),k=G.exp,ok=G.none||G.sel.size==k;b.disabled=!ok;
   b.textContent=G.none?'Confermo: nessun impostore':ok?(k==1?'Confermo: è '+G.names[[...G.sel][0]]:'Confermo questi '+k+' nomi'):'Scegli '+(k>1?k+' nomi':'un nome')}
-function impCheck(){
+/* Rullo di tamburi prima del verdetto: si salta con un tocco */
+function impCheck(){const go=()=>{clearTimeout(TB);clearTimeout(TK);impCheck0()};G.go=go;let i=0;const tk=()=>{beep(180+i*14,.05,.12,'square');vib(12);i++;TK=setTimeout(tk,Math.max(60,190-i*9))};
+  screen({top:impTop(),body:`${phase(3)}<button class="idrum" onclick="G.go()"><b>🥁</b><span>E il verdetto è…</span><i></i></button>`});tk();TB=setTimeout(go,1900)}
+function impCheck0(){
   const sel=[...G.sel];
   if(G.ni==0)return impEnd(G.none?'none-ok':'none-bad',sel);
   if(G.none)return impEnd('imp',[],false,true);

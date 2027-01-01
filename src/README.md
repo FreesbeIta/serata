@@ -33,6 +33,7 @@ Live: https://freesbeita.github.io/serata/
 - `js/gdr-dati.js` – 🍷 Cantina Maledetta (GDR): dati, formule, economia, senza schermate
 - `js/gdr-paese.js` – GDR: talenti, incantesimi, missioni, compagni, trofei, rinascita, backup
 - `js/gdr.js`, `js/gdr-lotta.js` – GDR: schermate, eventi e combattimento con un minigioco per arma (`RMINI`). Progressi in `S.rpg`
+- `js/gdr-scena.js` – GDR: scene disegnate per zona e paese, effetti dei colpi, cimeli (`RRL`), forziere blindato, incontri aggiunti
 - `tools/bilancia_gdr.js` – simula migliaia di discese per controllare difficoltà, armi ed economia
 
 ## Lupus in Tabula
