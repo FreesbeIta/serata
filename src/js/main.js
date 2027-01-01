@@ -2,13 +2,13 @@
    Party 18+ — AVVIO
    Va caricato per ultimo: tutti gli altri script definiscono solo funzioni e dati.
    ===================================================================== */
-const APPV=43; // uguale al numero in sw.js
-S.ok?home():gate();
+const APPV=44; // uguale al numero in sw.js
+home();
 /* ---------- Aggiornamento automatico ----------
    Aperta dalla schermata Home, l'app resta in memoria per giorni: a ogni ritorno in primo piano
    guarda se esiste una versione nuova e si ricarica da sola, ma mai durante una partita. */
 let UPD=0,UPT=0;
-function updBusy(){return INGAME||!!SER||!!document.querySelector('.sheet,#dc')||!document.querySelector('.sgrid,.dmw,.gate')||(document.activeElement&&document.activeElement.tagName=='INPUT'&&!!document.activeElement.value)}
+function updBusy(){return INGAME||!!SER||!!document.querySelector('.sheet,#dc')||!document.querySelector('.sgrid,.dmw,.gate,.hsel,.menu')||(document.activeElement&&document.activeElement.tagName=='INPUT'&&!!document.activeElement.value)}
 function updGo(){if(!UPD||updBusy())return false;
   try{const k='p18_upd',o=JSON.parse(sessionStorage.getItem(k)||'{}');if(o.v===UPD&&Date.now()-o.t<120000)return false;sessionStorage.setItem(k,JSON.stringify({v:UPD,t:Date.now(),dun:!!document.querySelector('.dmw')}))}catch(e){return false}
   location.reload();return true}
@@ -19,5 +19,5 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&location.host
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{const f=()=>{if(document.visibilityState=='visible'){updCheck();r.update().catch(()=>{})}};
     document.addEventListener('visibilitychange',f);window.addEventListener('pageshow',f);window.addEventListener('online',f);f();setInterval(()=>{f();updGo()},60000)}).catch(()=>{});
   setInterval(updGo,3000);
-  const o=JSON.parse(sessionStorage.getItem('p18_upd')||'{}');if(o.v==APPV&&!o.ok){o.ok=1;sessionStorage.setItem('p18_upd',JSON.stringify(o));if(o.dun&&S.ok)dunMenu();toast('Aggiornata alla versione '+APPV)}
+  const o=JSON.parse(sessionStorage.getItem('p18_upd')||'{}');if(o.v==APPV&&!o.ok){o.ok=1;sessionStorage.setItem('p18_upd',JSON.stringify(o));if(o.dun)dunMenu();toast('Aggiornata alla versione '+APPV)}
 }}catch(e){}

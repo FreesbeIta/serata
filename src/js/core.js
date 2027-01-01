@@ -125,15 +125,33 @@ function board(o,u,g){g=g||{};const e=Object.entries(o).filter(([,v])=>v>0).sort
 function sw(k,l,re){return `<label class="sw"><span>${l}</span><input type="checkbox" ${S[k]?'checked':''} onchange="S['${k}']=this.checked;save();${re||''}"><i></i></label>`}
 
 /* ---------- Ingresso e menu ---------- */
-function gate(){
-  screen({body:`<div class="center gate"><div class="logo xl">🔞</div><h1>Party <span>18+</span></h1><p class="sub">6 giochi da festa per adulti con un solo telefono che passa di mano in mano, più 6 giochi da fare da soli.</p></div>
-  <section class="card"><p style="margin:0;font-size:16.5px">⚠️ Contiene <b>volgarità, umorismo nero e argomenti sessuali</b>. Solo per maggiorenni che non si offendono facilmente.</p></section>`,
-  foot:`<button class="btn big" onclick="S.ok=true;save();home()">Ho 18 anni o più, entra</button>`});
+/* Menu in due passi: prima si sceglie «In compagnia» o «Da solo», poi si vede la lista.
+   HSEC ricorda la sezione aperta, così uscendo da un gioco si torna lì e non alla scelta.
+   L'avviso 18+ compare solo dove serve: giochi di gruppo e Notte brava. */
+let HSEC=null;
+function gate(next){
+  screen({top:{title:''},body:`<div class="center gate"><div class="logo xl">🔞</div><h1>Solo per <span>adulti</span></h1><p class="sub">Questi giochi sono pensati per maggiorenni.</p></div>
+  <section class="card"><p style="margin:0;font-size:16.5px">⚠️ Contengono <b>volgarità, umorismo nero, alcol e argomenti sessuali</b>. Solo per chi ha 18 anni e non si offende facilmente.</p></section>`,
+  foot:`<button class="btn big" onclick="S.ok=true;save();${next||'home()'}">Ho 18 anni o più, entra</button><button class="btn sec" onclick="homeGo(null)">Torna indietro</button>`});RBACK=()=>homeGo(null);
 }
+function homeGo(s){HSEC=s;home()}
 function home(keep){
+  if(HSEC=='multi')return homeMulti(keep);if(HSEC=='solo')return homeSolo(keep);
+  stopAll();CUR=null;INGAME=false;SER=null;closeSheets();soloMig();
+  const hasSt=Object.values(S.drinks).some(v=>v>0)||Object.keys(S.st).length>0,D=soloDay(),dd=(S.sday||{}).id==D.id,P=S.players.length;
+  screen({keep,body:`<div class="hero"><div class="logo">🎲</div><h1>Party <span>18+</span></h1><p class="sub">Come giochi oggi?</p></div>
+  <div class="hsel">
+   <button class="hcho multi" onclick="homeGo('multi')"><b>🎉</b><div><h2>In compagnia</h2><p>${GAMES.length} giochi da festa con un solo telefono che passa di mano, più la Modalità Serata.</p><span class="hch"><i>👥 ${P?P+(P==1?' giocatore':' giocatori'):'da 2 a 12'}</i><i class="x18">🔞 18+</i></span></div><em>›</em></button>
+   <button class="hcho solo" onclick="homeGo('solo')"><b>🎮</b><div><h2>Da solo</h2><p>${SOLO.length} giochi: azione, gioco di ruolo, rompicapi e sfide veloci.</p><span class="hch"><i>${dd?'✅ Sfida di oggi fatta':'🎯 Sfida di oggi: '+SG[D.k].t}</i><i>🏅 ${soloMedals()}/18</i></span></div><em>›</em></button>
+  </div>
+  ${hasSt?`<h2 class="sect">Questa serata</h2><section class="card"><div class="ch"><h2>🍺 Chi ha bevuto di più</h2></div>${board(S.drinks,'🍺')}<button class="btn gold" style="margin-top:12px" onclick="awardsPage()">🏆 Vedi i premi della serata</button></section>`:''}
+  <button class="link" onclick="S.sound=!S.sound;save();home(1)">${S.sound?'🔊 Suoni attivi (tocca per spegnere)':'🔇 Suoni spenti (tocca per accendere)'}</button><button class="link sm ver" onclick="updManual()">Versione ${typeof APPV=='undefined'?'':APPV} · cerca aggiornamenti</button>`});
+}
+function homeMulti(keep){
+  if(!S.ok)return gate("homeGo('multi')");
   stopAll();CUR=null;INGAME=false;SER=null;closeSheets();
   const P=S.players,hasSt=Object.values(S.drinks).some(v=>v>0)||Object.keys(S.st).length>0,nc=S.custom.length;
-  screen({keep,body:`<div class="hero"><div class="logo">🔞</div><h1>Party <span>18+</span></h1><p class="sub">Giochi da festa con un solo telefono</p></div>
+  screen({keep,top:{title:'🎉 In compagnia'},body:`
   <section class="card">
     <div class="ch"><h2>👥 Chi gioca?</h2><span class="pill">${P.length} ${P.length==1?'giocatore':'giocatori'}</span></div>
     <p class="muted" style="margin:0 0 12px">Scrivete i nomi una volta: valgono per tutti i giochi e finiscono dentro le carte.</p>
@@ -146,12 +164,15 @@ function home(keep){
     <button class="link sm" style="margin-top:10px" onclick="cardsPage()">✍️ Le vostre carte${nc?' ('+nc+')':''}: scrivete sfide e domande su misura</button>
   </section>
   <button class="game serata" onclick="serIntro()"><b>🎉</b><div><h3>Modalità Serata</h3><p>Premete un tasto e basta: i giochi si alternano da soli e a fine serata arrivano i premi.</p></div><i>›</i></button>
-  <h2 class="sect">Oppure scegli un gioco</h2>
+  <h2 class="sect">Oppure scegli un gioco <span class="x18">🔞 18+</span></h2>
   <div class="menu">${GAMES.map(g=>`<button class="game" onclick="openG('${g.k}')"><b>${g.e}</b><div><h3>${g.t}</h3><p>${g.d}</p><small>${g.p}</small></div><i>›</i></button>`).join('')}</div>
-  <h2 class="sect">🎮 Da solo</h2>${soloDayCard()}
-  <div class="sgrid">${SOLO.map(g=>`<button class="sgame${g.feat?' feat':''}${g.k=='cubetto'?' cub':g.k=='gdr'?' gdr':g.k=='cripta'?' dun':''}" onclick="soloIntro('${g.k}')"><b>${g.e}</b><span>${g.t}</span><small>${g.k=='cripta'&&!bestOf('cripta')?'Azione dal vivo: muoviti e combatti':g.k=='gdr'?(S.rpg?esc(S.rpg.name)+' · Liv. '+S.rpg.lv+' · Piano '+S.rpg.max:'Cresci, armati, scendi: GDR'):g.k=='cubetto'?(S.cub?'Livello '+S.cub.max+' · ⭐ '+cubTotal():'Livelli infiniti, si salva da solo'):bestOf(g.k)!=null?SMI[soloMedal(g.k)]+' Record '+bestOf(g.k)+' '+g.u:'Da provare'}</small></button>`).join('')}</div>
-  ${hasSt?`<h2 class="sect">Questa serata</h2><section class="card"><div class="ch"><h2>🍺 Chi ha bevuto di più</h2></div>${board(S.drinks,'🍺')}<button class="btn gold" style="margin-top:12px" onclick="awardsPage()">🏆 Vedi i premi della serata</button></section>`:''}
-  <button class="link" onclick="S.sound=!S.sound;save();home(1)">${S.sound?'🔊 Suoni attivi (tocca per spegnere)':'🔇 Suoni spenti (tocca per accendere)'}</button><button class="link sm ver" onclick="updManual()">Versione ${typeof APPV=='undefined'?'':APPV} · cerca aggiornamenti</button>`});
+  ${hasSt?`<h2 class="sect">Questa serata</h2><section class="card"><div class="ch"><h2>🍺 Chi ha bevuto di più</h2></div>${board(S.drinks,'🍺')}<button class="btn gold" style="margin-top:12px" onclick="awardsPage()">🏆 Vedi i premi della serata</button></section>`:''}`});RBACK=()=>homeGo(null);
+}
+function homeSolo(keep){
+  stopAll();CUR=null;INGAME=false;SER=null;closeSheets();
+  screen({keep,top:{title:'🎮 Da solo'},body:`${soloDayCard()}
+  <div class="sgrid">${SOLO.map(g=>`<button class="sgame${g.feat?' feat':''}${g.k=='cubetto'?' cub':g.k=='gdr'?' gdr':g.k=='cripta'?' dun':''}" onclick="soloIntro('${g.k}')"><b>${g.e}</b><span>${g.t}${g.k=='notte'?' <i class="x18">🔞</i>':''}</span><small>${g.k=='cripta'&&!bestOf('cripta')?'Azione dal vivo: muoviti e combatti':g.k=='gdr'?(S.rpg?esc(S.rpg.name)+' · Liv. '+S.rpg.lv+' · Piano '+S.rpg.max:'Cresci, armati, scendi: GDR'):g.k=='cubetto'?(S.cub?'Livello '+S.cub.max+' · ⭐ '+cubTotal():'Livelli infiniti, si salva da solo'):bestOf(g.k)!=null?SMI[soloMedal(g.k)]+' Record '+bestOf(g.k)+' '+g.u:'Da provare'}</small></button>`).join('')}</div>
+  <p class="center muted">I progressi si salvano da soli su questo telefono.</p>`});RBACK=()=>homeGo(null);
 }
 function setSpice(l){S.spice=l;save();home(1);toast(SPICE[l].e+' Livello '+SPICE[l].t)}
 function addP(e){e.preventDefault();const v=$('#pn').value.trim().slice(0,16);if(!v)return;

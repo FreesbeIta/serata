@@ -10,8 +10,12 @@ const txt=()=>w.document.getElementById('app').textContent.replace(/\s+/g,' ');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const pd=el=>el.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable:true}));
 (async()=>{
- check('Ingresso 18+',txt().includes('Ho 18 anni'));$('.foot .btn').click();
- check('Menu: 7 giochi di gruppo, Serata, 10 da solo',w.document.querySelectorAll('.menu .game').length==7&&!!$('.game.serata')&&w.document.querySelectorAll('.sgame').length==10);
+ check('Menu: prima scelta tra In compagnia e Da solo, senza avviso',w.document.querySelectorAll('.hsel .hcho').length==2&&!txt().includes('Ho 18 anni'));
+ $('.hcho.solo').click();check('Da solo: 10 giochi, senza avviso 18+',w.document.querySelectorAll('.sgame').length==10&&!txt().includes('Ho 18 anni'));
+ E("soloIntro('notte')");check('Notte brava chiede i 18 anni',txt().includes('Ho 18 anni'));E('homeGo(null)');
+ $('.hcho.multi').click();check('In compagnia chiede i 18 anni',txt().includes('Ho 18 anni'));$('.foot .btn').click();
+ check('In compagnia: 7 giochi e la Serata',w.document.querySelectorAll('.menu .game').length==7&&!!$('.game.serata')&&!$('.sgame'));
+ E("soloIntro('notte')");check('Dopo la conferma non lo chiede più',!txt().includes('Ho 18 anni'));E("homeGo('multi')");
  for(const n of ['Fabio','Marco','Giulia','Sara','Luca','Anna','Pietro']){$('#pn').value=n;$('form.add').dispatchEvent(new w.Event('submit',{cancelable:true}))}
  check('7 giocatori',E('S.players.length')==7);
  // Carte nuove e livelli

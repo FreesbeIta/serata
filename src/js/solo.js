@@ -42,6 +42,7 @@ function soloIntro(k){
   if(k=='cripta')return dunMenu();
   if(k=='gdr')return rgStart();
   if(k=='cubetto')return cubMap();
+  if(k=='notte'&&!S.ok)return gate("soloIntro('notte')");HSEC='solo';
   stopAll();CUR=null;INGAME=false;SER=null;closeSheets();soloMig();
   const g=SG[k],b=bestOf(k),D=soloDay(),dd=D.k==k&&(S.sday||{}).id!=D.id;
   screen({top:{title:''},body:`<div class="hero sm"><div class="logo">${g.e}</div><h1>${g.t}</h1><p class="sub">${g.d}</p></div>
