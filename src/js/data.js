@@ -211,7 +211,7 @@ ruota:{short:[["🎡","Toccate <b>Gira</b>: la prima ruota sceglie una <b>vittim
  ex:"La prima ruota sceglie Sara. La seconda dice 👑 Re della serata: tutti bevono tranne lei.",
  full:["Le leggi inventate con 📜 valgono fino alla fine della serata.","🤐 Muto: chi parla prima del prossimo giro beve un sorso per ogni parola.","I sorsi di Bevi, Bevi doppio e Re vengono segnati da soli nella classifica."],
  tip:"Passate il telefono alla vittima: è lei a girare la ruota del suo destino."},
-prob:{short:[["📢","Una persona (l'app dice chi) legge la domanda <b>ad alta voce</b>."],["👆","Contate <b>3, 2, 1</b> e puntate tutti il dito su chi secondo voi è il più probabile."],["⚔️","A volte esce un <b>Duello</b>: due giocatori uno contro l'altro, si vota solo tra loro."],["🍺","Chi riceve <b>più dita beve</b>. In caso di pareggio bevono tutti i pareggiati."]],
+prob:{short:[["📢","Una persona (l'app dice chi) legge la domanda <b>ad alta voce</b>."],["🤫","<b>Voto segreto</b>: il telefono fa il giro e ognuno vota di nascosto. Alla fine si scopre chi ha preso più voti."],["👆","Se spegnete il voto segreto: contate <b>3, 2, 1</b> e puntate tutti il dito."],["⚔️","A volte esce un <b>Duello</b>: due giocatori uno contro l'altro, si vota solo tra loro."],["🍺","Chi riceve <b>più dita beve</b>. In caso di pareggio bevono tutti i pareggiati."]],
  ex:"«Chi è il più probabile a scrivere all'ex alle 3 di notte?» 3, 2, 1… quattro dita su Marco: Marco beve.",
  full:["Non si può indicare sé stessi.","Nei Duelli chi perde beve due sorsi.","Ogni 6 carte arriva una 💥 Carta doppia: si bevono due sorsi.","Toccate i nomi sotto la carta per tenere il conto dei sorsi (facoltativo)."],
  tip:"Il bello è il perché: chiedete sempre a qualcuno di spiegare il suo voto."},

@@ -638,3 +638,10 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 .rpad{position:relative}.rtgt{display:none;position:absolute;width:86px;height:86px;margin:-43px;border-radius:50%;background:#1fbf75;box-shadow:0 0 0 8px rgba(31,191,117,.3);animation:pop .15s}.rpad.tgt{background:#1a1530}.rpad.tgt .rtgt{display:block}
 .mgrid.sm .mc{aspect-ratio:1}.mgrid.sm .mb{font-size:32px}
 .nchoices button.full.nwc{font-weight:500;font-size:13.5px;min-height:38px;opacity:.8;background:none;border:1px dashed var(--line)}
+
+/* ---------- voto segreto ---------- */
+.tcard.vq{min-height:130px;padding:18px}.tcard.vq p{font-size:21px}
+.vcand{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}.vcand button{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card2);font-size:17px;font-weight:600;text-align:left}.vcand button:active{background:var(--ac);transform:scale(.97)}.vcand .av{width:40px;height:40px;font-size:18px;flex:none}.vcand span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vcand.two button{flex-direction:column;min-height:140px;justify-content:center;font-size:20px}.vcand.two .av{width:64px;height:64px;font-size:28px}
+.vres .vr{display:grid;grid-template-columns:minmax(70px,34%) 1fr 26px;align-items:center;gap:10px;padding:6px 0;font-size:16.5px}.vres .vr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vres .vr div{height:14px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}.vres .vr i{display:block;height:100%;border-radius:8px;background:var(--mut);transform-origin:0 50%;animation:vgrow .6s ease-out both}@keyframes vgrow{from{transform:scaleX(0)}}
+.vres .vr.top span,.vres .vr.top b{color:var(--ac2);font-weight:700}.vres .vr.top i{background:linear-gradient(90deg,var(--ac),var(--ac2))}.vres .vr b{text-align:right}.vw{margin:4px 0;font-size:16px}

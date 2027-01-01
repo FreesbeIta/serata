@@ -2,7 +2,7 @@
    Party 18+ — AVVIO
    Va caricato per ultimo: tutti gli altri script definiscono solo funzioni e dati.
    ===================================================================== */
-const APPV=42; // uguale al numero in sw.js
+const APPV=43; // uguale al numero in sw.js
 S.ok?home():gate();
 /* ---------- Aggiornamento automatico ----------
    Aperta dalla schermata Home, l'app resta in memoria per giorni: a ogni ritorno in primo piano

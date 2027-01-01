@@ -652,6 +652,13 @@ button.dgi{width:100%;background:color-mix(in srgb,var(--rc) 12%,transparent);co
 .mgrid.sm .mc{aspect-ratio:1}.mgrid.sm .mb{font-size:32px}
 .nchoices button.full.nwc{font-weight:500;font-size:13.5px;min-height:38px;opacity:.8;background:none;border:1px dashed var(--line)}
 
+/* ---------- voto segreto ---------- */
+.tcard.vq{min-height:130px;padding:18px}.tcard.vq p{font-size:21px}
+.vcand{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}.vcand button{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card2);font-size:17px;font-weight:600;text-align:left}.vcand button:active{background:var(--ac);transform:scale(.97)}.vcand .av{width:40px;height:40px;font-size:18px;flex:none}.vcand span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vcand.two button{flex-direction:column;min-height:140px;justify-content:center;font-size:20px}.vcand.two .av{width:64px;height:64px;font-size:28px}
+.vres .vr{display:grid;grid-template-columns:minmax(70px,34%) 1fr 26px;align-items:center;gap:10px;padding:6px 0;font-size:16.5px}.vres .vr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vres .vr div{height:14px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}.vres .vr i{display:block;height:100%;border-radius:8px;background:var(--mut);transform-origin:0 50%;animation:vgrow .6s ease-out both}@keyframes vgrow{from{transform:scaleX(0)}}
+.vres .vr.top span,.vres .vr.top b{color:var(--ac2);font-weight:700}.vres .vr.top i{background:linear-gradient(90deg,var(--ac),var(--ac2))}.vres .vr b{text-align:right}.vw{margin:4px 0;font-size:16px}
+
 </style>
 </head>
 <body>
@@ -871,7 +878,7 @@ ruota:{short:[["🎡","Toccate <b>Gira</b>: la prima ruota sceglie una <b>vittim
  ex:"La prima ruota sceglie Sara. La seconda dice 👑 Re della serata: tutti bevono tranne lei.",
  full:["Le leggi inventate con 📜 valgono fino alla fine della serata.","🤐 Muto: chi parla prima del prossimo giro beve un sorso per ogni parola.","I sorsi di Bevi, Bevi doppio e Re vengono segnati da soli nella classifica."],
  tip:"Passate il telefono alla vittima: è lei a girare la ruota del suo destino."},
-prob:{short:[["📢","Una persona (l'app dice chi) legge la domanda <b>ad alta voce</b>."],["👆","Contate <b>3, 2, 1</b> e puntate tutti il dito su chi secondo voi è il più probabile."],["⚔️","A volte esce un <b>Duello</b>: due giocatori uno contro l'altro, si vota solo tra loro."],["🍺","Chi riceve <b>più dita beve</b>. In caso di pareggio bevono tutti i pareggiati."]],
+prob:{short:[["📢","Una persona (l'app dice chi) legge la domanda <b>ad alta voce</b>."],["🤫","<b>Voto segreto</b>: il telefono fa il giro e ognuno vota di nascosto. Alla fine si scopre chi ha preso più voti."],["👆","Se spegnete il voto segreto: contate <b>3, 2, 1</b> e puntate tutti il dito."],["⚔️","A volte esce un <b>Duello</b>: due giocatori uno contro l'altro, si vota solo tra loro."],["🍺","Chi riceve <b>più dita beve</b>. In caso di pareggio bevono tutti i pareggiati."]],
  ex:"«Chi è il più probabile a scrivere all'ex alle 3 di notte?» 3, 2, 1… quattro dita su Marco: Marco beve.",
  full:["Non si può indicare sé stessi.","Nei Duelli chi perde beve due sorsi.","Ogni 6 carte arriva una 💥 Carta doppia: si bevono due sorsi.","Toccate i nomi sotto la carta per tenere il conto dei sorsi (facoltativo)."],
  tip:"Il bello è il perché: chiedete sempre a qualcuno di spiegare il suo voto."},
@@ -1681,19 +1688,22 @@ function ruotaAfter(){if(serStep())return;ruotaP()}
    Flusso: deckStart(k) → deckCard → dsel (chi beve) → deckNext
    Sorprese: Duelli uno contro uno (solo Più probabile, 25% delle carte),
    e ogni 6 carte una carta evento (Carta doppia / Interrogatorio).
+   Voto segreto (solo Più probabile, S.secret): voteStart → voteTurn → voteAsk
+   → votePick → voteReveal. Il telefono passa di mano e alla fine si scopre
+   chi ha preso più voti; chi ha votato chi si vede solo se lo si chiede.
    ===================================================================== */
 
 const DECK={
   prob:{act:'Contate <b>3, 2, 1</b> e puntate tutti il dito. Chi riceve più dita beve.'},
   mai:{act:'Chi <b>l\'ha fatto davvero</b> beve. Gli altri no.'}
 };
-function deckStart(k){G={k,names:S.players.slice(),r:0,c:0};deckCard()}
+function deckStart(k){if(S.secret==null)S.secret=true;G={k,names:S.players.slice(),r:0,c:0};deckCard()}
 const dn=i=>`<div class="dn">${av(G.names[i])}<span>${esc(G.names[i])}</span></div>`;
 function deckCard(){
   const d=DECK[G.k],rd=G.names[G.r%G.names.length];G.c++;G.sel=new Set();G.mult=1;
-  const special=G.c%6==0;let head='',text,act=d.act;
+  const special=G.c%6==0;let head='',text,act=d.act,cand=[...G.names.keys()],duel=false;
   if(G.k=='prob'&&!special&&G.c>2&&Math.random()<.25){
-    const [a,b]=shuf([...G.names.keys()]);G.mult=2;text=draw('duel',DUEL);
+    const [a,b]=shuf([...G.names.keys()]);G.mult=2;text=draw('duel',DUEL);cand=[a,b];duel=true;
     head=`<div class="center"><span class="event">⚔️ Duello</span></div><div class="duel">${dn(a)}<span class="vs">VS</span>${dn(b)}</div>`;
     act=`Si vota <b>solo tra ${esc(G.names[a])} e ${esc(G.names[b])}</b>: contate 3, 2, 1 e indicate. Chi prende più dita beve due sorsi.`;
   }else{
@@ -1704,14 +1714,44 @@ function deckCard(){
       act+=G.k=='prob'?' <b>Questa volta i sorsi sono due.</b>':' <b>Chi beve risponde a 3 domande del gruppo.</b>';
     }
   }
-  screen({top:{title:GM[G.k].t,help:G.k},body:`<div class="tbar"><span class="pill">Carta ${G.c}</span><span class="pill ghost">📢 Legge ${esc(rd)}</span></div>
-   ${head}<div class="tcard"><p>${esc(text)}</p></div>
-   <div class="say">${act}</div>
-   <h4 class="lab">Chi beve? <small>tocca i nomi per segnarlo (facoltativo)</small></h4>
-   <div class="pick">${G.names.map((n,i)=>`<button id="d${i}" onclick="dsel(${i})">${esc(n)}</button>`).join('')}</div>`,
-   foot:`<button class="btn big" onclick="deckNext()">Prossima carta →</button>`});
+  G.q={text,head,act,cand,duel};deckShow();
   if(head){vib([40,40,40]);tune([660,880])}
 }
+function deckShow(){
+  const q=G.q,rd=G.names[G.r%G.names.length],sec=G.k=='prob'&&S.secret;
+  screen({top:{title:GM[G.k].t,help:G.k},body:`<div class="tbar"><span class="pill">Carta ${G.c}</span><span class="pill ghost">📢 Legge ${esc(rd)}</span></div>
+   ${q.head}<div class="tcard"><p>${esc(q.text)}</p></div>
+   ${sec?`<div class="say">🤫 <b>Voto segreto.</b> Il telefono fa il giro: ognuno vota di nascosto${q.duel?' tra i due sfidanti':''}. Chi prende più voti beve${G.mult>1?' <b>due sorsi</b>':''}.</div>`
+     :`<div class="say">${q.act}</div><h4 class="lab">Chi beve? <small>tocca i nomi per segnarlo (facoltativo)</small></h4>
+   <div class="pick">${G.names.map((n,i)=>`<button id="d${i}" onclick="dsel(${i})">${esc(n)}</button>`).join('')}</div>`}
+   ${G.k=='prob'?sw('secret','🤫 Voto segreto sul telefono','deckShow()'):''}`,
+   foot:sec?`<button class="btn big" onclick="voteStart()">🤫 Votate in segreto</button><button class="btn sec" onclick="deckNext()">Salta questa carta</button>`:`<button class="btn big" onclick="deckNext()">Prossima carta →</button>`});
+}
+/* ---------- Voto segreto ---------- */
+function voteStart(){G.v={k:0,votes:[]};voteTurn()}
+const voteWho=()=>(G.r+G.v.k)%G.names.length;
+function voteTurn(){const n=G.names[voteWho()],tot=G.names.length;
+  screen({top:{title:GM[G.k].t},body:`<div class="tbar"><span class="pill">Voto ${G.v.k+1} di ${tot}</span><span class="pill ghost">🤫 Segreto</span></div>
+   <div class="center" style="padding-top:5vh">${av(n,'xl')}<p class="muted" style="margin:0">Passa il telefono a</p><div class="name">${esc(n)}</div><p class="sub">Gli altri non guardano.</p></div>`,
+   foot:`<button class="btn big" onclick="voteAsk()">Sono ${esc(n)}: voto</button>`});vib(15)}
+function voteAsk(){const q=G.q,n=G.names[voteWho()];
+  screen({top:{title:GM[G.k].t},body:`<div class="center"><p class="kicker">${esc(n)}, secondo te</p></div><div class="tcard vq"><p>${esc(q.text)}</p></div>
+   <div class="vcand${q.cand.length<=2?' two':''}">${q.cand.map(i=>`<button onclick="votePick(${i})">${av(G.names[i])}<span>${esc(G.names[i])}</span></button>`).join('')}</div>
+   <p class="center muted">Puoi votare anche te stesso.</p>`})}
+function votePick(i){const V=G.v;if(V.lock)return;V.lock=1;V.votes.push([voteWho(),i]);beep(880,.04,.1,'triangle');vib(15);V.k++;
+  setTimeout(()=>{if(G.v!==V)return;V.lock=0;V.k>=G.names.length?voteDrum():voteTurn()},180)}
+function voteDrum(){const go=()=>{clearTimeout(TB);clearTimeout(TK);voteReveal()};G.go=go;let i=0;const tk=()=>{beep(180+i*14,.05,.12,'square');vib(12);i++;TK=setTimeout(tk,Math.max(60,190-i*9))};
+  screen({top:{title:GM[G.k].t},body:`<button class="idrum" onclick="G.go()"><b>🥁</b><span>Rimettete il telefono al centro…</span><i></i></button>`});tk();TB=setTimeout(go,1900)}
+function voteReveal(){const q=G.q,V=G.v,cnt={};q.cand.forEach(i=>cnt[i]=0);V.votes.forEach(([,t])=>cnt[t]++);
+  const mx=Math.max(...Object.values(cnt)),win=q.cand.filter(i=>cnt[i]==mx),tot=V.votes.length,self=V.votes.filter(([a,b])=>a==b).length,ord=q.cand.slice().sort((a,b)=>cnt[b]-cnt[a]);
+  if(!V.done){V.done=1;win.forEach(i=>{drink(G.names[i],G.mult);stat('sus',G.names[i])});save()}
+  const nm=win.map(i=>esc(G.names[i])),note=mx==tot&&tot>2?'🗳️ Plebiscito: tutti d\'accordo!':win.length>1?'🤝 Pareggio: bevono tutti i pareggiati.':mx==1&&tot>2?'🌪️ Nessuno è d\'accordo con nessuno.':'';
+  screen({top:{title:GM[G.k].t},body:`<div class="center"><p class="kicker">${esc(q.text)}</p><div class="logo">${win.length>1?'🤝':'👆'}</div><h1>${nm.join(' e ')}</h1><p class="sub">🍺 ${win.length>1?'bevono':'beve'} ${G.mult>1?'due sorsi':'un sorso'}${win.length>1?' a testa':''}</p></div>
+   <section class="card vres">${ord.map((i,k)=>`<div class="vr${cnt[i]==mx?' top':''}"><span>${esc(G.names[i])}</span><div><i style="width:${tot?cnt[i]/tot*100:0}%;animation-delay:${k*.08}s"></i></div><b>${cnt[i]}</b></div>`).join('')}</section>
+   ${note?`<div class="say">${note}</div>`:''}${self?`<p class="center muted">🪞 ${self==1?'Qualcuno si è votato':self+' si sono votati'} da sol${self==1?'o':'i'}.</p>`:''}
+   <div id="vwho">${V.show?`<section class="card"><h3 class="cap">Chi ha votato chi</h3>${V.votes.map(([a,b])=>`<p class="vw"><b>${esc(G.names[a])}</b> → ${esc(G.names[b])}</p>`).join('')}</section>`:`<button class="link" onclick="G.v.show=1;voteReveal()">👀 Svela chi ha votato chi</button>`}</div>`,
+   foot:`<button class="btn big" onclick="deckNext()">Prossima carta →</button>`});
+  if(!V.show){tune([523,659,784,1047]);if(mx==tot&&tot>2)confetti()}}
 function dsel(i){G.sel.has(i)?G.sel.delete(i):G.sel.add(i);$('#d'+i).classList.toggle('on',G.sel.has(i))}
 function deckNext(){
   G.sel.forEach(i=>{drink(G.names[i],G.mult);stat(G.k=='prob'?'sus':'lived',G.names[i])});G.r++;
@@ -6332,7 +6372,7 @@ REV.push(
    Party 18+ — AVVIO
    Va caricato per ultimo: tutti gli altri script definiscono solo funzioni e dati.
    ===================================================================== */
-const APPV=42; // uguale al numero in sw.js
+const APPV=43; // uguale al numero in sw.js
 S.ok?home():gate();
 /* ---------- Aggiornamento automatico ----------
    Aperta dalla schermata Home, l'app resta in memoria per giorni: a ogni ritorno in primo piano
