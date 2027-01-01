@@ -11,7 +11,7 @@ Live: https://freesbeita.github.io/serata/
 - `js/core.js` – stato (`S` salvato in localStorage `p18_S`), schermate, menu, impostazioni, mazzi senza ripetizioni
 - `js/impostore.js`, `obbligo.js`, `lupus.js`, `ruota.js`, `mazzi.js`, `patata.js`, `carte.js` – giochi di gruppo
 - `js/serata.js` – modalità Serata con premi finali
-- `js/solo.js`, `js/notte.js` – giochi da solo e "Notte brava"
+- `js/solo.js`, `js/notte.js` – giochi da solo e "Notte brava". I sei minigiochi hanno medaglie (`SMD`) e una sfida del giorno (`soloDay`); il Memory è a livelli, il 2048 ha tre tavole
 - `js/cubetto.js` – 🧊 Cubetto: puzzle a livelli infiniti. Ogni livello è generato da un seme fisso (uguale su ogni telefono) e verificato con una ricerca in ampiezza che calcola le mosse minime per le 3 stelle. Un mondo nuovo ogni 8 livelli (limoni, buchi, birra, portali, frecce, poi tutto insieme). Progressi in `S.cub`.
 - `sw.js` – service worker per l'uso offline (cambiare `CACHE` a ogni rilascio)
 - `js/cripta-magie.js` – mappe a pezzi, terreni, 6 elementi e 21 magie, fusioni, artefatti, set; `js/cripta-effetti.js` ne è il disegno.
